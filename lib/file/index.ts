@@ -4,6 +4,8 @@ export {
   isHwpxFile,
   isHwpFile,
   isSupportedFile,
+  isPrintmdFile,
+  canOpenFile,
   fileTitle,
   UnsupportedFileError,
   type FileInfo,
@@ -21,3 +23,5 @@ export {
   createDragDropHandler,
   type DragDropOptions,
 } from './dragDrop';
+
+export { downloadFile } from './download';

@@ -3,7 +3,12 @@
  * Uses CompressionStream (gzip) + base64url for compact, URL-safe encoding.
  */
 
-const MAX_URL_ENCODED_LENGTH = 2000;
+/**
+ * Longest `?doc=` value we hand out. Browsers and servers take far longer
+ * URLs; the limit is for messengers and mail clients, which may cut very long
+ * links. Larger documents are offered as a file.
+ */
+export const MAX_URL_ENCODED_LENGTH = 8000;
 
 /**
  * Compress a string using gzip and return base64url-encoded result.

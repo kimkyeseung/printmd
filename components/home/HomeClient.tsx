@@ -147,6 +147,7 @@ export default function HomeClient() {
     handleLoadFromDialog,
     handleFileChange,
     handleDownloadMd,
+    handleDownloadPrintmdFile,
     handleNewTab,
   } = useEditorOrchestrator();
   const slideMode = useSlideMode(displayContent || '');
@@ -223,7 +224,19 @@ export default function HomeClient() {
       if (result.error === 'empty') {
         toast.info(text.toast.nothingToShare);
       } else if (result.error === 'too_large') {
-        toast.error(text.toast.tooLargeToShare);
+        // Too long for a link: offer the document as a file instead, plain
+        // Markdown or a printmd file that keeps the styles.
+        toast.error(text.toast.tooLargeToShare, {
+          description: text.toast.tooLargeToShareHint,
+          duration: 10000,
+          action: { label: text.toast.downloadMarkdownFile, onClick: handleDownloadMd },
+          cancel: { label: text.toast.downloadPrintmdFile, onClick: handleDownloadPrintmdFile },
+          // Two buttons beside the text squeeze it into a narrow column, so
+          // wrap them onto a row of their own, right-aligned under it.
+          style: { flexWrap: 'wrap', rowGap: 10 },
+          classNames: { content: 'basis-[calc(100%-30px)]' },
+          actionButtonStyle: { marginLeft: 8 },
+        });
       }
       return;
     }
@@ -234,7 +247,7 @@ export default function HomeClient() {
     } catch {
       toast.error(text.toast.shareLinkFailed);
     }
-  }, [displayContent, text]);
+  }, [displayContent, text, handleDownloadMd, handleDownloadPrintmdFile]);
 
   // Keyboard shortcuts
   const handleEscape = useCallback(() => {
@@ -308,7 +321,7 @@ export default function HomeClient() {
       <input
         ref={fileInputRef}
         type="file"
-        accept=".md,.markdown,.mdown,.mkd,.mkdn,.txt,.hwp,.hwpx"
+        accept=".md,.markdown,.mdown,.mkd,.mkdn,.txt,.hwp,.hwpx,.json"
         className="hidden"
         onChange={handleFileChange}
         aria-label={text.shell.chooseFile}

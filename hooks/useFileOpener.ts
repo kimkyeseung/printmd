@@ -3,11 +3,12 @@ import { toast } from 'sonner';
 import { format, useAppStrings, type AppStrings } from '@/lib/i18n/appStrings';
 import { fileTitle, importDroppedTree, readFile, UnsupportedFileError, type DroppedTree, type FileInfo } from '@/lib/file';
 import type { HwpErrorCode } from '@/lib/import';
-import { useDocumentsStore, useTabsStore, useUIStore } from '@/stores';
+import { useDocumentsStore, useStyleStore, useTabsStore, useUIStore } from '@/stores';
 
 /** What to tell the user when a file can't be opened. */
 function errorMessage(error: Error, text: AppStrings): string {
   if (error instanceof UnsupportedFileError) return text.toast.unsupportedFile;
+  if (error.name === 'DocumentFileError') return text.toast.notPrintmdFile;
   // Checked by name: importing the error classes would pull the lazily
   // loaded converters into this chunk.
   if (error.name === 'HwpxError') return text.toast.hwpxFailed;
@@ -30,8 +31,13 @@ export function useFileOpener() {
   const text = useAppStrings();
 
   const openFileInfo = useCallback((file: FileInfo) => {
-    addTab({ content: file.content, title: fileTitle(file.name) });
-    if (file.convertedFrom) {
+    addTab({ content: file.content, title: file.title ?? fileTitle(file.name) });
+    if (file.styles) {
+      // A printmd file brings the look it was made with. Styles are global,
+      // so this replaces the current ones; the style panel's undo reverts it.
+      useStyleStore.getState().applyStyleSnapshot(file.styles);
+      toast.success(text.toast.printmdFileOpened);
+    } else if (file.convertedFrom) {
       if (file.skippedImages) {
         toast.success(format(text.toast.hangulConvertedSkippedImages, { count: String(file.skippedImages) }));
       } else {

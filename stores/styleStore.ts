@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { temporal } from 'zundo';
-import type { StyleStore, ThemePreset, GlobalStyles, ListStyles, HeadingStyles, CustomTheme, EditableElement, ElementStyle, ElementStyles, CustomFont, ColorPreset } from '@/types/style';
+import type { StyleStore, ThemePreset, GlobalStyles, ListStyles, HeadingStyles, CustomTheme, EditableElement, ElementStyle, ElementStyles, CustomFont, ColorPreset, StyleSnapshot } from '@/types/style';
 import { themePresets, themeElementStyles, defaultStyles } from '@/lib/themes/presets';
 import { deriveColorRolesFromStyles } from '@/lib/themes/colorRoles';
 import { migrateLegacyCodeStyles, ELEMENT_STYLES_VERSION } from '@/lib/themes/migrateElementStyles';
@@ -105,6 +105,16 @@ export const useStyleStore = create<StyleStore>()(
               { ...upgradeCustomTheme(theme), id: `custom-${Date.now()}` },
             ],
           })),
+
+        applyStyleSnapshot: (snapshot: StyleSnapshot) =>
+          set({
+            // Over the defaults, so a file from an older version that lacks a
+            // newer setting still gets a value for it.
+            globalStyles: { ...defaultGlobalStyles, ...snapshot.globalStyles },
+            listStyles: { ...snapshot.listStyles },
+            headingStyles: { ...snapshot.headingStyles },
+            elementStyles: { ...snapshot.elementStyles },
+          }),
 
         updateElementStyle: (element: EditableElement, style: Partial<ElementStyle>) =>
           set((state) => ({

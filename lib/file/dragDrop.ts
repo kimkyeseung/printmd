@@ -1,4 +1,4 @@
-import { readFile, isSupportedFile, UnsupportedFileError, type FileInfo } from './fileHandler';
+import { readFile, canOpenFile, UnsupportedFileError, type FileInfo } from './fileHandler';
 import { readDroppedFolders, type DroppedTree } from './folderImport';
 
 export interface DragDropOptions {
@@ -114,7 +114,7 @@ export function createDragDropHandler(options: DragDropOptions) {
 
     const file = files[0];
 
-    if (!isSupportedFile(file)) {
+    if (!canOpenFile(file)) {
       onError?.(new UnsupportedFileError(file.name));
       return;
     }
