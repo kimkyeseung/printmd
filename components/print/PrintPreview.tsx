@@ -6,7 +6,7 @@ import { PrintSettings } from './PrintSettings';
 import { HeaderFooter } from './HeaderFooter';
 import { PagedPreview, type PagedPreviewHandle } from './PagedPreview';
 import { getPrintGeometry } from '@/lib/print/printDocument';
-import { showToast } from '@/components/ui/Toast';
+import { toast } from 'sonner';
 import { useAppStrings } from '@/lib/i18n/appStrings';
 
 interface PrintPreviewProps {
@@ -39,7 +39,7 @@ export function PrintPreview({ isOpen, onClose, content }: PrintPreviewProps) {
    */
   const handlePrint = () => {
     if (!previewRef.current?.print()) {
-      showToast(text.toast.stillLayingOut, 'info');
+      toast.info(text.toast.stillLayingOut);
     }
   };
 

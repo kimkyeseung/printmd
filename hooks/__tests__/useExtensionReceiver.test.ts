@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { useExtensionReceiver } from '../useExtensionReceiver';
 import { useTabsStore } from '@/stores';
+import { encodeDocumentToUrl } from '@/lib/share/documentUrl';
 
 function post(data: unknown, init: { origin?: string; source?: MessageEventSource | null } = {}) {
   window.dispatchEvent(
@@ -23,6 +24,17 @@ describe('useExtensionReceiver', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('opens a shared ?doc= link as an unsaved tab and clears the URL', async () => {
+    const encoded = await encodeDocumentToUrl('# 공유 문서');
+    window.history.replaceState({}, '', `/ko?doc=${encoded}`);
+    renderHook(() => useExtensionReceiver());
+
+    await waitFor(() => expect(tabs()).toHaveLength(1));
+    expect(tabs()[0].content).toBe('# 공유 문서');
+    expect(tabs()[0].isDirty).toBe(true);
+    expect(window.location.search).toBe('');
   });
 
   it('announces it is listening when opened with ?ext=', () => {

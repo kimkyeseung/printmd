@@ -13,7 +13,13 @@ export interface TabsState {
 }
 
 export interface TabsActions {
-  addTab: (options?: { documentId?: string | null; content?: string; title?: string }) => string;
+  addTab: (options?: {
+    documentId?: string | null;
+    content?: string;
+    title?: string;
+    /** Start with unsaved changes: the content exists nowhere else (a shared link). */
+    unsaved?: boolean;
+  }) => string;
   removeTab: (tabId: string) => void;
   setActiveTab: (tabId: string) => void;
   updateTabContent: (tabId: string, content: string) => void;

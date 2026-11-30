@@ -46,6 +46,51 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-11-30',
+    title: {
+      ko: '더 긴 문서도 링크로 공유, 큰 문서는 파일로 전달',
+      en: 'Share longer documents by link, and send large ones as a file',
+      zh: '更长的文档也能用链接分享，大文档可改用文件发送',
+      ja: 'より長い文書もリンクで共有、大きな文書はファイルで渡せるように',
+    },
+    summary: {
+      ko: '링크로 공유할 수 있는 문서 길이가 약 4배로 늘었습니다. 링크로 보내기에 너무 큰 문서는 마크다운(.md) 파일이나 스타일까지 담은 파일(.json)로 내려받아 전달할 수 있습니다. 공유 버튼을 눌러도 아무 알림이 뜨지 않던 문제도 고쳤습니다.',
+      en: 'Documents about four times longer can now be shared by link. A document too large for a link can be downloaded as a Markdown (.md) file, or as a file that keeps its styles (.json), and sent that way. The Share button now also tells you whether the link was copied.',
+      zh: '可以用链接分享的文档长度增加到约 4 倍。太大、无法生成链接的文档，可以下载为 Markdown（.md）文件或保留样式的文件（.json）后发送。同时修复了点击分享按钮后没有任何提示的问题。',
+      ja: 'リンクで共有できる文書の長さが約 4 倍になりました。リンクにするには大きすぎる文書は、Markdown（.md）ファイルやスタイル付きのファイル（.json）としてダウンロードして渡せます。共有ボタンを押しても何も通知が出なかった問題も修正しました。',
+    },
+    changes: [
+      c(
+        'new',
+        '파일로 전달하기: 링크로 공유하기에 너무 큰 문서는 알림에서 "마크다운(.md)" 또는 "스타일 포함(.json)"을 눌러 파일로 내려받을 수 있습니다. 스타일 포함 파일을 printmd에서 열거나 끌어다 놓으면 문서와 글꼴·색상 같은 스타일이 그대로 열립니다. 이때 지금 쓰던 스타일은 파일의 스타일로 바뀌며, 스타일 패널의 실행취소로 되돌릴 수 있습니다.',
+        'Send as a file: when a document is too large to share by link, the notice offers "Markdown (.md)" and "With styles (.json)" downloads. Open or drop the styled file in printmd to get the document back with its fonts, colors and other styles. This replaces your current styles; Undo in the style panel brings them back.',
+        '以文件发送：文档太大、无法用链接分享时，提示中会提供"Markdown (.md)"和"含样式 (.json)"两种下载方式。在 printmd 中打开或拖入含样式的文件，即可连同字体、颜色等样式一起打开文档。此时当前样式会被文件中的样式替换，可以用样式面板中的"撤销"恢复。',
+        'ファイルで渡す：文書が大きすぎてリンクで共有できないときは、通知の「Markdown (.md)」または「スタイル付き (.json)」からファイルとしてダウンロードできます。スタイル付きのファイルを printmd で開くかドロップすると、文書がフォントや色などのスタイルごと開きます。このとき今のスタイルはファイルのスタイルに置き換わり、スタイルパネルの「元に戻す」で戻せます。',
+      ),
+      c(
+        'improved',
+        '링크로 공유할 수 있는 문서 길이를 약 4배로 늘렸습니다. 전에는 공유되지 않던 2,000자 안팎의 문서도 이제 링크로 보낼 수 있습니다.',
+        'Documents about four times longer can now be shared by link, including ones of around 2,000 characters that were refused before.',
+        '可以用链接分享的文档长度增加到约 4 倍，之前无法分享的 2,000 字左右的文档现在也能生成链接。',
+        'リンクで共有できる文書の長さを約 4 倍にしました。これまで共有できなかった 2,000 文字前後の文書もリンクで送れます。',
+      ),
+      c(
+        'fixed',
+        '공유 버튼을 눌렀을 때 링크 복사 완료·실패나 문서가 너무 크다는 알림이 뜨지 않아, 공유가 안 되는 것처럼 보이던 문제를 고쳤습니다.',
+        'Fixed the Share button showing no notice when the link was copied, when copying failed, or when the document was too large, which made sharing look broken.',
+        '修复了点击分享按钮后，链接复制成功、失败或文档过大时都没有提示，看起来像是无法分享的问题。',
+        '共有ボタンを押しても、リンクのコピー完了・失敗や文書が大きすぎるという通知が表示されず、共有できていないように見えた問題を修正しました。',
+      ),
+      c(
+        'fixed',
+        '스타일 공유 링크를 열었을 때 "공유된 스타일을 적용했습니다" 알림이 뜨지 않던 문제를 고쳤습니다.',
+        'Fixed the "Shared style applied" notice not appearing when a shared style link was opened.',
+        '修复了打开样式分享链接时没有显示"已应用分享的样式"提示的问题。',
+        '共有されたスタイルのリンクを開いたとき、「共有されたスタイルを適用しました」という通知が表示されなかった問題を修正しました。',
+      ),
+    ],
+  },
+  {
     date: '2026-11-27',
     title: {
       ko: '폴더 드래그 앤 드롭, 에디터 선택 영역 표시 수정',

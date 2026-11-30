@@ -101,3 +101,40 @@ describe('styleStore – custom theme', () => {
     expect(useStyleStore.getState().globalStyles).toEqual(before);
   });
 });
+
+describe('styleStore – applyStyleSnapshot', () => {
+  beforeEach(() => {
+    useStyleStore.getState().resetToDefault();
+  });
+
+  it('replaces the current look with the snapshot', () => {
+    useStyleStore.getState().updateElementStyle('h2', { color: '#000000' });
+    useStyleStore.getState().updateListStyles({ oddChild: { color: '#00ff00' } });
+
+    const { globalStyles } = useStyleStore.getState();
+    useStyleStore.getState().applyStyleSnapshot({
+      globalStyles: { ...globalStyles, fontSize: 21 },
+      listStyles: {},
+      headingStyles: {},
+      elementStyles: { h1: { color: '#ff0000' } },
+    });
+
+    const state = useStyleStore.getState();
+    expect(state.globalStyles.fontSize).toBe(21);
+    expect(state.elementStyles).toEqual({ h1: { color: '#ff0000' } });
+    expect(state.listStyles).toEqual({});
+  });
+
+  it('fills settings missing from an older file with defaults', () => {
+    const { globalStyles } = useStyleStore.getState();
+    const partial: Partial<typeof globalStyles> = { ...globalStyles };
+    delete partial.lineHeight;
+    useStyleStore.getState().applyStyleSnapshot({
+      globalStyles: partial,
+      listStyles: {},
+      headingStyles: {},
+      elementStyles: {},
+    });
+    expect(useStyleStore.getState().globalStyles.lineHeight).toBe(globalStyles.lineHeight);
+  });
+});

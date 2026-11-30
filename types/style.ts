@@ -111,6 +111,15 @@ export interface CustomTheme {
   createdAt: string;
 }
 
+/** The styles that decide how a document looks, as saved in a printmd file. */
+export interface StyleSnapshot {
+  /** Settings missing here take the defaults when the snapshot is applied. */
+  globalStyles: Partial<GlobalStyles>;
+  listStyles: ListStyles;
+  headingStyles: HeadingStyles;
+  elementStyles: ElementStyles;
+}
+
 export interface StyleState {
   currentTheme: ThemePreset;
   globalStyles: GlobalStyles;
@@ -132,6 +141,8 @@ export interface StyleActions {
   deleteCustomTheme: (id: string) => void;
   renameCustomTheme: (id: string, name: string) => void;
   importCustomTheme: (theme: CustomTheme) => void;
+  /** Replace the current look with one saved in a printmd file. */
+  applyStyleSnapshot: (snapshot: StyleSnapshot) => void;
   resetToDefault: () => void;
   updateElementStyle: (element: EditableElement, style: Partial<ElementStyle>) => void;
   resetElementStyle: (element: EditableElement) => void;

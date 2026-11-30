@@ -39,6 +39,22 @@ describe('tabsStore', () => {
       expect(tab.isDirty).toBe(false);
     });
 
+    it('starts an unsaved tab dirty, and it stays dirty through edits', () => {
+      const id = useTabsStore.getState().addTab({ content: '# Shared', unsaved: true });
+      const tab = () => useTabsStore.getState().tabs.find((t) => t.id === id)!;
+
+      expect(tab().isDirty).toBe(true);
+      useTabsStore.getState().updateTabContent(id, '# Shared!');
+      expect(tab().isDirty).toBe(true);
+      useTabsStore.getState().markTabSaved(id, 'doc-1');
+      expect(tab().isDirty).toBe(false);
+    });
+
+    it('keeps an empty unsaved tab clean', () => {
+      const id = useTabsStore.getState().addTab({ content: '', unsaved: true });
+      expect(useTabsStore.getState().tabs.find((t) => t.id === id)!.isDirty).toBe(false);
+    });
+
     it('appends multiple tabs', () => {
       useTabsStore.getState().addTab({ title: 'Tab 1' });
       const id2 = useTabsStore.getState().addTab({ title: 'Tab 2' });

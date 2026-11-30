@@ -46,14 +46,23 @@ export function deserializeTabs(persisted: PersistedTabs): TabsState {
   };
 }
 
-function createTab(options?: { documentId?: string | null; content?: string; title?: string }): Tab {
+/**
+ * A tab starts clean, its content taken as already saved, since it usually
+ * comes from somewhere that keeps it (a saved document, a file on disk).
+ * `unsaved` is for content that exists nowhere else, such as a shared link:
+ * it gets the unsaved dot and closing it asks first.
+ */
+function createTab(options?: Parameters<TabsStore['addTab']>[0]): Tab {
+  const content = options?.content ?? '';
+  const unsaved = Boolean(options?.unsaved && content);
   return {
     id: crypto.randomUUID(),
     documentId: options?.documentId ?? null,
     title: options?.title ?? DEFAULT_TAB_TITLE,
-    content: options?.content ?? '',
-    lastSavedContent: options?.content ?? '',
-    isDirty: false,
+    content,
+    // Matches what deserializeTabs restores for an unsaved tab.
+    lastSavedContent: unsaved ? '' : content,
+    isDirty: unsaved,
   };
 }
 
