@@ -41,7 +41,8 @@ export function useExtensionReceiver() {
         try {
           const content = await decodeDocumentFromUrl(docParam);
           if (content) {
-            addTab({ content, title: 'Shared Document' });
+            // The link is the only copy, so the tab starts unsaved.
+            addTab({ content, title: 'Shared Document', unsaved: true });
           }
           // Clean URL without reload
           const cleanUrl = window.location.pathname;
