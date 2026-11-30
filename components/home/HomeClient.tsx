@@ -11,7 +11,7 @@ import { PreviewPanel } from '@/components/preview/PreviewPanel';
 import dynamic from 'next/dynamic';
 import { useExtensionReceiver, useKeyboardShortcuts, useFullscreen, useEditorOrchestrator, useDragDrop, useSharedPreset, useSlideMode } from '@/hooks';
 import { buildDocumentShareUrl } from '@/lib/share/documentUrl';
-import { showToast } from '@/components/ui/Toast';
+import { toast } from 'sonner';
 import { DragDropOverlay } from './DragDropOverlay';
 import { useAppStrings } from '@/lib/i18n/appStrings';
 import { FeedbackLink } from '@/components/layout/FeedbackLink';
@@ -213,24 +213,26 @@ export default function HomeClient() {
   const handleOpenFile = useCallback(() => fileInputRef.current?.click(), []);
   const handleDownloadPdf = useCallback(() => openPrintPreview(), [openPrintPreview]);
 
+  // Toasts here go through sonner's app-wide Toaster: the `showToast` stack
+  // only renders inside the style panel, so on this screen it shows nothing.
   const handleShare = useCallback(async () => {
     const content = displayContent || '';
     const result = await buildDocumentShareUrl(content);
 
     if ('error' in result) {
       if (result.error === 'empty') {
-        showToast(text.toast.nothingToShare, 'info');
+        toast.info(text.toast.nothingToShare);
       } else if (result.error === 'too_large') {
-        showToast(text.toast.tooLargeToShare, 'error');
+        toast.error(text.toast.tooLargeToShare);
       }
       return;
     }
 
     try {
       await navigator.clipboard.writeText(result.url);
-      showToast(text.toast.shareLinkCopied, 'success');
+      toast.success(text.toast.shareLinkCopied);
     } catch {
-      showToast(text.toast.shareLinkFailed, 'error');
+      toast.error(text.toast.shareLinkFailed);
     }
   }, [displayContent, text]);
 

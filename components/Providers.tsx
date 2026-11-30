@@ -11,8 +11,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      {/* Before the page: sonner only listens once the Toaster's effect has
+          run, and effects run in tree order, so a toast the page fires on
+          mount (e.g. a shared style link applied) would otherwise be lost. */}
       <Toaster position="bottom-center" richColors />
+      {children}
     </ThemeProvider>
   );
 }

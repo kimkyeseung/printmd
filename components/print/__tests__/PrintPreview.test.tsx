@@ -20,9 +20,9 @@ vi.mock('../PagedPreview', () => ({
   },
 }));
 
-const mockShowToast = vi.fn();
-vi.mock('@/components/ui/Toast', () => ({
-  showToast: (...args: unknown[]) => mockShowToast(...args),
+const mockToastInfo = vi.fn();
+vi.mock('sonner', () => ({
+  toast: { info: (...args: unknown[]) => mockToastInfo(...args) },
 }));
 
 vi.mock('@/stores', () => ({
@@ -128,16 +128,15 @@ describe('PrintPreview', () => {
     render(<PrintPreview isOpen={true} onClose={onClose} content="# Test" />);
     fireEvent.click(screen.getByRole('button', { name: 'Print / Save PDF' }));
     expect(mockPrint).toHaveBeenCalledTimes(1);
-    expect(mockShowToast).not.toHaveBeenCalled();
+    expect(mockToastInfo).not.toHaveBeenCalled();
   });
 
   it('warns instead of printing while pagination is still running', () => {
     mockPrint.mockReturnValue(false);
     render(<PrintPreview isOpen={true} onClose={onClose} content="# Test" />);
     fireEvent.click(screen.getByRole('button', { name: 'Print / Save PDF' }));
-    expect(mockShowToast).toHaveBeenCalledWith(
-      expect.stringContaining('laying out'),
-      'info'
+    expect(mockToastInfo).toHaveBeenCalledWith(
+      expect.stringContaining('laying out')
     );
   });
 

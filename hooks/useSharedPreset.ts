@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useStyleStore } from '@/stores/styleStore';
 import { decodePresetFromUrl } from '@/lib/share/presetUrl';
-import { showToast } from '@/components/ui/Toast';
+import { toast } from 'sonner';
 import { useAppStrings } from '@/lib/i18n/appStrings';
 
 /**
@@ -25,7 +25,7 @@ export function useSharedPreset() {
 
     const preset = decodePresetFromUrl(styleParam);
     if (!preset) {
-      showToast(text.toast.sharedStyleFailed, 'error');
+      toast.error(text.toast.sharedStyleFailed);
       return;
     }
 
@@ -49,7 +49,9 @@ export function useSharedPreset() {
       }
     }
 
-    showToast(text.toast.sharedStyleApplied, 'success');
+    // The style panel (and its toast stack) is closed when a link is opened,
+    // so use the app-wide Toaster.
+    toast.success(text.toast.sharedStyleApplied);
 
     // Clean URL without reload
     const cleanUrl = window.location.pathname;
