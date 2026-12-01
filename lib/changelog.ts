@@ -48,16 +48,16 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-01',
     title: {
-      ko: 'GitHub 알림(> [!NOTE]) 문법, 미리보기에서 요소 골라 꾸미기, 새 예시 문서',
-      en: 'GitHub alerts (> [!NOTE]), pick elements to style in the preview, new sample document',
-      zh: 'GitHub 提示框（> [!NOTE]）语法，在预览中选取元素设置样式，全新示例文档',
-      ja: 'GitHub アラート（> [!NOTE]）記法、プレビューで要素を選んでスタイル調整、新しいサンプル文書',
+      ko: 'GitHub 알림(> [!NOTE]) 문법, 이미지 넣기와 zip 내려받기, 미리보기에서 요소 골라 꾸미기',
+      en: 'GitHub alerts (> [!NOTE]), images from your computer with zip download, pick elements to style in the preview',
+      zh: 'GitHub 提示框（> [!NOTE]）语法，插入本地图片并以 zip 下载，在预览中选取元素设置样式',
+      ja: 'GitHub アラート（> [!NOTE]）記法、画像の挿入と zip ダウンロード、プレビューで要素を選んでスタイル調整',
     },
     summary: {
-      ko: 'GitHub README나 기술 문서에서 쓰는 > [!NOTE], > [!WARNING] 같은 알림 문법이 아이콘과 색이 들어간 상자로 보입니다. 미리보기·인쇄·PDF 모두 같은 모습이고, 스타일 패널에서 종류별로 색을 바꿀 수 있습니다. 스타일 패널을 연 채 미리보기에서 요소를 클릭하면 그 요소의 설정이 바로 열립니다. 처음 열면 보이는 예시 문서도 알림, 문서 정보, 표 정렬, 단축키까지 담아 새로 썼습니다.',
-      en: 'Alerts such as > [!NOTE] and > [!WARNING], common in GitHub READMEs and technical docs, now render as boxes with an icon and color. They look the same in the preview, in print and in PDFs, and you can recolor each type in the Style panel. With the Style panel open, clicking an element in the preview opens its settings. The sample document you see first has been rewritten to show alerts, document info, table alignment and keyboard shortcuts.',
-      zh: 'GitHub README 和技术文档中常用的 > [!NOTE]、> [!WARNING] 等提示框语法，现在会显示为带图标和颜色的方框。预览、打印和 PDF 中的效果一致，也可以在样式面板中按类型更改颜色。打开样式面板时，在预览中点击元素即可直接打开它的设置。首次打开时看到的示例文档也已重写，涵盖提示框、文档信息、表格对齐和快捷键。',
-      ja: 'GitHub の README や技術文書でよく使われる > [!NOTE]、> [!WARNING] などのアラート記法が、アイコンと色の付いたボックスで表示されるようになりました。プレビュー・印刷・PDF で同じ見た目になり、スタイルパネルで種類ごとに色を変えられます。スタイルパネルを開いたままプレビューで要素をクリックすると、その要素の設定がすぐに開きます。最初に開くサンプル文書も、アラート、文書情報、表の配置、ショートカットまで紹介する内容に書き直しました。',
+      ko: 'GitHub README나 기술 문서에서 쓰는 > [!NOTE], > [!WARNING] 같은 알림 문법이 아이콘과 색이 들어간 상자로 보입니다. 미리보기·인쇄·PDF 모두 같은 모습이고, 스타일 패널에서 종류별로 색을 바꿀 수 있습니다. 스타일 패널을 연 채 미리보기에서 요소를 클릭하면 그 요소의 설정이 바로 열립니다. 내 컴퓨터의 이미지도 문서에 넣을 수 있고, 마크다운으로 내려받으면 이미지를 함께 담은 zip으로 받습니다. 처음 열면 보이는 예시 문서도 알림, 문서 정보, 표 정렬, 단축키까지 담아 새로 썼습니다.',
+      en: 'Alerts such as > [!NOTE] and > [!WARNING], common in GitHub READMEs and technical docs, now render as boxes with an icon and color. They look the same in the preview, in print and in PDFs, and you can recolor each type in the Style panel. With the Style panel open, clicking an element in the preview opens its settings. You can also add images from your computer, and a Markdown download then comes as a zip with the images. The sample document you see first has been rewritten to show alerts, document info, table alignment and keyboard shortcuts.',
+      zh: 'GitHub README 和技术文档中常用的 > [!NOTE]、> [!WARNING] 等提示框语法，现在会显示为带图标和颜色的方框。预览、打印和 PDF 中的效果一致，也可以在样式面板中按类型更改颜色。打开样式面板时，在预览中点击元素即可直接打开它的设置。还可以插入电脑中的图片，下载 Markdown 时会得到包含图片的 zip。首次打开时看到的示例文档也已重写，涵盖提示框、文档信息、表格对齐和快捷键。',
+      ja: 'GitHub の README や技術文書でよく使われる > [!NOTE]、> [!WARNING] などのアラート記法が、アイコンと色の付いたボックスで表示されるようになりました。プレビュー・印刷・PDF で同じ見た目になり、スタイルパネルで種類ごとに色を変えられます。スタイルパネルを開いたままプレビューで要素をクリックすると、その要素の設定がすぐに開きます。パソコンの画像も文書に挿入でき、Markdown でダウンロードすると画像を含む zip になります。最初に開くサンプル文書も、アラート、文書情報、表の配置、ショートカットまで紹介する内容に書き直しました。',
     },
     images: [
       {
@@ -94,6 +94,20 @@ export const CHANGELOG: ChangelogEntry[] = [
       },
     ],
     changes: [
+      c(
+        'new',
+        '이미지 넣기: 툴바의 이미지 버튼을 누르면 파일을 골라 넣을 수 있고, 이미지를 붙여넣거나 화면에 끌어다 놓아도 문서에 들어갑니다. 이미지는 이 브라우저에 저장되어 미리보기·슬라이드·인쇄·PDF에 그대로 나옵니다. 공유 링크에는 이미지가 포함되지 않습니다.',
+        'Add images: the image button in the toolbar opens a file picker, and pasting an image or dropping it on the page adds it too. Images are kept in this browser and show in the preview, slides, print and PDF. Share links don’t include them.',
+        '插入图片：点击工具栏中的图片按钮即可选择文件插入，粘贴图片或将图片拖到页面上也会加入文档。图片保存在当前浏览器中，在预览、幻灯片、打印和 PDF 中都会显示。分享链接中不包含图片。',
+        '画像の挿入：ツールバーの画像ボタンからファイルを選んで挿入でき、画像を貼り付けたり画面にドロップしたりしても文書に入ります。画像はこのブラウザに保存され、プレビュー・スライド・印刷・PDF にそのまま表示されます。共有リンクには画像は含まれません。',
+      ),
+      c(
+        'new',
+        'zip으로 내려받기: 이미지를 넣은 문서를 내려받기 메뉴의 "Markdown (.md)"로 받으면 문서와 이미지 파일을 함께 담은 zip으로 받습니다. 압축을 풀면 images 폴더의 그림이 다른 마크다운 앱에서도 보입니다.',
+        'Download as zip: a document with added images downloads from "Markdown (.md)" as a zip holding the document and its image files. Unzipped, the pictures in the images folder show up in other Markdown apps too.',
+        '以 zip 下载：含有插入图片的文档，通过"Markdown (.md)"下载时会得到包含文档和图片文件的 zip。解压后，images 文件夹中的图片在其他 Markdown 应用中也能显示。',
+        'zip でダウンロード：画像を挿入した文書を「Markdown (.md)」でダウンロードすると、文書と画像ファイルをまとめた zip になります。展開すると images フォルダーの画像が他の Markdown アプリでも表示されます。',
+      ),
       c(
         'new',
         '알림: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION] 다섯 가지 GitHub 알림 문법을 지원합니다. 종류마다 아이콘과 색이 다르고, 어두운 프리셋에서는 밝은 색으로 바뀌며, 인쇄·PDF에서도 배경색이 그대로 나옵니다. [!NOTE] 뒤에 글을 적으면 제목이 됩니다.',
