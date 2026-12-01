@@ -330,8 +330,40 @@ async function capture1201(browser, locale) {
     clip: { x: first.x - pad, y: first.y - top, width: first.width + pad * 2, height: last.y + last.height - first.y + top + pad },
   });
 
+  // 2. Inspect: with the style panel open, click the warning alert in the
+  //    preview (selects 알림, opens its 경고 colours) and hover it for the
+  //    box-model highlight.
+  await page.setViewportSize({ width: 1280, height: 820 });
+  await page.getByRole('button', { name: INSPECT_LABELS[locale].style, exact: true }).click();
+  const panel = page.locator('aside[aria-labelledby="style-panel-title"]:visible');
+  await panel.waitFor();
+  const warning = page.locator('.preview-content .markdown-alert-warning:visible').first();
+  await warning.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await warning.click();
+  await panel.getByRole('button', { name: INSPECT_LABELS[locale].warning, exact: true })
+    .evaluate((el) => el.closest('.rounded-lg')?.scrollIntoView({ block: 'center' }));
+  await warning.hover();
+  await page.locator('.inspect-overlay:visible').waitFor();
+  await page.waitForTimeout(300);
+  const previewBox = await page.locator('.preview-container:visible').boundingBox();
+  const panelBox = await panel.boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-inspect.png`),
+    clip: {
+      x: previewBox.x,
+      y: panelBox.y,
+      width: panelBox.x + panelBox.width - previewBox.x,
+      height: Math.min(panelBox.height, 820 - panelBox.y),
+    },
+  });
+
   await context.close();
 }
+
+const INSPECT_LABELS = {
+  ko: { style: '스타일 설정', warning: '경고 (WARNING)' },
+  en: { style: 'Style settings', warning: 'Warning' },
+};
 
 const SCENES = { '2026-11-20': capture20, '2026-11-23': capture23, '2026-12-01': capture1201 };
 const capture = SCENES[DATE];

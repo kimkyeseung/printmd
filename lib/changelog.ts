@@ -48,16 +48,16 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-01',
     title: {
-      ko: 'GitHub 알림(> [!NOTE]) 문법, 새로 쓴 예시 문서',
-      en: 'GitHub alerts (> [!NOTE]) and a rewritten sample document',
-      zh: 'GitHub 提示框（> [!NOTE]）语法，全新示例文档',
-      ja: 'GitHub アラート（> [!NOTE]）記法、書き直したサンプル文書',
+      ko: 'GitHub 알림(> [!NOTE]) 문법, 미리보기에서 요소 골라 꾸미기, 새 예시 문서',
+      en: 'GitHub alerts (> [!NOTE]), pick elements to style in the preview, new sample document',
+      zh: 'GitHub 提示框（> [!NOTE]）语法，在预览中选取元素设置样式，全新示例文档',
+      ja: 'GitHub アラート（> [!NOTE]）記法、プレビューで要素を選んでスタイル調整、新しいサンプル文書',
     },
     summary: {
-      ko: 'GitHub README나 기술 문서에서 쓰는 > [!NOTE], > [!WARNING] 같은 알림 문법이 아이콘과 색이 들어간 상자로 보입니다. 미리보기·인쇄·PDF 모두 같은 모습이고, 스타일 패널에서 종류별로 색을 바꿀 수 있습니다. 처음 열면 보이는 예시 문서도 알림, 문서 정보, 표 정렬, 단축키까지 담아 새로 썼습니다.',
-      en: 'Alerts such as > [!NOTE] and > [!WARNING], common in GitHub READMEs and technical docs, now render as boxes with an icon and color. They look the same in the preview, in print and in PDFs, and you can recolor each type in the Style panel. The sample document you see first has been rewritten to show alerts, document info, table alignment and keyboard shortcuts.',
-      zh: 'GitHub README 和技术文档中常用的 > [!NOTE]、> [!WARNING] 等提示框语法，现在会显示为带图标和颜色的方框。预览、打印和 PDF 中的效果一致，也可以在样式面板中按类型更改颜色。首次打开时看到的示例文档也已重写，涵盖提示框、文档信息、表格对齐和快捷键。',
-      ja: 'GitHub の README や技術文書でよく使われる > [!NOTE]、> [!WARNING] などのアラート記法が、アイコンと色の付いたボックスで表示されるようになりました。プレビュー・印刷・PDF で同じ見た目になり、スタイルパネルで種類ごとに色を変えられます。最初に開くサンプル文書も、アラート、文書情報、表の配置、ショートカットまで紹介する内容に書き直しました。',
+      ko: 'GitHub README나 기술 문서에서 쓰는 > [!NOTE], > [!WARNING] 같은 알림 문법이 아이콘과 색이 들어간 상자로 보입니다. 미리보기·인쇄·PDF 모두 같은 모습이고, 스타일 패널에서 종류별로 색을 바꿀 수 있습니다. 스타일 패널을 연 채 미리보기에서 요소를 클릭하면 그 요소의 설정이 바로 열립니다. 처음 열면 보이는 예시 문서도 알림, 문서 정보, 표 정렬, 단축키까지 담아 새로 썼습니다.',
+      en: 'Alerts such as > [!NOTE] and > [!WARNING], common in GitHub READMEs and technical docs, now render as boxes with an icon and color. They look the same in the preview, in print and in PDFs, and you can recolor each type in the Style panel. With the Style panel open, clicking an element in the preview opens its settings. The sample document you see first has been rewritten to show alerts, document info, table alignment and keyboard shortcuts.',
+      zh: 'GitHub README 和技术文档中常用的 > [!NOTE]、> [!WARNING] 等提示框语法，现在会显示为带图标和颜色的方框。预览、打印和 PDF 中的效果一致，也可以在样式面板中按类型更改颜色。打开样式面板时，在预览中点击元素即可直接打开它的设置。首次打开时看到的示例文档也已重写，涵盖提示框、文档信息、表格对齐和快捷键。',
+      ja: 'GitHub の README や技術文書でよく使われる > [!NOTE]、> [!WARNING] などのアラート記法が、アイコンと色の付いたボックスで表示されるようになりました。プレビュー・印刷・PDF で同じ見た目になり、スタイルパネルで種類ごとに色を変えられます。スタイルパネルを開いたままプレビューで要素をクリックすると、その要素の設定がすぐに開きます。最初に開くサンプル文書も、アラート、文書情報、表の配置、ショートカットまで紹介する内容に書き直しました。',
     },
     images: [
       {
@@ -76,6 +76,22 @@ export const CHANGELOG: ChangelogEntry[] = [
           ja: '> [!NOTE] のように引用の 1 行目に種類を書くと、アラートボックスになります。',
         },
       },
+      {
+        name: 'inspect',
+        size: { ko: [2488, 1314], en: [2488, 1314] },
+        alt: {
+          ko: '스타일 패널을 연 채 미리보기의 경고 알림에 마우스를 올린 화면. 경고 상자가 바깥 여백·안쪽 여백·내용 영역 색으로 강조되고 "경고 (WARNING) 720 × 52" 라벨이 붙어 있으며, 오른쪽 스타일 패널에는 경고의 강조색·배경·테두리 색 설정이 펼쳐져 있습니다.',
+          en: 'Pointer over the warning alert in the preview with the Style panel open. The box is highlighted in margin, padding and content colors with a "Warning 720 × 52" label, and the Style panel on the right shows the Warning accent, background and border color settings.',
+          zh: '打开样式面板时，将鼠标悬停在预览中的警告提示框上。方框以外边距、内边距和内容区域的颜色高亮，并带有"警告 720 × 52"标签；右侧样式面板展开了警告的强调色、背景和边框颜色设置。',
+          ja: 'スタイルパネルを開いたまま、プレビューの警告アラートにマウスを合わせた画面。ボックスが外側の余白・内側の余白・内容領域の色でハイライトされ、「警告 720 × 52」のラベルが付き、右のスタイルパネルには警告のアクセント色・背景・枠線の色の設定が開いています。',
+        },
+        caption: {
+          ko: '스타일 패널을 연 채 미리보기에서 요소를 클릭하면 그 요소의 설정이 바로 열립니다.',
+          en: 'With the Style panel open, click an element in the preview to open its settings.',
+          zh: '打开样式面板时，在预览中点击元素即可直接打开它的设置。',
+          ja: 'スタイルパネルを開いたままプレビューで要素をクリックすると、その要素の設定がすぐに開きます。',
+        },
+      },
     ],
     changes: [
       c(
@@ -91,6 +107,13 @@ export const CHANGELOG: ChangelogEntry[] = [
         'The Style panel has a new "Alert" element. Font, spacing and border shape apply to every alert, while the accent (icon and title), background and border color can be set separately for Note, Tip, Important, Warning and Caution. Changing an accent retints that box’s background and border too.',
         '样式面板新增"提示框"元素。字体、间距和边框样式对所有提示框通用，强调色（图标和标题）、背景和边框颜色则可以按说明、技巧、重要、警告、注意分别设置。更改强调色时，浅色背景和边框也会随之变化。',
         'スタイルパネルに「アラート」要素が加わりました。フォント・余白・枠線の形はすべてのアラートに共通で、アクセント色（アイコン・タイトル）・背景・枠線の色は注記・ヒント・重要・警告・注意ごとに個別に変えられます。アクセント色を変えると、淡い背景と枠線の色も合わせて変わります。',
+      ),
+      c(
+        'new',
+        '미리보기에서 요소 고르기: 스타일 패널을 연 채 미리보기에서 제목, 문단, 표, 코드블럭, 알림 같은 요소를 클릭하면 "편집" 탭에서 그 요소가 바로 선택됩니다. 알림을 클릭하면 그 종류의 색 설정이 펼쳐집니다. 마우스를 올린 요소는 개발자도구처럼 바깥 여백·안쪽 여백·내용 영역과 크기가 함께 강조됩니다.',
+        'Pick elements in the preview: with the Style panel open, click a heading, paragraph, table, code block, alert or other element in the preview to select it in the "Edit" tab. Clicking an alert opens that type’s colors. The element under the pointer is highlighted like in browser developer tools, showing its margin, padding, content area and size.',
+        '在预览中选取元素：打开样式面板时，在预览中点击标题、段落、表格、代码块、提示框等元素，即可在"编辑"标签中直接选中该元素。点击提示框会展开该类型的颜色设置。鼠标悬停的元素会像浏览器开发者工具一样，连同外边距、内边距、内容区域和尺寸一起高亮显示。',
+        'プレビューで要素を選ぶ：スタイルパネルを開いたまま、プレビューで見出し・段落・表・コードブロック・アラートなどの要素をクリックすると、「編集」タブでその要素がすぐに選択されます。アラートをクリックすると、その種類の色設定が開きます。マウスを合わせた要素は、開発者ツールのように外側の余白・内側の余白・内容領域とサイズが一緒にハイライトされます。',
       ),
       c(
         'improved',
