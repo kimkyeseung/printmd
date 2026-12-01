@@ -46,6 +46,62 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-01',
+    title: {
+      ko: 'GitHub 알림(> [!NOTE]) 문법, 새로 쓴 예시 문서',
+      en: 'GitHub alerts (> [!NOTE]) and a rewritten sample document',
+      zh: 'GitHub 提示框（> [!NOTE]）语法，全新示例文档',
+      ja: 'GitHub アラート（> [!NOTE]）記法、書き直したサンプル文書',
+    },
+    summary: {
+      ko: 'GitHub README나 기술 문서에서 쓰는 > [!NOTE], > [!WARNING] 같은 알림 문법이 아이콘과 색이 들어간 상자로 보입니다. 미리보기·인쇄·PDF 모두 같은 모습이고, 스타일 패널에서 종류별로 색을 바꿀 수 있습니다. 처음 열면 보이는 예시 문서도 알림, 문서 정보, 표 정렬, 단축키까지 담아 새로 썼습니다.',
+      en: 'Alerts such as > [!NOTE] and > [!WARNING], common in GitHub READMEs and technical docs, now render as boxes with an icon and color. They look the same in the preview, in print and in PDFs, and you can recolor each type in the Style panel. The sample document you see first has been rewritten to show alerts, document info, table alignment and keyboard shortcuts.',
+      zh: 'GitHub README 和技术文档中常用的 > [!NOTE]、> [!WARNING] 等提示框语法，现在会显示为带图标和颜色的方框。预览、打印和 PDF 中的效果一致，也可以在样式面板中按类型更改颜色。首次打开时看到的示例文档也已重写，涵盖提示框、文档信息、表格对齐和快捷键。',
+      ja: 'GitHub の README や技術文書でよく使われる > [!NOTE]、> [!WARNING] などのアラート記法が、アイコンと色の付いたボックスで表示されるようになりました。プレビュー・印刷・PDF で同じ見た目になり、スタイルパネルで種類ごとに色を変えられます。最初に開くサンプル文書も、アラート、文書情報、表の配置、ショートカットまで紹介する内容に書き直しました。',
+    },
+    images: [
+      {
+        name: 'alerts',
+        size: { ko: [1536, 962], en: [1536, 962] },
+        alt: {
+          ko: '미리보기에 표시된 다섯 종류의 알림 상자: 파란 참고, 초록 팁, 보라 중요, 노란 경고, 빨간 주의, 그리고 제목이 달린 참고 상자',
+          en: 'Five kinds of alert boxes in the preview: blue note, green tip, purple important, yellow warning, red caution, plus a note with a title',
+          zh: '预览中显示的五种提示框：蓝色说明、绿色技巧、紫色重要、黄色警告、红色注意，以及带标题的说明框',
+          ja: 'プレビューに表示された 5 種類のアラート：青の注記、緑のヒント、紫の重要、黄の警告、赤の注意、そしてタイトル付きの注記',
+        },
+        caption: {
+          ko: '> [!NOTE]처럼 인용문 첫 줄에 종류를 적으면 알림 상자가 됩니다.',
+          en: 'Put the kind on the first line of a blockquote, like > [!NOTE], to make an alert box.',
+          zh: '在引用的第一行写上类型（如 > [!NOTE]），即可生成提示框。',
+          ja: '> [!NOTE] のように引用の 1 行目に種類を書くと、アラートボックスになります。',
+        },
+      },
+    ],
+    changes: [
+      c(
+        'new',
+        '알림: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION] 다섯 가지 GitHub 알림 문법을 지원합니다. 종류마다 아이콘과 색이 다르고, 어두운 프리셋에서는 밝은 색으로 바뀌며, 인쇄·PDF에서도 배경색이 그대로 나옵니다. [!NOTE] 뒤에 글을 적으면 제목이 됩니다.',
+        'Alerts: the five GitHub alert types > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING] and > [!CAUTION] are supported. Each has its own icon and color, switches to lighter colors on dark presets, and keeps its background in print and PDFs. Text after [!NOTE] becomes a title.',
+        '提示框：支持 > [!NOTE]、> [!TIP]、> [!IMPORTANT]、> [!WARNING]、> [!CAUTION] 五种 GitHub 提示框语法。每种都有自己的图标和颜色，在深色预设中会换成较亮的颜色，打印和 PDF 中也会保留背景色。在 [!NOTE] 后面写文字即可作为标题。',
+        'アラート：> [!NOTE]、> [!TIP]、> [!IMPORTANT]、> [!WARNING]、> [!CAUTION] の 5 種類の GitHub アラート記法に対応しました。種類ごとにアイコンと色が異なり、暗いプリセットでは明るい色に切り替わり、印刷・PDF でも背景色がそのまま出ます。[!NOTE] の後に書いた文字はタイトルになります。',
+      ),
+      c(
+        'new',
+        '스타일 패널에 "알림" 요소가 생겼습니다. 글꼴·여백·테두리 모양은 모든 알림에 공통으로, 강조색(아이콘·제목)·배경·테두리 색은 참고·팁·중요·경고·주의마다 따로 바꿀 수 있습니다. 강조색을 바꾸면 배경과 테두리의 옅은 색도 따라 바뀝니다.',
+        'The Style panel has a new "Alert" element. Font, spacing and border shape apply to every alert, while the accent (icon and title), background and border color can be set separately for Note, Tip, Important, Warning and Caution. Changing an accent retints that box’s background and border too.',
+        '样式面板新增"提示框"元素。字体、间距和边框样式对所有提示框通用，强调色（图标和标题）、背景和边框颜色则可以按说明、技巧、重要、警告、注意分别设置。更改强调色时，浅色背景和边框也会随之变化。',
+        'スタイルパネルに「アラート」要素が加わりました。フォント・余白・枠線の形はすべてのアラートに共通で、アクセント色（アイコン・タイトル）・背景・枠線の色は注記・ヒント・重要・警告・注意ごとに個別に変えられます。アクセント色を変えると、淡い背景と枠線の色も合わせて変わります。',
+      ),
+      c(
+        'improved',
+        '처음 열면 보이는 예시 문서를 새로 썼습니다. 알림, 문서 정보 카드, 표 정렬, 위·아래첨자, 단축키, 슬라이드 모드까지 printmd에서 쓸 수 있는 문법을 한눈에 볼 수 있습니다. 이미 쓰던 문서는 바뀌지 않습니다.',
+        'Rewrote the sample document you see on first visit. It now shows alerts, the document info card, table alignment, sub- and superscript, keyboard shortcuts and slide mode at a glance. Documents you already have are not changed.',
+        '重写了首次打开时看到的示例文档，可以一眼看到提示框、文档信息卡片、表格对齐、上下标、快捷键和幻灯片模式等 printmd 支持的语法。已有的文档不会改变。',
+        '最初に開くと表示されるサンプル文書を書き直しました。アラート、文書情報カード、表の配置、上付き・下付き文字、ショートカット、スライドモードまで、printmd で使える記法をひと目で確認できます。すでにある文書は変わりません。',
+      ),
+    ],
+  },
+  {
     date: '2026-11-30',
     title: {
       ko: '더 긴 문서도 링크로 공유, 큰 문서는 파일로 전달',
@@ -913,7 +969,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd 업데이트', '마크다운 에디터 업데이트', '메타 프롬프트', '메타 프롬프트 PDF', '프롬프터',
       '프롬프트 문서 PDF 변환', '프롬프트 마크다운', 'SKILL.md 뷰어', 'YAML 프론트매터 미리보기',
-      '마크다운 프론트매터', '마크다운 코드블럭 문법 강조', '마크다운 코드 테마',
+      '마크다운 프론트매터', '마크다운 코드블럭 문법 강조', '마크다운 코드 테마', 'GitHub 알림 마크다운', '마크다운 콜아웃', '마크다운 NOTE WARNING',
     ],
     kinds: { new: '새 기능', improved: '개선', fixed: '수정' },
     cta: '새 기능을 바로 써 보세요.',
@@ -926,7 +982,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd updates', 'printmd changelog', 'markdown editor updates', 'meta prompt', 'meta prompt to pdf',
       'prompter', 'prompt markdown to pdf', 'SKILL.md viewer', 'yaml front matter preview',
-      'markdown front matter', 'markdown syntax highlighting', 'markdown code theme',
+      'markdown front matter', 'markdown syntax highlighting', 'markdown code theme', 'github markdown alerts', 'markdown callouts', 'markdown note warning',
     ],
     kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
     cta: 'Try the new features now.',
@@ -939,7 +995,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd 更新', 'printmd 更新日志', 'markdown 编辑器 更新', '元提示词', '元提示词 PDF',
       '提示词 markdown 转 PDF', 'SKILL.md 查看器', 'yaml front matter 预览',
-      'markdown front matter', 'markdown 代码高亮', 'markdown 代码主题',
+      'markdown front matter', 'markdown 代码高亮', 'markdown 代码主题', 'GitHub 提示框 markdown', 'markdown callout',
     ],
     kinds: { new: '新功能', improved: '改进', fixed: '修复' },
     cta: '马上试试新功能吧。',
@@ -952,7 +1008,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd アップデート', 'printmd 更新履歴', 'markdown エディタ アップデート', 'メタプロンプト', 'メタプロンプト PDF',
       'プロンプト markdown PDF', 'SKILL.md ビューア', 'yaml フロントマター プレビュー',
-      'markdown フロントマター', 'markdown シンタックスハイライト', 'markdown コードテーマ',
+      'markdown フロントマター', 'markdown シンタックスハイライト', 'markdown コードテーマ', 'GitHub アラート markdown', 'markdown コールアウト',
     ],
     kinds: { new: '新機能', improved: '改善', fixed: '修正' },
     cta: '新しい機能をさっそく使ってみましょう。',
