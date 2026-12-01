@@ -6,15 +6,14 @@ import { ThemeSelector } from './ThemeSelector';
 import { ElementStyleEditor } from './ElementStyleEditor';
 import { FontManager } from './FontManager';
 import { ColorPresetEditor } from './ColorPresetEditor';
-import { useStyleStore } from '@/stores';
+import { useStyleStore, useUIStore } from '@/stores';
+import type { StylePanelTab as Tab } from '@/stores/uiStore';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
 import { useClientDictionary } from '@/hooks/useClientLocale';
 
 interface StylePanelProps {
   onClose: () => void;
 }
-
-type Tab = 'preset' | 'edit' | 'color' | 'font';
 
 function useTemporalCanUndoRedo() {
   const temporal = useStyleStore.temporal;
@@ -32,7 +31,9 @@ function useTemporalCanUndoRedo() {
 }
 
 export const StylePanel = memo(function StylePanel({ onClose }: StylePanelProps) {
-  const [activeTab, setActiveTab] = useState<Tab>('edit');
+  // In the UI store so clicking an element in the preview can switch to 편집.
+  const activeTab = useUIStore((state) => state.stylePanelTab);
+  const setActiveTab = useUIStore((state) => state.setStylePanelTab);
   const [confirmReset, setConfirmReset] = useState(false);
   const t = useClientDictionary().stylePanel;
 

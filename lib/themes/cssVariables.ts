@@ -1,5 +1,7 @@
 import type { GlobalStyles, ListStyles, HeadingStyles, ElementStyles, ElementStyle, EditableElement } from '@/types/style';
 import { sanitizeCssValue, escapeCssString, sanitizeCssColor, sanitizeFontFamily } from '@/lib/sanitize/cssValue';
+import { isAlertElement } from '@/lib/markdown/alertTypes';
+import { alertAccentProperties } from '@/lib/markdown/contentStyles';
 
 export function generateCssVariables(styles: GlobalStyles): Record<string, string> {
   return {
@@ -109,6 +111,14 @@ export const ELEMENT_SELECTORS: Record<EditableElement, string> = {
   todoList: '.preview-content .task-list',
   todoChecked: '.preview-content .task-list-item-checked',
   blockquote: '.preview-content blockquote',
+  // Same specificity as the base alert rule in contentStyles, emitted after it.
+  alert: '.preview-content .markdown-alert',
+  // One class more specific than `alert`, so a kind's own colours beat the common ones.
+  alertNote: '.preview-content .markdown-alert.markdown-alert-note',
+  alertTip: '.preview-content .markdown-alert.markdown-alert-tip',
+  alertImportant: '.preview-content .markdown-alert.markdown-alert-important',
+  alertWarning: '.preview-content .markdown-alert.markdown-alert-warning',
+  alertCaution: '.preview-content .markdown-alert.markdown-alert-caution',
   hr: '.preview-content hr',
   image: '.preview-content img',
   code: '.preview-content pre, .preview-content pre code',
@@ -148,6 +158,18 @@ export function generateElementStylesCss(styles: ElementStyles): string {
     const selector = ELEMENT_SELECTORS[element];
     if (!selector) return;
 
+    // An alert kind's colour is its accent (icon, title, and the tint the base
+    // rule mixes into its background and border), not its text colour.
+    if (isAlertElement(element)) {
+      const props = [
+        ...(style.color ? alertAccentProperties(style.color) : []),
+        style.backgroundColor && `background-color: ${sanitizeCssValue(style.backgroundColor)}`,
+        style.borderColor && `border-color: ${sanitizeCssValue(style.borderColor)}`,
+      ].filter(Boolean).join('; ');
+      if (props) rules.push(`${selector} { ${props} }`);
+      return;
+    }
+
     // Build border-bottom as shorthand to avoid rendering artifacts from individual properties
     const hasBorderBottom = style.borderBottomStyle && style.borderBottomStyle !== 'none';
     const borderBottomShorthand = hasBorderBottom
@@ -172,11 +194,14 @@ export function generateElementStylesCss(styles: ElementStyles): string {
         : hasBorderBottom ? 'padding-bottom: 0.3em' : undefined,
       style.paddingLeft !== undefined && `padding-left: ${style.paddingLeft}px`,
     ];
+    // Alert background and border colours are set per kind; the panel offers
+    // none for the common element, so ignore any stored there.
+    const perKindColors = element === 'alert';
     const surfaceProps = [
-      style.backgroundColor && `background-color: ${sanitizeCssValue(style.backgroundColor)}`,
+      style.backgroundColor && !perKindColors && `background-color: ${sanitizeCssValue(style.backgroundColor)}`,
       borderBottomShorthand,
       style.borderWidth !== undefined && `border-width: ${style.borderWidth}px`,
-      style.borderColor && `border-color: ${sanitizeCssValue(style.borderColor)}`,
+      style.borderColor && !perKindColors && `border-color: ${sanitizeCssValue(style.borderColor)}`,
       style.borderStyle && `border-style: ${sanitizeCssValue(style.borderStyle)}`,
       style.borderRadius !== undefined && `border-radius: ${style.borderRadius}px`,
     ];

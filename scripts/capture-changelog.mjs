@@ -294,7 +294,78 @@ async function capture23(browser, locale) {
   await context.close();
 }
 
-const SCENES = { '2026-11-20': capture20, '2026-11-23': capture23 };
+async function capture1201(browser, locale) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 1600 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('printmd-extension-banner-dismissed', '1');
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: '[class*="728px"],[class*="160px"],[class*="90px"]{visibility:hidden!important} nextjs-portal{display:none!important}' });
+
+  // The sample document a fresh profile opens with shows every alert kind.
+  await page.locator('#view-tab-preview').click();
+  const alerts = page.locator('.preview-content .markdown-alert');
+  await alerts.first().waitFor();
+  // Alert 0 is the tip about front matter; 1–6 are the alerts section.
+  // Scroll it below the sticky width ruler at the top of the preview.
+  await alerts.nth(1).evaluate((el) => {
+    el.scrollIntoView({ block: 'start' });
+    el.closest('.preview-container')?.scrollBy(0, -120);
+  });
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(300);
+  const first = await alerts.nth(1).boundingBox();
+  const last = await alerts.nth(6).boundingBox();
+  // The code block above sits 16px over the first alert; keep the top pad under that.
+  const pad = 24;
+  const top = 12;
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-alerts.png`),
+    clip: { x: first.x - pad, y: first.y - top, width: first.width + pad * 2, height: last.y + last.height - first.y + top + pad },
+  });
+
+  // 2. Inspect: with the style panel open, click the warning alert in the
+  //    preview (selects 알림, opens its 경고 colours) and hover it for the
+  //    box-model highlight.
+  await page.setViewportSize({ width: 1280, height: 820 });
+  await page.getByRole('button', { name: INSPECT_LABELS[locale].style, exact: true }).click();
+  const panel = page.locator('aside[aria-labelledby="style-panel-title"]:visible');
+  await panel.waitFor();
+  const warning = page.locator('.preview-content .markdown-alert-warning:visible').first();
+  await warning.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await warning.click();
+  await panel.getByRole('button', { name: INSPECT_LABELS[locale].warning, exact: true })
+    .evaluate((el) => el.closest('.rounded-lg')?.scrollIntoView({ block: 'center' }));
+  await warning.hover();
+  await page.locator('.inspect-overlay:visible').waitFor();
+  await page.waitForTimeout(300);
+  const previewBox = await page.locator('.preview-container:visible').boundingBox();
+  const panelBox = await panel.boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-inspect.png`),
+    clip: {
+      x: previewBox.x,
+      y: panelBox.y,
+      width: panelBox.x + panelBox.width - previewBox.x,
+      height: Math.min(panelBox.height, 820 - panelBox.y),
+    },
+  });
+
+  await context.close();
+}
+
+const INSPECT_LABELS = {
+  ko: { style: '스타일 설정', warning: '경고 (WARNING)' },
+  en: { style: 'Style settings', warning: 'Warning' },
+};
+
+const SCENES = { '2026-11-20': capture20, '2026-11-23': capture23, '2026-12-01': capture1201 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);
 

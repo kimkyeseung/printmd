@@ -12,12 +12,14 @@ import { PREVIEW_WIDTH_MIN, PREVIEW_WIDTH_MAX } from '@/lib/styles/previewWidth'
 import { useClientDictionary } from '@/hooks/useClientLocale';
 import { CODE_THEMES, resolveCodePalette, type CodeThemeId } from '@/lib/markdown/codeThemes';
 import { extractFrontmatter } from '@/lib/markdown/frontmatter';
-import { getFrontmatterDefaultBackground, getFrontmatterDefaultKeyColor } from '@/lib/markdown/contentStyles';
+import { getFrontmatterDefaultBackground, getFrontmatterDefaultKeyColor, getAlertDefaultColors } from '@/lib/markdown/contentStyles';
+import { ALERT_TYPES, ALERT_ELEMENTS } from '@/lib/markdown/alertTypes';
 
 /** Parts edited from another element's panel, stored as their own entries. */
 const SUB_ELEMENTS: Partial<Record<EditableElement, EditableElement[]>> = {
   frontmatter: ['frontmatterKey', 'frontmatterValue'],
   table: ['tableHeader', 'tableCell', 'tableEvenRow'],
+  alert: Object.values(ALERT_ELEMENTS),
 };
 
 /**
@@ -30,7 +32,7 @@ const FRONTMATTER_KEY_SCALE = 0.85 * 0.95;
 const ELEMENT_KEYS: EditableElement[] = [
   'page', 'frontmatter', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
   'paragraph', 'bulletList', 'orderedList', 'todoList', 'todoChecked',
-  'blockquote', 'hr', 'image', 'code', 'inlineCode', 'table',
+  'blockquote', 'alert', 'hr', 'image', 'code', 'inlineCode', 'table',
 ];
 
 function detectUsedElements(markdown: string): Set<EditableElement> {
@@ -48,6 +50,7 @@ function detectUsedElements(markdown: string): Set<EditableElement> {
   if (/^- \[[ x]\]/m.test(markdown)) used.add('todoList');
   if (/^- \[x\]/mi.test(markdown)) used.add('todoChecked');
   if (/^>/m.test(markdown)) used.add('blockquote');
+  if (/^>\s*\[!(note|tip|important|warning|caution)\]/im.test(markdown)) used.add('alert');
   if (/^---/m.test(markdown) || /^\*\*\*/m.test(markdown)) used.add('hr');
   if (/!\[.*\]\(.*\)/m.test(markdown)) used.add('image');
   if (/^\s*(```|~~~)/m.test(markdown)) used.add('code');
@@ -82,7 +85,13 @@ function CodeThemeSwatch({ themeId, codeBackground }: { themeId: CodeThemeId; co
 }
 
 /** Collapsible section wrapper */
-function Section({ title, defaultOpen = true, children }: { title: string; defaultOpen?: boolean; children: React.ReactNode }) {
+function Section({ title, defaultOpen = true, swatch, children }: {
+  title: string;
+  defaultOpen?: boolean;
+  /** A colour dot after the title, e.g. an alert kind's accent. */
+  swatch?: string;
+  children: React.ReactNode;
+}) {
   const [open, setOpen] = useState(defaultOpen);
   // A bordered card per group: the title bar and the fields under it share one
   // outline, so it's obvious which fields belong to which group.
@@ -103,6 +112,13 @@ function Section({ title, defaultOpen = true, children }: { title: string; defau
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
         </svg>
+        {swatch && (
+          <span
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{ backgroundColor: swatch }}
+            aria-hidden="true"
+          />
+        )}
         {title}
       </button>
       {open && (
@@ -112,6 +128,11 @@ function Section({ title, defaultOpen = true, children }: { title: string; defau
       )}
     </div>
   );
+}
+
+/** Label above a run of sections that belong together, e.g. an alert's common and per-kind settings. */
+function GroupHeading({ children }: { children: React.ReactNode }) {
+  return <p className="mt-1 text-xs font-semibold text-[var(--ui-text-muted)]">{children}</p>;
 }
 
 /** Padding/Margin 4-field grid */
@@ -167,7 +188,10 @@ function SpacingGrid({
 }
 
 export function ElementStyleEditor() {
-  const [selectedElement, setSelectedElement] = useState<EditableElement>('page');
+  // In the UI store so clicking an element in the preview selects it here.
+  const selectedElement = useUIStore((state) => state.styleElement);
+  const styleAlertKind = useUIStore((state) => state.styleAlertKind);
+  const selectStyleElement = useUIStore((state) => state.selectStyleElement);
   const [showAll, setShowAll] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const t = useClientDictionary().stylePanel;
@@ -187,9 +211,11 @@ export function ElementStyleEditor() {
 
   const elements = ELEMENT_KEYS.map((key) => ({ key, label: elementLabels[key] ?? key }));
 
+  // The selected element always shows, even when picked in the preview and
+  // missed by the markdown sniffing above.
   const visibleElements = showAll
     ? elements
-    : elements.filter((e) => usedElements.has(e.key));
+    : elements.filter((e) => usedElements.has(e.key) || e.key === selectedElement);
 
   const hasHiddenElements = usedElements.size < elements.length;
 
@@ -241,6 +267,7 @@ export function ElementStyleEditor() {
   const isTableElement = selectedElement === 'table';
   const isCodeElement = selectedElement === 'code' || selectedElement === 'inlineCode';
   const isFrontmatter = selectedElement === 'frontmatter';
+  const isAlert = selectedElement === 'alert';
 
   /** Colour, font, size and weight for one part of a compound element (e.g. frontmatter keys or values). */
   const renderCellTypography = (element: EditableElement, defaultColor: string, defaultSize: number) => {
@@ -315,7 +342,7 @@ export function ElementStyleEditor() {
           {visibleElements.map(({ key, label }) => (
             <button
               key={key}
-              onClick={() => { setSelectedElement(key); setConfirmReset(false); }}
+              onClick={() => { selectStyleElement(key); setConfirmReset(false); }}
               // Both states keep a 1px border so selecting a chip doesn't change
               // its width and shift the chips after it.
               className={`rounded-md border px-3 py-1.5 text-sm ${
@@ -426,6 +453,8 @@ export function ElementStyleEditor() {
           </>
         ) : (
           <>
+            {isAlert && <GroupHeading>{t.alertCommon}</GroupHeading>}
+
             {/* Typography (frontmatter sets it per part: keys and values) */}
             {!isNonTypographyElement && !isFrontmatter && (
               <Section title={t.typography}>
@@ -477,8 +506,8 @@ export function ElementStyleEditor() {
               </Section>
             )}
 
-            {/* Background */}
-            {selectedElement !== 'image' && (
+            {/* Background (an alert's is set per kind) */}
+            {selectedElement !== 'image' && !isAlert && (
               <Section title={t.background}>
                 <ColorPicker
                   label={selectedElement === 'hr' ? t.lineColor : t.background}
@@ -760,7 +789,7 @@ export function ElementStyleEditor() {
             )}
 
             {/* Code block / inline code / frontmatter */}
-            {(isCodeElement || isFrontmatter) && (
+            {(isCodeElement || isFrontmatter || isAlert) && (
               <>
                 {isFrontmatter && (
                   <>
@@ -829,11 +858,11 @@ export function ElementStyleEditor() {
                       {/* Frontmatter has a border by default, so "none" must be
                           stored explicitly rather than as "unset". */}
                       <select
-                        value={currentStyle.borderStyle || (isFrontmatter ? 'solid' : '')}
+                        value={currentStyle.borderStyle || (isFrontmatter || isAlert ? 'solid' : '')}
                         onChange={(e) => handleStyleChange({ borderStyle: e.target.value || undefined })}
                         className="rounded border border-[var(--ui-border)] bg-transparent px-2 py-1.5 text-sm"
                       >
-                        <option value={isFrontmatter ? 'none' : ''}>{t.borderStyles.none}</option>
+                        <option value={isFrontmatter || isAlert ? 'none' : ''}>{t.borderStyles.none}</option>
                         <option value="solid">{t.borderStyles.solid}</option>
                         <option value="dashed">{t.borderStyles.dashed}</option>
                         <option value="dotted">{t.borderStyles.dotted}</option>
@@ -849,15 +878,18 @@ export function ElementStyleEditor() {
                       unit="px"
                     />
 
-                    <ColorPicker
-                      label={t.borderColor}
-                      value={currentStyle.borderColor || '#d0d0d0'}
-                      onChange={(borderColor) => handleStyleChange({ borderColor })}
-                    />
+                    {/* An alert's border colour follows its kind; set it per kind below. */}
+                    {!isAlert && (
+                      <ColorPicker
+                        label={t.borderColor}
+                        value={currentStyle.borderColor || '#d0d0d0'}
+                        onChange={(borderColor) => handleStyleChange({ borderColor })}
+                      />
+                    )}
 
                     <Slider
                       label={t.borderRadius}
-                      value={currentStyle.borderRadius ?? (selectedElement === 'inlineCode' ? 3 : isFrontmatter ? 8 : 6)}
+                      value={currentStyle.borderRadius ?? (selectedElement === 'inlineCode' ? 3 : isFrontmatter || isAlert ? 8 : 6)}
                       onChange={(borderRadius) => handleStyleChange({ borderRadius })}
                       min={0}
                       max={24}
@@ -865,6 +897,55 @@ export function ElementStyleEditor() {
                     />
                   </div>
                 </Section>
+              </>
+            )}
+
+            {/* Alert kinds: each one's own accent, background and border colour */}
+            {isAlert && (
+              <>
+                <GroupHeading>{t.alertVariants}</GroupHeading>
+                <p className="-mt-1 text-xs text-[var(--ui-text-muted)]">{t.alertVariantHint}</p>
+                {ALERT_TYPES.map((type) => {
+                  const element = ALERT_ELEMENTS[type];
+                  const style = elementStyles[element] || {};
+                  const change = (s: Partial<ElementStyle>) => handleSubElementStyleChange(element, s);
+                  const defaults = getAlertDefaultColors(type, globalStyles.textColor, pageBackground, style.color);
+                  const customized = Boolean(style.color || style.backgroundColor || style.borderColor);
+                  return (
+                    <Section
+                      // Remounts open when this kind is picked in the preview.
+                      key={`${type}-${styleAlertKind === type}`}
+                      title={elementLabels[element]}
+                      defaultOpen={styleAlertKind === type}
+                      swatch={defaults.accent}
+                    >
+                      <ColorPicker
+                        label={t.alertAccent}
+                        value={defaults.accent}
+                        onChange={(color) => change({ color: color || undefined })}
+                      />
+                      <ColorPicker
+                        label={t.background}
+                        value={style.backgroundColor || defaults.background}
+                        onChange={(backgroundColor) => change({ backgroundColor: backgroundColor || undefined })}
+                      />
+                      <ColorPicker
+                        label={t.alertBorderColor}
+                        value={style.borderColor || defaults.border}
+                        onChange={(borderColor) => change({ borderColor: borderColor || undefined })}
+                      />
+                      {customized && (
+                        <button
+                          type="button"
+                          onClick={() => resetElementStyle(element)}
+                          className="self-start text-xs text-[var(--ui-text-muted)] underline hover:text-[var(--foreground)]"
+                        >
+                          {t.resetElement.replace('{{label}}', elementLabels[element])}
+                        </button>
+                      )}
+                    </Section>
+                  );
+                })}
               </>
             )}
 

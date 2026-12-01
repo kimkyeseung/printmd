@@ -1,10 +1,14 @@
 import { useState, useEffect, useMemo } from 'react';
 import { createDragDropHandler } from '@/lib/file';
 import { useFileOpener } from './useFileOpener';
+import { toast } from 'sonner';
+import { insertLocalImages } from '@/lib/images/insertImages';
+import { useAppStrings } from '@/lib/i18n/appStrings';
 
 export function useDragDrop() {
   const [isDragging, setIsDragging] = useState(false);
   const { openFileInfo, reportFileError, importFolders } = useFileOpener();
+  const imageSaveFailed = useAppStrings().toast.imageSaveFailed;
 
   const dragDropHandlers = useMemo(() => createDragDropHandler({
     onDragEnter: () => setIsDragging(true),
@@ -12,7 +16,8 @@ export function useDragDrop() {
     onDrop: openFileInfo,
     onFolderDrop: (tree) => void importFolders(tree),
     onError: reportFileError,
-  }), [openFileInfo, reportFileError, importFolders]);
+    onImageDrop: (files) => void insertLocalImages(files, () => toast.error(imageSaveFailed)),
+  }), [openFileInfo, reportFileError, importFolders, imageSaveFailed]);
 
   useEffect(() => {
     const handleDragEnter = (e: DragEvent) => dragDropHandlers.handleDragEnter(e);

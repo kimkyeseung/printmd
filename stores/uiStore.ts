@@ -1,8 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { EditableElement } from '@/types/style';
+import type { AlertType } from '@/lib/markdown/alertTypes';
 
 export type ViewMode = 'split' | 'editor' | 'preview';
+
+export type StylePanelTab = 'preset' | 'edit' | 'color' | 'font';
 
 export interface SpacingHighlight {
   element: EditableElement;
@@ -18,6 +21,15 @@ export interface UIState {
   editorWidth: number;
   stylePanelWidth: number;
   spacingHighlight: SpacingHighlight | null;
+  /** The style panel's open tab. */
+  stylePanelTab: StylePanelTab;
+  /** The element the style panel's 편집 tab is editing. */
+  styleElement: EditableElement;
+  /**
+   * The alert kind picked in the preview, so the panel opens that kind's
+   * colours; null when the element was chosen from the panel itself.
+   */
+  styleAlertKind: AlertType | null;
   /** Heading outline beside the preview. */
   isOutlineOpen: boolean;
   isOutlineCollapsed: boolean;
@@ -41,6 +53,9 @@ export interface UIActions {
   setEditorWidth: (width: number) => void;
   setStylePanelWidth: (width: number) => void;
   setSpacingHighlight: (highlight: SpacingHighlight | null) => void;
+  setStylePanelTab: (tab: StylePanelTab) => void;
+  /** Edit `element` in the style panel, switching to its 편집 tab. */
+  selectStyleElement: (element: EditableElement, alertKind?: AlertType | null) => void;
   toggleOutline: () => void;
   toggleOutlineCollapsed: () => void;
   setOutlinePosition: (position: { top: number; right: number }) => void;
@@ -58,6 +73,9 @@ const initialState: UIState = {
   editorWidth: 50,
   stylePanelWidth: 360,
   spacingHighlight: null,
+  stylePanelTab: 'edit',
+  styleElement: 'page',
+  styleAlertKind: null,
   isOutlineOpen: false,
   isOutlineCollapsed: false,
   outlinePosition: { top: 16, right: 24 },
@@ -106,6 +124,11 @@ export const useUIStore = create<UIStore>()(
       },
 
       setSpacingHighlight: (spacingHighlight) => set({ spacingHighlight }),
+
+      setStylePanelTab: (stylePanelTab) => set({ stylePanelTab }),
+
+      selectStyleElement: (styleElement, styleAlertKind = null) =>
+        set({ styleElement, styleAlertKind, stylePanelTab: 'edit' }),
 
       toggleOutline: () => set((state) => ({ isOutlineOpen: !state.isOutlineOpen })),
 

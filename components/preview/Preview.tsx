@@ -14,6 +14,10 @@ import { PreviewOutline } from './PreviewOutline';
 import { useAppStrings } from '@/lib/i18n/appStrings';
 import { readFenceLanguage, setFenceLanguage } from '@/lib/markdown/codeLanguages';
 import type { CodeThemeId } from '@/lib/markdown/codeThemes';
+import { resolveStyleTarget, type StyleTarget } from '@/lib/preview/styleTarget';
+import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './InspectOverlay';
+import { useClientDictionary } from '@/hooks/useClientLocale';
+import { useLocalImageHtml } from '@/hooks/useLocalImages';
 
 /** The code block under the pointer, positioned in the container's coordinates. */
 interface HoveredCode {
@@ -181,6 +185,8 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
   const elementStyles = useStyleStore((state) => state.elementStyles);
   const spacingHighlight = useUIStore((state) => state.spacingHighlight);
   const isOutlineOpen = useUIStore((state) => state.isOutlineOpen);
+  const isStylePanelOpen = useUIStore((state) => state.isStylePanelOpen);
+  const stylePanelStrings = useClientDictionary().stylePanel;
   const t = useAppStrings().previewPanel;
   const updateTabContent = useTabsStore((state) => state.updateTabContent);
   const getActiveTab = useTabsStore((state) => state.getActiveTab);
@@ -218,12 +224,15 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
     setEditing(null);
   }
 
+  // With images stored in this browser filled in once they load.
+  const displayHtml = useLocalImageHtml(html);
+
   // Update article innerHTML when html changes
   useEffect(() => {
     if (articleRef.current) {
-      articleRef.current.innerHTML = html;
+      articleRef.current.innerHTML = displayHtml;
     }
-  }, [html]);
+  }, [displayHtml]);
 
   // Handle checkbox click toggle
   const handleCheckboxClick = useCallback((e: MouseEvent) => {
@@ -260,6 +269,64 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
 
     updateTabContent(activeTab.id, lines.join('\n'));
   }, [getActiveTab, updateTabContent]);
+
+  // While the style panel is open, a click picks the clicked element for
+  // editing there, like a browser inspector. Checkboxes still toggle and links
+  // still open; this only adds the selection.
+  const handleInspectClick = useCallback((e: MouseEvent) => {
+    const ui = useUIStore.getState();
+    const article = articleRef.current;
+    if (!ui.isStylePanelOpen || !article) return;
+    const target = resolveStyleTarget(e.target as Element, article);
+    ui.selectStyleElement(target.element, target.alertKind ?? null);
+  }, []);
+
+  // --- Inspector hover highlight (style panel open) -------------------------
+  const inspectedRef = useRef<StyleTarget | null>(null);
+  const [inspectGeometry, setInspectGeometry] = useState<InspectGeometry | null>(null);
+
+  const labelFor = useCallback((target: StyleTarget) => {
+    const labels = stylePanelStrings.elements as Record<string, string>;
+    const kind = target.alertKind ? labels[`alert${target.alertKind[0].toUpperCase()}${target.alertKind.slice(1)}`] : null;
+    return kind ?? labels[target.element] ?? target.element;
+  }, [stylePanelStrings]);
+
+  const measureInspected = useCallback(() => {
+    const target = inspectedRef.current;
+    const container = containerRef.current;
+    if (!target || !container || !target.node.isConnected) {
+      inspectedRef.current = null;
+      setInspectGeometry(null);
+      return;
+    }
+    const next = measureInspectGeometry(target.node, container, labelFor(target));
+    // Re-measured on every move (layout may have changed under a still
+    // pointer, e.g. the window resized); only re-render when the box moved.
+    setInspectGeometry((prev) => (prev && JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  }, [labelFor]);
+
+  const handleInspectPointerMove = useCallback((e: React.PointerEvent) => {
+    const article = articleRef.current;
+    if (!isStylePanelOpen || !article) return;
+    const el = e.target as Element;
+    // Only the document itself is inspectable, not the toolbars over it.
+    const target = article.contains(el) ? resolveStyleTarget(el, article) : null;
+    inspectedRef.current = target;
+    measureInspected();
+  }, [isStylePanelOpen, measureInspected]);
+
+  const clearInspect = useCallback(() => {
+    inspectedRef.current = null;
+    setInspectGeometry(null);
+  }, []);
+
+  // Closing the panel or re-rendering the document drops the highlight.
+  useEffect(() => {
+    if (!isStylePanelOpen) clearInspect();
+  }, [isStylePanelOpen, clearInspect]);
+  useEffect(() => {
+    if (inspectedRef.current) measureInspected();
+  }, [html, measureInspected]);
 
   // Handle double-click to start inline editing
   const handleDblClick = useCallback((e: MouseEvent) => {
@@ -428,12 +495,14 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
     const article = articleRef.current;
     if (!article) return;
     article.addEventListener('click', handleCheckboxClick);
+    article.addEventListener('click', handleInspectClick);
     article.addEventListener('dblclick', handleDblClick);
     return () => {
       article.removeEventListener('click', handleCheckboxClick);
+      article.removeEventListener('click', handleInspectClick);
       article.removeEventListener('dblclick', handleDblClick);
     };
-  }, [handleCheckboxClick, handleDblClick]);
+  }, [handleCheckboxClick, handleInspectClick, handleDblClick]);
 
   // The article's HTML was just rewritten (this runs after the innerHTML
   // effect above): re-anchor the toolbar to the block on the same source line,
@@ -474,8 +543,15 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
     <div
       ref={containerRef}
       className="preview-container h-full min-w-0 flex-1 overflow-auto"
-      onPointerMove={handleCodePointerMove}
-      onPointerLeave={scheduleHideCodeToolbar}
+      onPointerMove={(e) => {
+        handleCodePointerMove(e);
+        handleInspectPointerMove(e);
+      }}
+      onPointerLeave={() => {
+        scheduleHideCodeToolbar();
+        clearInspect();
+      }}
+      onScroll={inspectGeometry ? measureInspected : undefined}
       style={{
         position: 'relative',
         backgroundColor: styles.backgroundColor,
@@ -516,6 +592,9 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
           onCopy={handleCodeCopy}
           onFocusChange={handleCodeToolbarFocus}
         />
+      )}
+      {inspectGeometry && !editing && draggedWidth === null && (
+        <InspectOverlay geometry={inspectGeometry} />
       )}
       {editing && (
         <InlineEditor

@@ -109,6 +109,7 @@ const en = {
     terms: 'Terms',
   },
   toast: {
+    imageSaveFailed: "Couldn't add the image. Your browser may be out of storage space.",
     saved: 'Saved',
     documentLoaded: 'Document opened',
     folderCreated: 'Folder created',
@@ -149,7 +150,7 @@ const en = {
   dropOverlay: {
     label: 'File drop area',
     title: 'Drop your Markdown or Hangul file here',
-    formats: '.md, .markdown, .txt, .hwp and .hwpx files, or a folder of them',
+    formats: '.md, .markdown, .txt, .hwp and .hwpx files, or a folder of them. Drop images to add them to the document.',
   },
   print: {
     title: 'Print Preview',
@@ -331,6 +332,7 @@ const ko: AppStrings = {
     terms: '이용약관',
   },
   toast: {
+    imageSaveFailed: '이미지를 넣지 못했습니다. 브라우저 저장 공간이 부족할 수 있습니다.',
     saved: '저장되었습니다',
     documentLoaded: '문서를 불러왔습니다',
     folderCreated: '폴더가 생성되었습니다',
@@ -371,7 +373,7 @@ const ko: AppStrings = {
   dropOverlay: {
     label: '파일 드롭 영역',
     title: '마크다운 또는 한글 파일을 여기에 놓으세요',
-    formats: '.md, .markdown, .txt, .hwp, .hwpx 파일 또는 이 파일들이 든 폴더',
+    formats: '.md, .markdown, .txt, .hwp, .hwpx 파일 또는 이 파일들이 든 폴더. 이미지를 놓으면 문서에 들어갑니다.',
   },
   print: {
     title: '인쇄 미리보기',
@@ -551,6 +553,7 @@ const zh: AppStrings = {
     terms: '服务条款',
   },
   toast: {
+    imageSaveFailed: '无法添加图片，浏览器存储空间可能不足。',
     saved: '已保存',
     documentLoaded: '已打开文档',
     folderCreated: '已创建文件夹',
@@ -591,7 +594,7 @@ const zh: AppStrings = {
   dropOverlay: {
     label: '文件拖放区域',
     title: '把 Markdown 或韩文文件拖到这里',
-    formats: '支持 .md、.markdown、.txt、.hwp、.hwpx 文件，或包含这些文件的文件夹',
+    formats: '支持 .md、.markdown、.txt、.hwp、.hwpx 文件，或包含这些文件的文件夹。拖入图片会添加到文档中。',
   },
   print: {
     title: '打印预览',
@@ -771,6 +774,7 @@ const ja: AppStrings = {
     terms: '利用規約',
   },
   toast: {
+    imageSaveFailed: '画像を追加できませんでした。ブラウザの保存容量が不足している可能性があります。',
     saved: '保存しました',
     documentLoaded: '文書を開きました',
     folderCreated: 'フォルダを作成しました',
@@ -811,7 +815,7 @@ const ja: AppStrings = {
   dropOverlay: {
     label: 'ファイルのドロップ領域',
     title: 'Markdown またはハングルファイルをここにドロップ',
-    formats: '.md、.markdown、.txt、.hwp、.hwpx ファイル、またはそれらを含むフォルダーに対応',
+    formats: '.md、.markdown、.txt、.hwp、.hwpx ファイル、またはそれらを含むフォルダーに対応。画像をドロップすると文書に追加されます。',
   },
   print: {
     title: '印刷プレビュー',

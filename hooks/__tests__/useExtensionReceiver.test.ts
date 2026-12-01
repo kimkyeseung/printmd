@@ -62,7 +62,9 @@ describe('useExtensionReceiver', () => {
       sourceUrl: 'https://www.npmjs.com/package/left-pad',
     });
 
-    await waitFor(() => expect(tabs()).toHaveLength(1));
+    // The converter is a cold dynamic import (turndown); under a full parallel
+    // test run it can take longer than waitFor's default 1s.
+    await waitFor(() => expect(tabs()).toHaveLength(1), { timeout: 5000 });
     expect(tabs()[0].content).toBe('# left-pad\n\n- pads strings');
     expect(tabs()[0].title).toBe('left-pad');
     expect(window.location.search).toBe('');

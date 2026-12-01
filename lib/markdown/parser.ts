@@ -1,6 +1,8 @@
 import MarkdownIt from 'markdown-it';
 import { hljs } from './hljs';
 import { extractFrontmatter, blankFrontmatter, renderFrontmatterTable } from './frontmatter';
+import type { AlertType } from './alertTypes';
+import { localImageIdFromUrl } from '@/lib/images/localImages';
 
 const md = new MarkdownIt({
   html: true,
@@ -233,6 +235,86 @@ function inlineCheckboxPlugin(mdi: MarkdownIt) {
 
 md.use(inlineCheckboxPlugin);
 
+// Alert plugin: GitHub-style alerts (callouts).
+//
+//   > [!NOTE]
+//   > Body text
+//
+// The first line of a blockquote names the kind (NOTE, TIP, IMPORTANT,
+// WARNING, CAUTION — case-insensitive, as on GitHub). Text after the marker on
+// that line becomes a title. The blockquote renders as
+//   <div class="markdown-alert markdown-alert-note">
+//     <span class="markdown-alert-icon"></span>
+//     <div class="markdown-alert-body">[<p class="markdown-alert-title">…</p>] …</div>
+//   </div>
+// Runs before inline parsing so the marker line never reaches the text.
+const ALERT_MARKER_RE = /^\[!(note|tip|important|warning|caution)\][ \t]*([^\n]*)(?:\n|$)/i;
+
+function alertPlugin(mdi: MarkdownIt) {
+  mdi.core.ruler.after('block', 'alert', (state) => {
+    const tokens = state.tokens;
+
+    for (let i = 0; i < tokens.length; i++) {
+      const open = tokens[i];
+      if (open.type !== 'blockquote_open') continue;
+      if (tokens[i + 1]?.type !== 'paragraph_open' || tokens[i + 2]?.type !== 'inline') continue;
+
+      const inline = tokens[i + 2];
+      const match = inline.content.match(ALERT_MARKER_RE);
+      if (!match) continue;
+
+      const type = match[1].toLowerCase() as AlertType;
+      const title = match[2].trim();
+      const rest = inline.content.slice(match[0].length);
+
+      // Find the matching close at the same nesting level.
+      let close = -1;
+      for (let j = i + 1; j < tokens.length; j++) {
+        if (tokens[j].type === 'blockquote_close' && tokens[j].level === open.level) {
+          close = j;
+          break;
+        }
+      }
+      if (close === -1) continue;
+
+      open.tag = 'div';
+      open.attrJoin('class', `markdown-alert markdown-alert-${type}`);
+      tokens[close].tag = 'div';
+
+      const html = (content: string) => {
+        const t = new state.Token('html_block', '', 0);
+        t.content = content;
+        return t;
+      };
+
+      const bodyStart = [
+        html('<span class="markdown-alert-icon"></span><div class="markdown-alert-body">'),
+      ];
+      if (title) {
+        bodyStart.push(html(`<p class="markdown-alert-title">${mdi.utils.escapeHtml(title)}</p>\n`));
+      }
+
+      // Insert the body's closing tag first so index i stays valid.
+      tokens.splice(close, 0, html('</div>'));
+
+      if (rest.trim()) {
+        // The marker shared a paragraph with the body (`> [!NOTE]\n> text`):
+        // keep the paragraph, minus the marker line.
+        inline.content = rest;
+        for (const t of [tokens[i + 1], inline]) {
+          if (t.map) t.map = [t.map[0] + 1, t.map[1]];
+        }
+        tokens.splice(i + 1, 0, ...bodyStart);
+      } else {
+        // The marker stood alone in its paragraph: drop that paragraph.
+        tokens.splice(i + 1, 3, ...bodyStart);
+      }
+    }
+  });
+}
+
+md.use(alertPlugin);
+
 // Line annotation plugin: adds data-line / data-line-end to every block element
 // so the preview can map rendered blocks back to source lines.
 function lineAnnotationPlugin(mdi: MarkdownIt) {
@@ -267,6 +349,21 @@ function lineAnnotationPlugin(mdi: MarkdownIt) {
 }
 
 md.use(lineAnnotationPlugin);
+
+// Images stored in this browser (`![x](printmd-image:<id>)`) render without a
+// src: the views fill it in with the stored image's object URL after
+// sanitizing (lib/images/localImages.ts), since the sanitizer would drop an
+// unknown URL scheme and the browser can't load one anyway.
+const defaultImage = md.renderer.rules.image!;
+md.renderer.rules.image = function (tokens, idx, options, env, self) {
+  const token = tokens[idx];
+  const id = localImageIdFromUrl(token.attrGet('src') ?? '');
+  if (id) {
+    token.attrs = (token.attrs ?? []).filter(([name]) => name !== 'src');
+    token.attrSet('data-local-image', id);
+  }
+  return defaultImage(tokens, idx, options, env, self);
+};
 
 // Add target="_blank" to external links
 const defaultRender =

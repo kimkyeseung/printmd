@@ -2,6 +2,7 @@
 
 import { useEffect, useImperativeHandle, useRef, useState, useMemo } from 'react';
 import { parseMarkdown } from '@/lib/markdown/parser';
+import { useLocalImageHtml } from '@/hooks/useLocalImages';
 import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { useStyleStore } from '@/stores';
 import { mmToPx } from '@/lib/print/paperSizes';
@@ -56,7 +57,7 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
   const elementStyles = useStyleStore((state) => state.elementStyles);
   const customFonts = useStyleStore((state) => state.customFonts);
 
-  const html = useMemo(() => sanitizeHtml(parseMarkdown(markdown)), [markdown]);
+  const html = useLocalImageHtml(useMemo(() => sanitizeHtml(parseMarkdown(markdown)), [markdown]));
   const docTitle = useMemo(() => extractTitle(markdown), [markdown]);
   const geometry = useMemo(() => getPrintGeometry(settings), [settings]);
   const colors = useMemo(
