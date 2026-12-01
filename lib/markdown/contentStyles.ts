@@ -1,5 +1,6 @@
 import { resolveCodePalette, type CodeThemeId } from './codeThemes';
 import { sanitizeCssColor } from '@/lib/sanitize/cssValue';
+import { ALERT_TYPES, type AlertType } from './alertTypes';
 
 interface ContentStyleOptions {
   linkColor?: string;
@@ -124,6 +125,7 @@ export function getContentStyles(options?: ContentStyleOptions): string {
     .preview-content blockquote p:last-child {
       margin-bottom: 0;
     }
+${getAlertStyles(isLightText)}
     .preview-content code {
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       font-size: 0.875em;
@@ -359,6 +361,130 @@ function getSyntaxHighlightStyles(codeBg: string, codeTheme: CodeThemeId): strin
     ${s} .hljs-addition { color: ${c.addition}; background-color: ${c.additionBg}; }
     ${s} .hljs-deletion { color: ${c.deletion}; background-color: ${c.deletionBg}; }
   `;
+}
+
+/**
+ * Accent colours for GitHub-style alerts (`> [!NOTE]` …), one pair per kind:
+ * the first for light pages, the second for dark ones (picked from the text
+ * colour, like the other overlays).
+ */
+const ALERT_COLORS: Record<AlertType, [light: string, dark: string]> = {
+  note: ['#0969da', '#4493f8'],
+  tip: ['#1a7f37', '#3fb950'],
+  important: ['#8250df', '#ab7df8'],
+  warning: ['#9a6700', '#d29922'],
+  caution: ['#cf222e', '#f85149'],
+};
+
+/** 16×16 stroked icons, drawn in the accent colour through a CSS mask. */
+const ALERT_ICON_PATHS: Record<AlertType, string> = {
+  note: '<circle cx="8" cy="8" r="6.5"/><path d="M8 7.25V11"/><circle cx="8" cy="5" r=".4"/>',
+  tip: '<path d="M5.75 10.75c-1.3-.85-2.25-2.35-2.25-4.1a4.5 4.5 0 0 1 9 0c0 1.75-.95 3.25-2.25 4.1v1h-4.5z"/><path d="M6.25 14.25h3.5"/>',
+  important: '<path d="M2.75 2h10.5c.7 0 1.25.55 1.25 1.25v7c0 .7-.55 1.25-1.25 1.25H8.5l-3.25 2.75V11.5h-2.5c-.7 0-1.25-.55-1.25-1.25v-7C1.5 2.55 2.05 2 2.75 2z"/><path d="M8 4.5v3"/><circle cx="8" cy="9.4" r=".4"/>',
+  warning: '<path d="M8 1.75l6.75 12H1.25z"/><path d="M8 6v3.25"/><circle cx="8" cy="11.5" r=".4"/>',
+  caution: '<path d="M5.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8H5.3l-3.8-3.8V5.3z"/><path d="M8 4.75v3.75"/><circle cx="8" cy="10.9" r=".4"/>',
+};
+
+function alertIconUrl(type: AlertType): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ALERT_ICON_PATHS[type]}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+/** How strongly the accent tints an alert's background, on light and dark pages. */
+const ALERT_BG_ALPHA = { light: 0.06, dark: 0.1 };
+/** How strongly the accent tints an alert's border. */
+const ALERT_BORDER_ALPHA = 0.3;
+
+/**
+ * The custom properties that make `color` an alert's accent: the colour itself
+ * and its RGB channels, which the base rule tints with rgba() (no color-mix(),
+ * for older browsers). Colours other than hex or rgb() set the accent only, so
+ * the tints keep the kind's default. Used by the base styles and by the
+ * per-kind element styles from the style panel.
+ */
+export function alertAccentProperties(color: string): string[] {
+  const safe = sanitizeCssColor(color);
+  if (!safe) return [];
+  const rgb = parseHex(safe) ?? parseRgb(safe);
+  return [`--alert-color: ${safe}`, ...(rgb ? [`--alert-rgb: ${rgb.join(', ')}`] : [])];
+}
+
+function parseRgb(color: string): [number, number, number] | null {
+  const m = color.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+
+/**
+ * GitHub-style alert boxes. Each kind sets only its accent and icon; the
+ * shared `.markdown-alert` rule tints the background and border from the
+ * accent, so changing a kind's accent in the style panel (the alertNote …
+ * elements) retints its whole box. The common 알림 element (same specificity,
+ * emitted later) sets type and spacing for every kind; a kind's own
+ * background or border colour (one class more specific) wins.
+ */
+function getAlertStyles(isLightText: boolean): string {
+  const bgAlpha = isLightText ? ALERT_BG_ALPHA.dark : ALERT_BG_ALPHA.light;
+  const kinds = ALERT_TYPES.map((type) => `
+    .preview-content .markdown-alert-${type} {
+      ${alertAccentProperties(ALERT_COLORS[type][isLightText ? 1 : 0]).join(';\n      ')};
+      --alert-icon: ${alertIconUrl(type)};
+    }`).join('');
+  return `
+    .preview-content .markdown-alert {
+      --alert-bg: rgba(var(--alert-rgb), ${bgAlpha});
+      --alert-border: rgba(var(--alert-rgb), ${ALERT_BORDER_ALPHA});
+      display: flex;
+      gap: 0.75em;
+      margin: 0 0 1em;
+      padding: 0.75em 1em;
+      border: 1px solid var(--alert-border);
+      border-radius: 8px;
+      background-color: var(--alert-bg);
+      break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }${kinds}
+    .preview-content .markdown-alert-icon {
+      flex: none;
+      width: 1.15em;
+      height: 1.15em;
+      margin-top: 0.2em;
+      background-color: var(--alert-color);
+      -webkit-mask: var(--alert-icon) center / contain no-repeat;
+      mask: var(--alert-icon) center / contain no-repeat;
+    }
+    .preview-content .markdown-alert-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .preview-content .markdown-alert-body > :last-child {
+      margin-bottom: 0;
+    }
+    .preview-content .markdown-alert-title {
+      margin-bottom: 0.25em;
+      font-weight: 600;
+      color: var(--alert-color);
+    }`;
+}
+
+/**
+ * An alert kind's colours as they render, as hex, for the style panel's
+ * pickers: its accent (`accent` if the user picked one, else the theme
+ * default) and the background and border tints mixed from it over the page.
+ */
+export function getAlertDefaultColors(
+  type: AlertType,
+  textColor: string,
+  pageBackground: string,
+  accent?: string,
+): { accent: string; background: string; border: string } {
+  const dark = isLight(textColor);
+  const resolved = accent || ALERT_COLORS[type][dark ? 1 : 0];
+  const rgb = parseHex(resolved);
+  if (!rgb) return { accent: resolved, background: pageBackground, border: resolved };
+  const bgAlpha = dark ? ALERT_BG_ALPHA.dark : ALERT_BG_ALPHA.light;
+  const background = blend(rgb, pageBackground, bgAlpha);
+  return { accent: resolved, background, border: blend(rgb, background, ALERT_BORDER_ALPHA) };
 }
 
 /** Strength of the text-colour tint behind the frontmatter card. */

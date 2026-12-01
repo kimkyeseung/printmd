@@ -1,0 +1,743 @@
+import type { Locale } from '@/lib/i18n/config';
+
+/**
+ * The sample document a first-time visitor sees in the editor. It doubles as a
+ * tour of what printmd renders, so when a user-visible Markdown feature lands
+ * (a new syntax, a new styleable element) show it here in every locale.
+ *
+ * Template literals: escape backticks as \` and never write a `${` sequence.
+ */
+export const DEFAULT_CONTENT: Record<Locale, string> = {
+  ko: `---
+title: printmd 둘러보기
+description: printmd에서 쓸 수 있는 마크다운 문법 예시
+tags: [마크다운, PDF, 예시]
+---
+
+# printmd
+
+**마크다운을 가장 예쁜 PDF로 만드는 가장 쉬운 방법.**
+
+무료, 회원가입 없이, 브라우저에서 바로. 이 문서는 printmd에서 쓸 수 있는 문법을 한눈에 보여주는 예시입니다. 마음껏 고치고 지워 보세요.
+
+> [!TIP]
+> 맨 위 \`---\` 사이에 적은 내용은 **문서 정보** 카드로 표시됩니다. 블로그 글이나 프롬프트 문서의 제목·태그 같은 정보를 적어 두기 좋습니다.
+
+## 주요 기능
+
+- **실시간 미리보기** — 편집하면서 결과를 바로 확인
+- **15가지 프리셋** — 클릭 한 번으로 문서 분위기 전환
+- **요소별 스타일 편집** — 제목, 본문, 표, 코드블럭, 알림까지 글꼴·색상·여백을 세밀하게
+- **인라인 편집** — 미리보기에서 블록을 더블클릭해 바로 수정
+- **PDF 저장·인쇄** — 글자를 선택하고 검색할 수 있는 PDF
+- **공유 링크** — 문서와 스타일을 링크 하나로 전달
+- **파일 열기** — \`.md\` 파일, 폴더째 끌어다 놓기, 한글(HWP·HWPX) 파일까지
+
+## 시작하기
+
+1. 마크다운을 직접 쓰거나 파일을 끌어다 놓으세요
+2. 미리보기에서 결과를 실시간으로 확인하세요
+3. **스타일** 패널에서 프리셋을 고르고 원하는 대로 꾸미세요
+4. **PDF로 저장**하거나 바로 **인쇄**하세요
+
+## 알림
+
+GitHub와 같은 문법으로 눈에 띄는 안내 상자를 만들 수 있습니다. 인용문(\`>\`) 첫 줄에 종류를 적으면 됩니다.
+
+\`\`\`markdown
+> [!NOTE]
+> 알아 두면 좋은 내용
+\`\`\`
+
+> [!NOTE]
+> 참고할 만한 정보를 적습니다. 훑어 읽을 때도 놓치지 않게 해 줍니다.
+
+> [!TIP]
+> 더 잘 쓰는 방법이나 요령을 알려 줍니다.
+
+> [!IMPORTANT]
+> 목표를 이루기 위해 꼭 알아야 하는 내용입니다.
+
+> [!WARNING]
+> 문제가 생기지 않도록 바로 주의해야 하는 내용입니다.
+
+> [!CAUTION]
+> 되돌릴 수 없거나 위험할 수 있는 작업을 알립니다.
+
+> [!NOTE] 제목도 달 수 있어요
+> \`[!NOTE]\` 뒤에 글을 쓰면 굵은 제목이 됩니다. 스타일 패널의 **알림** 요소에서 배경·테두리·여백을 바꿔 보세요.
+
+## 텍스트 서식
+
+마크다운은 다양한 **텍스트 서식**을 지원합니다:
+
+- **굵게** — 강조하고 싶은 텍스트
+- *기울임* — 부드러운 강조
+- ~~취소선~~ — 삭제된 내용 표시
+- \`인라인 코드\` — 코드나 명령어를 본문 안에 표시
+- **굵게 + *기울임*** — 조합도 가능합니다
+- H<sub>2</sub>O, E = mc<sup>2</sup> — HTML로 아래첨자·위첨자도 쓸 수 있습니다
+
+링크도 간단합니다: [printmd 홈페이지](https://printmd.app). 주소만 적어도 링크가 됩니다: https://printmd.app
+
+## 할 일 목록
+
+미리보기에서 체크박스를 클릭하면 마크다운도 함께 바뀝니다.
+
+- [x] 마크다운 에디터 열기
+- [x] 프리셋 고르기
+- [ ] 알림 상자 꾸며 보기
+- [ ] PDF로 저장하기
+
+## 코드블럭
+
+언어를 적으면 문법 강조가 적용됩니다. 색은 스타일 패널 **코드블럭**의 코드 테마에서 바꿀 수 있습니다.
+
+\`\`\`javascript
+// printmd에서 코드블럭을 테스트해 보세요
+function greet(name) {
+  return 'Hello, ' + name + '! Welcome to printmd.';
+}
+
+console.log(greet('World'));
+\`\`\`
+
+\`\`\`python
+# Python도 지원합니다
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+print(list(fibonacci(10)))
+\`\`\`
+
+\`\`\`bash
+# 터미널 명령어
+npm install && npm run build
+\`\`\`
+
+## 테이블
+
+열마다 왼쪽·가운데·오른쪽 정렬을 정할 수 있습니다.
+
+| 기능 | 설명 | 단축키 |
+|:-----|:-----|:------:|
+| 저장 | 문서 저장 | \`Ctrl/⌘ + S\` |
+| 인쇄 | PDF 저장 및 인쇄 | \`Ctrl/⌘ + P\` |
+| 스타일 | 스타일 패널 열기·닫기 | \`Ctrl/⌘ + Shift + S\` |
+| 새 탭 | 새 문서 탭 | \`Alt + N\` |
+| 전체 화면 | 미리보기 전체 화면 | \`F11\` |
+
+| 프리셋 | 어울리는 문서 | 추천도 |
+|--------|---------------|-------:|
+| Document | 보고서, 기획서 | ★★★ |
+| Academic | 논문, 과제 | ★★☆ |
+| Notebook | 메모, 회의록 | ★★☆ |
+
+## 목록
+
+- 마크다운 문법
+  - 블록 요소
+    - 제목 (h1~h6)
+    - 문단, 인용문, 알림
+    - 코드블럭, 테이블
+  - 인라인 요소
+    - 굵게, 기울임, 취소선
+    - 링크, 이미지, 인라인 코드
+
+1. 문서 쓰기
+   1. 마크다운으로 내용 작성
+   2. 미리보기로 확인
+2. 꾸미기
+   1. 프리셋 고르기
+   2. 필요하면 요소별 스타일 조정
+3. 내보내기
+   1. PDF로 저장
+   2. 또는 공유 링크 복사
+
+## 제목 단계
+
+### h3 세 번째 단계 제목
+
+#### h4 네 번째 단계 제목
+
+##### h5 다섯 번째 단계 제목
+
+###### h6 여섯 번째 단계 제목
+
+## 인용문
+
+> 마크다운을 쓰세요. 원하는 스타일대로 printmd가 꾸며드립니다.
+
+> 미리보기에서 아무 블록이나 더블클릭하면 그 블록의 마크다운을 바로 고칠 수 있습니다.
+>
+> > 수정한 뒤 \`Ctrl/⌘ + Enter\`로 확정, \`Escape\`로 취소하세요.
+
+## 이미지
+
+마크다운 문법과 HTML 태그 모두 지원합니다:
+
+![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="크기 조절 예시">
+
+---
+
+## 슬라이드처럼 보기
+
+\`---\` 구분선으로 나눈 부분은 슬라이드 모드에서 한 장씩 넘겨 볼 수 있습니다. 발표 자료도 마크다운 하나로 준비해 보세요.
+
+*지금 바로 마크다운을 붙여넣거나 파일을 끌어다 놓아 시작하세요.*
+`,
+  en: `---
+title: A tour of printmd
+description: Examples of the Markdown you can use in printmd
+tags: [markdown, pdf, example]
+---
+
+# printmd
+
+**The easiest way to turn Markdown into beautifully styled PDFs.**
+
+Free. No signup. Right in your browser. This document shows the Markdown printmd understands at a glance. Edit it, break it, delete it.
+
+> [!TIP]
+> What you write between the \`---\` lines at the very top shows up as a **document info** card. It's a handy place for the title and tags of a blog post or a prompt.
+
+## Key Features
+
+- **Live preview** — See the result as you type
+- **15 presets** — Change the whole look with one click
+- **Per-element styling** — Fine-tune fonts, colors and spacing for headings, body text, tables, code blocks and alerts
+- **Inline editing** — Double-click a block in the preview to edit it
+- **PDF and print** — PDFs whose text you can select and search
+- **Share links** — Send a document and its styles as one link
+- **Open files** — \`.md\` files, whole folders by drag and drop, even Hangul (HWP/HWPX) files
+
+## Getting Started
+
+1. Type Markdown or drop a file in
+2. Watch the preview update as you write
+3. Pick a preset in the **Style** panel and make it yours
+4. **Save as PDF** or **print** right away
+
+## Alerts
+
+Make notices that stand out, with the same syntax as GitHub. Put the kind on the first line of a blockquote (\`>\`).
+
+\`\`\`markdown
+> [!NOTE]
+> Something worth knowing
+\`\`\`
+
+> [!NOTE]
+> Useful information that readers should notice, even when skimming.
+
+> [!TIP]
+> Advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information readers need to reach their goal.
+
+> [!WARNING]
+> Something that needs attention right away to avoid problems.
+
+> [!CAUTION]
+> The possible risks or irreversible results of an action.
+
+> [!NOTE] You can add a title
+> Text after \`[!NOTE]\` becomes a bold title. Try changing the background, border and spacing under the **Alert** element in the Style panel.
+
+## Text Formatting
+
+Markdown supports plenty of **text formatting**:
+
+- **Bold** — Emphasize important text
+- *Italic* — Subtle emphasis
+- ~~Strikethrough~~ — Mark removed content
+- \`Inline code\` — Show code or commands within a sentence
+- **Bold + *italic*** — Combine them freely
+- H<sub>2</sub>O, E = mc<sup>2</sup> — Subscript and superscript with HTML
+
+Links are simple too: [printmd homepage](https://printmd.app). A bare address becomes a link as well: https://printmd.app
+
+## Task List
+
+Click a checkbox in the preview and the Markdown changes with it.
+
+- [x] Open the Markdown editor
+- [x] Pick a preset
+- [ ] Style the alert boxes
+- [ ] Save as PDF
+
+## Code Blocks
+
+Name the language to get syntax highlighting. Change the colors with the code theme under **Code Block** in the Style panel.
+
+\`\`\`javascript
+// Try a code block in printmd
+function greet(name) {
+  return 'Hello, ' + name + '! Welcome to printmd.';
+}
+
+console.log(greet('World'));
+\`\`\`
+
+\`\`\`python
+# Python works too
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+print(list(fibonacci(10)))
+\`\`\`
+
+\`\`\`bash
+# Terminal commands
+npm install && npm run build
+\`\`\`
+
+## Tables
+
+Align each column left, center or right.
+
+| Action | What it does | Shortcut |
+|:-------|:-------------|:--------:|
+| Save | Save the document | \`Ctrl/⌘ + S\` |
+| Print | Save as PDF or print | \`Ctrl/⌘ + P\` |
+| Style | Open or close the Style panel | \`Ctrl/⌘ + Shift + S\` |
+| New tab | Open a new document tab | \`Alt + N\` |
+| Full screen | Full-screen preview | \`F11\` |
+
+| Preset | Good for | Rating |
+|--------|----------|-------:|
+| Document | Reports, proposals | ★★★ |
+| Academic | Papers, assignments | ★★☆ |
+| Notebook | Notes, meeting minutes | ★★☆ |
+
+## Lists
+
+- Markdown syntax
+  - Block elements
+    - Headings (h1–h6)
+    - Paragraphs, blockquotes, alerts
+    - Code blocks, tables
+  - Inline elements
+    - Bold, italic, strikethrough
+    - Links, images, inline code
+
+1. Write
+   1. Draft the content in Markdown
+   2. Check the preview
+2. Style
+   1. Pick a preset
+   2. Adjust individual elements if needed
+3. Export
+   1. Save as PDF
+   2. Or copy a share link
+
+## Heading Levels
+
+### h3 Third-Level Heading
+
+#### h4 Fourth-Level Heading
+
+##### h5 Fifth-Level Heading
+
+###### h6 Sixth-Level Heading
+
+## Blockquotes
+
+> Write Markdown. Let printmd handle the styling.
+
+> Double-click any block in the preview to edit its Markdown right there.
+>
+> > Press \`Ctrl/⌘ + Enter\` to confirm, \`Escape\` to cancel.
+
+## Images
+
+Both Markdown syntax and HTML tags work:
+
+![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="Resized image example">
+
+---
+
+## View It as Slides
+
+Each part separated by a \`---\` line becomes a slide in slide mode. Prepare a talk from a single Markdown file.
+
+*Paste your Markdown or drop a file in to get started.*
+`,
+  zh: `---
+title: printmd 导览
+description: printmd 支持的 Markdown 语法示例
+tags: [Markdown, PDF, 示例]
+---
+
+# printmd
+
+**把 Markdown 变成精美 PDF 的最简单方法。**
+
+免费、无需注册、在浏览器中直接使用。本文档一次展示 printmd 支持的语法，可以随意修改或删除。
+
+> [!TIP]
+> 写在最上方两行 \`---\` 之间的内容会显示为**文档信息**卡片，适合记录博客文章或提示词文档的标题、标签等信息。
+
+## 主要功能
+
+- **实时预览** — 边写边看结果
+- **15 种预设** — 一键切换文档风格
+- **按元素编辑样式** — 精细调整标题、正文、表格、代码块和提示框的字体、颜色与间距
+- **行内编辑** — 在预览中双击任意块即可直接修改
+- **PDF 保存与打印** — 生成可选择、可搜索文字的 PDF
+- **分享链接** — 用一个链接发送文档和样式
+- **打开文件** — 支持 \`.md\` 文件、拖入整个文件夹，甚至韩文（HWP·HWPX）文件
+
+## 快速开始
+
+1. 直接输入 Markdown 或拖入文件
+2. 在预览中实时查看结果
+3. 在**样式**面板中选择预设并按需调整
+4. **保存为 PDF** 或直接**打印**
+
+## 提示框
+
+使用与 GitHub 相同的语法制作醒目的提示框。只需在引用（\`>\`）的第一行写上类型。
+
+\`\`\`markdown
+> [!NOTE]
+> 值得了解的内容
+\`\`\`
+
+> [!NOTE]
+> 用于补充说明，即使快速浏览也不容易错过。
+
+> [!TIP]
+> 介绍更好用的方法或小技巧。
+
+> [!IMPORTANT]
+> 达成目标必须了解的关键信息。
+
+> [!WARNING]
+> 需要立即注意、以免出现问题的内容。
+
+> [!CAUTION]
+> 提醒某项操作可能有风险或无法撤销。
+
+> [!NOTE] 也可以加标题
+> 在 \`[!NOTE]\` 后面写的文字会成为粗体标题。试着在样式面板的**提示框**元素中修改背景、边框和间距。
+
+## 文本格式
+
+Markdown 支持多种**文本格式**：
+
+- **粗体** — 强调重要内容
+- *斜体* — 柔和的强调
+- ~~删除线~~ — 标记已删除的内容
+- \`行内代码\` — 在正文中显示代码或命令
+- **粗体 + *斜体*** — 可以自由组合
+- H<sub>2</sub>O、E = mc<sup>2</sup> — 用 HTML 写下标和上标
+
+链接也很简单：[printmd 主页](https://printmd.app)。只写网址也会自动变成链接：https://printmd.app
+
+## 待办列表
+
+在预览中点击复选框，Markdown 也会同步更新。
+
+- [x] 打开 Markdown 编辑器
+- [x] 选择预设
+- [ ] 美化提示框
+- [ ] 保存为 PDF
+
+## 代码块
+
+写上语言名称即可启用语法高亮。颜色可以在样式面板**代码块**的代码主题中更改。
+
+\`\`\`javascript
+// 在 printmd 中试试代码块
+function greet(name) {
+  return 'Hello, ' + name + '! Welcome to printmd.';
+}
+
+console.log(greet('World'));
+\`\`\`
+
+\`\`\`python
+# 也支持 Python
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+print(list(fibonacci(10)))
+\`\`\`
+
+\`\`\`bash
+# 终端命令
+npm install && npm run build
+\`\`\`
+
+## 表格
+
+每一列都可以设置左对齐、居中或右对齐。
+
+| 操作 | 说明 | 快捷键 |
+|:-----|:-----|:------:|
+| 保存 | 保存文档 | \`Ctrl/⌘ + S\` |
+| 打印 | 保存为 PDF 或打印 | \`Ctrl/⌘ + P\` |
+| 样式 | 打开或关闭样式面板 | \`Ctrl/⌘ + Shift + S\` |
+| 新标签页 | 新建文档标签页 | \`Alt + N\` |
+| 全屏 | 全屏预览 | \`F11\` |
+
+| 预设 | 适合的文档 | 推荐度 |
+|------|------------|-------:|
+| Document | 报告、方案 | ★★★ |
+| Academic | 论文、作业 | ★★☆ |
+| Notebook | 笔记、会议记录 | ★★☆ |
+
+## 列表
+
+- Markdown 语法
+  - 块级元素
+    - 标题（h1–h6）
+    - 段落、引用、提示框
+    - 代码块、表格
+  - 行内元素
+    - 粗体、斜体、删除线
+    - 链接、图片、行内代码
+
+1. 撰写
+   1. 用 Markdown 写内容
+   2. 在预览中确认
+2. 美化
+   1. 选择预设
+   2. 按需调整各元素样式
+3. 导出
+   1. 保存为 PDF
+   2. 或复制分享链接
+
+## 标题层级
+
+### h3 三级标题
+
+#### h4 四级标题
+
+##### h5 五级标题
+
+###### h6 六级标题
+
+## 引用
+
+> 只管写 Markdown，样式交给 printmd。
+
+> 在预览中双击任意块，就能直接修改该块的 Markdown。
+>
+> > 修改后按 \`Ctrl/⌘ + Enter\` 确认，按 \`Escape\` 取消。
+
+## 图片
+
+Markdown 语法和 HTML 标签都支持：
+
+![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="调整尺寸示例">
+
+---
+
+## 以幻灯片查看
+
+用 \`---\` 分隔线隔开的每一部分，在幻灯片模式中都会成为一页。一个 Markdown 文件就能准备演示文稿。
+
+*现在就粘贴 Markdown 或拖入文件开始吧。*
+`,
+  ja: `---
+title: printmd ツアー
+description: printmd で使える Markdown 記法の例
+tags: [Markdown, PDF, サンプル]
+---
+
+# printmd
+
+**Markdown をきれいな PDF にするいちばん簡単な方法。**
+
+無料、登録不要、ブラウザですぐに使えます。この文書は printmd で使える記法をひと目で見せるサンプルです。自由に書き換えたり消したりしてみてください。
+
+> [!TIP]
+> 先頭の \`---\` で囲んだ部分は**文書情報**カードとして表示されます。ブログ記事やプロンプト文書のタイトル・タグなどを書いておくのに便利です。
+
+## 主な機能
+
+- **リアルタイムプレビュー** — 書きながら結果をすぐ確認
+- **15 種類のプリセット** — ワンクリックで雰囲気を切り替え
+- **要素ごとのスタイル編集** — 見出し、本文、表、コードブロック、アラートのフォント・色・余白を細かく調整
+- **インライン編集** — プレビューでブロックをダブルクリックしてその場で修正
+- **PDF 保存・印刷** — 文字を選択・検索できる PDF
+- **共有リンク** — 文書とスタイルをリンクひとつで送信
+- **ファイルを開く** — \`.md\` ファイル、フォルダごとのドラッグ＆ドロップ、韓国語の HWP・HWPX ファイルにも対応
+
+## はじめかた
+
+1. Markdown を直接書くか、ファイルをドラッグ＆ドロップします
+2. プレビューで結果をリアルタイムに確認します
+3. **スタイル**パネルでプリセットを選び、好みに整えます
+4. **PDF で保存**するか、そのまま**印刷**します
+
+## アラート
+
+GitHub と同じ記法で目立つ案内ボックスを作れます。引用（\`>\`）の 1 行目に種類を書くだけです。
+
+\`\`\`markdown
+> [!NOTE]
+> 知っておくと役立つこと
+\`\`\`
+
+> [!NOTE]
+> 参考になる情報です。流し読みでも見落としにくくなります。
+
+> [!TIP]
+> もっと上手に使うためのコツを伝えます。
+
+> [!IMPORTANT]
+> 目的を達成するために必ず知っておくべき内容です。
+
+> [!WARNING]
+> 問題を避けるため、すぐに注意が必要な内容です。
+
+> [!CAUTION]
+> 元に戻せない、または危険な操作であることを知らせます。
+
+> [!NOTE] タイトルも付けられます
+> \`[!NOTE]\` の後に書いた文字が太字のタイトルになります。スタイルパネルの**アラート**要素で背景・枠線・余白を変えてみてください。
+
+## テキストの書式
+
+Markdown はさまざまな**テキスト書式**に対応しています：
+
+- **太字** — 強調したいテキスト
+- *斜体* — やわらかな強調
+- ~~取り消し線~~ — 削除した内容を示す
+- \`インラインコード\` — 本文中にコードやコマンドを表示
+- **太字 + *斜体*** — 組み合わせも可能
+- H<sub>2</sub>O、E = mc<sup>2</sup> — HTML で下付き・上付き文字も書けます
+
+リンクも簡単です：[printmd ホームページ](https://printmd.app)。URL だけ書いてもリンクになります：https://printmd.app
+
+## ToDo リスト
+
+プレビューでチェックボックスをクリックすると、Markdown も一緒に変わります。
+
+- [x] Markdown エディターを開く
+- [x] プリセットを選ぶ
+- [ ] アラートボックスを整える
+- [ ] PDF で保存する
+
+## コードブロック
+
+言語名を書くとシンタックスハイライトが付きます。色はスタイルパネルの**コードブロック**にあるコードテーマで変えられます。
+
+\`\`\`javascript
+// printmd でコードブロックを試してみましょう
+function greet(name) {
+  return 'Hello, ' + name + '! Welcome to printmd.';
+}
+
+console.log(greet('World'));
+\`\`\`
+
+\`\`\`python
+# Python にも対応しています
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+print(list(fibonacci(10)))
+\`\`\`
+
+\`\`\`bash
+# ターミナルのコマンド
+npm install && npm run build
+\`\`\`
+
+## 表
+
+列ごとに左寄せ・中央・右寄せを指定できます。
+
+| 操作 | 説明 | ショートカット |
+|:-----|:-----|:--------------:|
+| 保存 | 文書を保存 | \`Ctrl/⌘ + S\` |
+| 印刷 | PDF で保存・印刷 | \`Ctrl/⌘ + P\` |
+| スタイル | スタイルパネルの開閉 | \`Ctrl/⌘ + Shift + S\` |
+| 新しいタブ | 新しい文書タブ | \`Alt + N\` |
+| 全画面 | プレビューを全画面表示 | \`F11\` |
+
+| プリセット | 向いている文書 | おすすめ度 |
+|------------|----------------|-----------:|
+| Document | 報告書、企画書 | ★★★ |
+| Academic | 論文、課題 | ★★☆ |
+| Notebook | メモ、議事録 | ★★☆ |
+
+## リスト
+
+- Markdown の記法
+  - ブロック要素
+    - 見出し（h1〜h6）
+    - 段落、引用、アラート
+    - コードブロック、表
+  - インライン要素
+    - 太字、斜体、取り消し線
+    - リンク、画像、インラインコード
+
+1. 書く
+   1. Markdown で内容を書く
+   2. プレビューで確認する
+2. 整える
+   1. プリセットを選ぶ
+   2. 必要なら要素ごとにスタイルを調整する
+3. 書き出す
+   1. PDF で保存する
+   2. または共有リンクをコピーする
+
+## 見出しのレベル
+
+### h3 第 3 レベルの見出し
+
+#### h4 第 4 レベルの見出し
+
+##### h5 第 5 レベルの見出し
+
+###### h6 第 6 レベルの見出し
+
+## 引用
+
+> Markdown を書くだけ。スタイルは printmd におまかせ。
+
+> プレビューで任意のブロックをダブルクリックすると、そのブロックの Markdown をその場で直せます。
+>
+> > 修正したら \`Ctrl/⌘ + Enter\` で確定、\`Escape\` でキャンセルします。
+
+## 画像
+
+Markdown 記法と HTML タグの両方に対応しています：
+
+![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="サイズ変更の例">
+
+---
+
+## スライドとして見る
+
+\`---\` の区切り線で分けた部分は、スライドモードで 1 枚ずつめくって見られます。発表資料も Markdown ひとつで準備できます。
+
+*さっそく Markdown を貼り付けるか、ファイルをドラッグ＆ドロップして始めましょう。*
+`,
+};
