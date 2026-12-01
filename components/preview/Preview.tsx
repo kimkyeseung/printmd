@@ -17,6 +17,7 @@ import type { CodeThemeId } from '@/lib/markdown/codeThemes';
 import { resolveStyleTarget, type StyleTarget } from '@/lib/preview/styleTarget';
 import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './InspectOverlay';
 import { useClientDictionary } from '@/hooks/useClientLocale';
+import { useLocalImageHtml } from '@/hooks/useLocalImages';
 
 /** The code block under the pointer, positioned in the container's coordinates. */
 interface HoveredCode {
@@ -223,12 +224,15 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
     setEditing(null);
   }
 
+  // With images stored in this browser filled in once they load.
+  const displayHtml = useLocalImageHtml(html);
+
   // Update article innerHTML when html changes
   useEffect(() => {
     if (articleRef.current) {
-      articleRef.current.innerHTML = html;
+      articleRef.current.innerHTML = displayHtml;
     }
-  }, [html]);
+  }, [displayHtml]);
 
   // Handle checkbox click toggle
   const handleCheckboxClick = useCallback((e: MouseEvent) => {

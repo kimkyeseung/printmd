@@ -2,6 +2,7 @@ import MarkdownIt from 'markdown-it';
 import { hljs } from './hljs';
 import { extractFrontmatter, blankFrontmatter, renderFrontmatterTable } from './frontmatter';
 import type { AlertType } from './alertTypes';
+import { localImageIdFromUrl } from '@/lib/images/localImages';
 
 const md = new MarkdownIt({
   html: true,
@@ -348,6 +349,21 @@ function lineAnnotationPlugin(mdi: MarkdownIt) {
 }
 
 md.use(lineAnnotationPlugin);
+
+// Images stored in this browser (`![x](printmd-image:<id>)`) render without a
+// src: the views fill it in with the stored image's object URL after
+// sanitizing (lib/images/localImages.ts), since the sanitizer would drop an
+// unknown URL scheme and the browser can't load one anyway.
+const defaultImage = md.renderer.rules.image!;
+md.renderer.rules.image = function (tokens, idx, options, env, self) {
+  const token = tokens[idx];
+  const id = localImageIdFromUrl(token.attrGet('src') ?? '');
+  if (id) {
+    token.attrs = (token.attrs ?? []).filter(([name]) => name !== 'src');
+    token.attrSet('data-local-image', id);
+  }
+  return defaultImage(tokens, idx, options, env, self);
+};
 
 // Add target="_blank" to external links
 const defaultRender =

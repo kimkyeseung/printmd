@@ -10,6 +10,9 @@ import { syntaxHighlighting, indentOnInput, bracketMatching } from '@codemirror/
 import { markdownHighlightStyle } from './markdownHighlight';
 import type { EditorProps } from '@/types/editor';
 import { useAppStrings } from '@/lib/i18n/appStrings';
+import { toast } from 'sonner';
+import { registerEditorInserter } from '@/lib/editor/editorBridge';
+import { insertLocalImages, isImageFile } from '@/lib/images/insertImages';
 
 export interface EditorRef {
   insertText: (before: string, after?: string) => void;
@@ -24,6 +27,10 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
   // The view is created once; the locale can't change without a remount.
   const placeholderRef = useRef(t.editor.placeholder);
   const labelRef = useRef(t.editor.label);
+  const imageErrorRef = useRef(t.toast.imageSaveFailed);
+  useEffect(() => {
+    imageErrorRef.current = t.toast.imageSaveFailed;
+  }, [t]);
 
   // Keep onChange ref updated
   useEffect(() => {
@@ -74,6 +81,19 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
     // Rich pastes (an answer copied out of ChatGPT, Claude or Gemini) arrive
     // as HTML whose plain-text twin has lost the Markdown structure. Convert
     // the HTML instead; the converter loads only when such a paste happens.
+    // Pasted images (a screenshot, an image copied from a page) are stored in
+    // this browser and inserted as a reference. Checked before the rich-text
+    // paste below: copying an image from a page also puts an <img> in text/html.
+    const imagePaste = EditorView.domEventHandlers({
+      paste(event) {
+        const files = [...(event.clipboardData?.files ?? [])].filter(isImageFile);
+        if (files.length === 0) return false;
+        event.preventDefault();
+        void insertLocalImages(files, () => toast.error(imageErrorRef.current));
+        return true;
+      },
+    });
+
     const richPaste = EditorView.domEventHandlers({
       paste(event, view) {
         const html = event.clipboardData?.getData('text/html') ?? '';
@@ -113,6 +133,7 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
         ]),
         updateListener,
         checkboxTransactionFilter,
+        imagePaste,
         richPaste,
         EditorView.lineWrapping,
         // The contenteditable is a textbox with no visible label.
@@ -164,7 +185,24 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
 
     viewRef.current = view;
 
+    // Images dropped on the page or added from the toolbar land here, as
+    // their own block at the cursor.
+    const unregister = registerEditorInserter((text) => {
+      const { from, to } = view.state.selection.main;
+      const line = view.state.doc.lineAt(from);
+      const before = from > line.from ? '\n\n' : '';
+      const insert = `${before}${text}\n`;
+      view.dispatch({
+        changes: { from, to, insert },
+        selection: { anchor: from + insert.length },
+        scrollIntoView: true,
+        userEvent: 'input.paste',
+      });
+      view.focus();
+    });
+
     return () => {
+      unregister();
       view.destroy();
       viewRef.current = null;
     };

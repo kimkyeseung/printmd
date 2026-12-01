@@ -6,6 +6,9 @@ import { defaultLocale, isLocale, type Locale } from '@/lib/i18n/config';
 import { tabDisplayTitle } from '@/lib/editor/tabTitle';
 import { useEditorStore, useDocumentsStore, useTabsStore, useStyleStore, openNewDocumentTab } from '@/stores';
 import { downloadFile } from '@/lib/file';
+import { downloadBlob } from '@/lib/file/download';
+import { buildMarkdownZip } from '@/lib/images/markdownZip';
+import { getLocalImage } from '@/lib/images/localImages';
 import { serializeDocumentFile, DOCUMENT_FILE_EXTENSION } from '@/lib/share/documentFile';
 import { useFileOpener } from './useFileOpener';
 import { DEFAULT_CONTENT } from '@/lib/editor/defaultContent';
@@ -113,9 +116,15 @@ export function useEditorOrchestrator() {
     e.target.value = '';
   }, [openFile]);
 
-  const handleDownloadMd = useCallback(() => {
+  /** The document as .md, or as a .zip with its images when it has browser-stored ones. */
+  const handleDownloadMd = useCallback(async () => {
     const title = (activeTab && tabDisplayTitle(activeTab)) || 'document';
-    downloadFile(title + '.md', displayContent, 'text/markdown');
+    const zip = await buildMarkdownZip(title, displayContent, getLocalImage);
+    if (zip) {
+      downloadBlob(title + '.zip', zip as Uint8Array<ArrayBuffer>, 'application/zip');
+    } else {
+      downloadFile(title + '.md', displayContent, 'text/markdown');
+    }
   }, [displayContent, activeTab]);
 
   /** The document with the current styles, as a printmd file. */
