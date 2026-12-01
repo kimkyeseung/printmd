@@ -188,7 +188,10 @@ function SpacingGrid({
 }
 
 export function ElementStyleEditor() {
-  const [selectedElement, setSelectedElement] = useState<EditableElement>('page');
+  // In the UI store so clicking an element in the preview selects it here.
+  const selectedElement = useUIStore((state) => state.styleElement);
+  const styleAlertKind = useUIStore((state) => state.styleAlertKind);
+  const selectStyleElement = useUIStore((state) => state.selectStyleElement);
   const [showAll, setShowAll] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const t = useClientDictionary().stylePanel;
@@ -208,9 +211,11 @@ export function ElementStyleEditor() {
 
   const elements = ELEMENT_KEYS.map((key) => ({ key, label: elementLabels[key] ?? key }));
 
+  // The selected element always shows, even when picked in the preview and
+  // missed by the markdown sniffing above.
   const visibleElements = showAll
     ? elements
-    : elements.filter((e) => usedElements.has(e.key));
+    : elements.filter((e) => usedElements.has(e.key) || e.key === selectedElement);
 
   const hasHiddenElements = usedElements.size < elements.length;
 
@@ -337,7 +342,7 @@ export function ElementStyleEditor() {
           {visibleElements.map(({ key, label }) => (
             <button
               key={key}
-              onClick={() => { setSelectedElement(key); setConfirmReset(false); }}
+              onClick={() => { selectStyleElement(key); setConfirmReset(false); }}
               // Both states keep a 1px border so selecting a chip doesn't change
               // its width and shift the chips after it.
               className={`rounded-md border px-3 py-1.5 text-sm ${
@@ -908,9 +913,10 @@ export function ElementStyleEditor() {
                   const customized = Boolean(style.color || style.backgroundColor || style.borderColor);
                   return (
                     <Section
-                      key={type}
+                      // Remounts open when this kind is picked in the preview.
+                      key={`${type}-${styleAlertKind === type}`}
                       title={elementLabels[element]}
-                      defaultOpen={false}
+                      defaultOpen={styleAlertKind === type}
                       swatch={defaults.accent}
                     >
                       <ColorPicker
