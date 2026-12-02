@@ -3,6 +3,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { useExtensionReceiver } from '../useExtensionReceiver';
 import { useTabsStore } from '@/stores';
 import { encodeDocumentToUrl } from '@/lib/share/documentUrl';
+import { encodeContentParam } from '@/lib/share/contentParam';
 
 function post(data: unknown, init: { origin?: string; source?: MessageEventSource | null } = {}) {
   window.dispatchEvent(
@@ -34,6 +35,24 @@ describe('useExtensionReceiver', () => {
     await waitFor(() => expect(tabs()).toHaveLength(1));
     expect(tabs()[0].content).toBe('# 공유 문서');
     expect(tabs()[0].isDirty).toBe(true);
+    expect(window.location.search).toBe('');
+  });
+
+  it('opens a ?content= example in a new tab, once, and clears the URL', () => {
+    const markdown = '$$\n\\frac{a}{b}\n$$\n\n한글 :rocket:';
+    window.history.replaceState({}, '', `/ko?content=${encodeURIComponent(encodeContentParam(markdown))}`);
+    renderHook(() => useExtensionReceiver());
+    renderHook(() => useExtensionReceiver());
+
+    expect(tabs()).toHaveLength(1);
+    expect(tabs()[0].content).toBe(markdown);
+    expect(window.location.search).toBe('');
+  });
+
+  it('ignores a ?content= value that is not valid', () => {
+    window.history.replaceState({}, '', '/ko?content=%%%');
+    renderHook(() => useExtensionReceiver());
+    expect(tabs()).toHaveLength(0);
     expect(window.location.search).toBe('');
   });
 

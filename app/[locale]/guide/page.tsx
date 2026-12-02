@@ -65,7 +65,7 @@ export default async function GuidePage({
     articleSection: 'Tutorial',
     inLanguage: localeTags[locale],
     datePublished: '2025-03-01',
-    dateModified: '2026-03-13',
+    dateModified: '2026-12-02',
   };
 
   const breadcrumbJsonLd = {

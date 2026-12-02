@@ -63,7 +63,7 @@ export default async function CheatsheetPage({
     articleSection: 'Reference',
     inLanguage: localeTags[locale],
     datePublished: '2026-03-26',
-    dateModified: '2026-03-26',
+    dateModified: '2026-12-02',
   };
 
   const breadcrumbJsonLd = {
@@ -94,6 +94,7 @@ export default async function CheatsheetPage({
     { id: 'code', label: ({ ko: '코드', en: 'Code', zh: '代码', ja: 'コード' } as Record<Locale, string>)[locale] },
     { id: 'tables', label: ({ ko: '테이블', en: 'Tables', zh: '表格', ja: '表' } as Record<Locale, string>)[locale] },
     { id: 'horizontal-rules', label: ({ ko: '수평선', en: 'Horizontal Rules', zh: '分隔线', ja: '区切り線' } as Record<Locale, string>)[locale] },
+    { id: 'extended', label: ({ ko: '확장 문법', en: 'Extended Syntax', zh: '扩展语法', ja: '拡張記法' } as Record<Locale, string>)[locale] },
     { id: 'other', label: ({ ko: '기타', en: 'Other', zh: '其他', ja: 'その他' } as Record<Locale, string>)[locale] },
   ];
 

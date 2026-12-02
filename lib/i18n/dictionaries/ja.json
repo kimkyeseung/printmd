@@ -12,7 +12,7 @@
   "meta": {
     "title": "printmd - Markdown を PDF に",
     "description": "Markdown の編集・変換・印刷をひとつの場所で。リアルタイムプレビューとテーマを備え、すぐに PDF に書き出せる無料のオンライン Markdown エディタです。",
-    "keywords": "markdown pdf 変換,md pdf 変換,markdown 変換,markdown pdf 変換 オンライン,markdown pdf 無料,markdown pdf 登録不要,markdown 印刷,markdown エディタ,オンライン markdown エディタ,markdown プレビュー,markdown WYSIWYG,readme pdf,github readme pdf,markdown pdf テーマ,markdown pdf テンプレート,markdown pdf スタイル,markdown シンタックスハイライト,yaml front matter プレビュー,markdown to pdf"
+    "keywords": "markdown pdf 変換,md pdf 変換,markdown 変換,markdown pdf 変換 オンライン,markdown pdf 無料,markdown pdf 登録不要,markdown 印刷,markdown エディタ,オンライン markdown エディタ,markdown プレビュー,markdown WYSIWYG,readme pdf,github readme pdf,markdown pdf テーマ,markdown pdf テンプレート,markdown pdf スタイル,markdown シンタックスハイライト,yaml front matter プレビュー,markdown to pdf,markdown 数式 pdf,mermaid pdf 変換,markdown 脚注,markdown 目次"
   },
   "common": {
     "startFree": "無料ではじめる",
@@ -470,8 +470,8 @@
   "guide": {
     "title": "Markdown ガイド",
     "subtitle": "構文の完全リファレンス",
-    "description": "Markdown 構文の完全ガイド。見出し、リスト、リンク、画像、コードブロック、表などの書き方を例とともに学べます。",
-    "keywords": "markdown 書き方,markdown 構文,markdown ガイド,markdown 入門,markdown リファレンス,markdown チートシート",
+    "description": "Markdown 構文の完全ガイド。見出し、リスト、リンク、画像、コードブロック、表から、GitHub アラート、脚注、LaTeX 数式、Mermaid 図、目次などの拡張記法まで例とともに学べます。",
+    "keywords": "markdown 書き方,markdown 構文,markdown ガイド,markdown 入門,markdown リファレンス,markdown チートシート,markdown 数式,markdown 脚注,markdown mermaid,markdown 目次,markdown ハイライト,markdown 上付き 下付き,GitHub アラート 記法,markdown 拡張記法",
     "backLink": "← printmd に戻る",
     "heading": "Markdown ガイド",
     "subheading": "Markdown の構文をすばやく身につけよう",
@@ -567,8 +567,8 @@
   "cheatsheet": {
     "title": "Markdown チートシート",
     "subtitle": "クイックリファレンス",
-    "description": "Markdown 構文のチートシート。見出し、文字の書式、リンク、画像、リスト、コードブロック、表などの書き方をすぐに確認できます。構文をコピーしたり、エディタで直接試したりできます。",
-    "keywords": "markdown チートシート,markdown 書き方,markdown 構文,markdown リファレンス,markdown 早見表,markdown 書式,markdown 基本,markdown cheat sheet",
+    "description": "Markdown 構文のチートシート。見出し、文字の書式、リンク、画像、リスト、コードブロック、表に加え、脚注、数式、Mermaid 図、アラートなどの拡張記法もすぐに確認できます。構文をコピーしたり、エディタで直接試したりできます。",
+    "keywords": "markdown チートシート,markdown 書き方,markdown 構文,markdown リファレンス,markdown 早見表,markdown 書式,markdown 基本,markdown cheat sheet,markdown 拡張記法 チートシート,markdown 数式 書き方,markdown 脚注 書き方,mermaid 書き方,markdown 絵文字",
     "backLink": "← printmd に戻る",
     "heading": "Markdown チートシート",
     "subheading": "よく使う Markdown 構文の早見表",

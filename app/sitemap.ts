@@ -23,13 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/hwp-to-markdown', lastModified: '2026-10-10', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/chatgpt-to-pdf', lastModified: '2026-10-10', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/blog', lastModified: '2026-09-30', priority: 0.8, changeFrequency: 'weekly' as const },
-    { path: '/guide', lastModified: '2026-09-30', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/guide', lastModified: '2026-12-02', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/about', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
     // Keep in step with the newest entry in lib/changelog.ts.
     { path: '/changelog', lastModified: '2026-12-02', priority: 0.7, changeFrequency: 'weekly' as const },
     { path: '/github', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/presets', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/cheatsheet', lastModified: '2026-09-30', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/cheatsheet', lastModified: '2026-12-02', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/themes/colors', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/themes/table-styling', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
     // Per-theme preset detail pages

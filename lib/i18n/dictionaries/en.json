@@ -12,7 +12,7 @@
   "meta": {
     "title": "printmd - Markdown to PDF",
     "description": "Edit, convert, and print Markdown in one place. Free online markdown editor with live preview, themes, and instant PDF export.",
-    "keywords": "markdown to pdf,md to pdf,markdown converter,markdown pdf converter,convert markdown to pdf,free markdown to pdf converter,online markdown to pdf converter,markdown to pdf no signup,print markdown,markdown print to pdf,markdown editor,online markdown editor,markdown preview,markdown WYSIWYG editor,markdown inline editing,readme to pdf,github readme to pdf,markdown pdf theme,markdown pdf template,custom markdown pdf style,meta prompt,meta prompt to pdf,prompt markdown to pdf,prompter,SKILL.md viewer,yaml front matter preview,markdown syntax highlighting,markdown code theme"
+    "keywords": "markdown to pdf,md to pdf,markdown converter,markdown pdf converter,convert markdown to pdf,free markdown to pdf converter,online markdown to pdf converter,markdown to pdf no signup,print markdown,markdown print to pdf,markdown editor,online markdown editor,markdown preview,markdown WYSIWYG editor,markdown inline editing,readme to pdf,github readme to pdf,markdown pdf theme,markdown pdf template,custom markdown pdf style,meta prompt,meta prompt to pdf,prompt markdown to pdf,prompter,SKILL.md viewer,yaml front matter preview,markdown syntax highlighting,markdown code theme,markdown math to pdf,mermaid markdown to pdf,markdown footnotes,markdown table of contents,github alerts markdown"
   },
   "common": {
     "startFree": "Start for Free",
@@ -470,8 +470,8 @@
   "guide": {
     "title": "Markdown Guide",
     "subtitle": "Complete Syntax Reference",
-    "description": "Complete Markdown syntax guide. Learn headings, lists, links, images, code blocks, tables, and more with examples.",
-    "keywords": "markdown syntax,markdown guide,markdown tutorial,markdown reference,how to use markdown,markdown cheatsheet",
+    "description": "Complete Markdown syntax guide. Learn headings, lists, links, images, code blocks and tables, plus extended syntax like GitHub alerts, footnotes, LaTeX math, Mermaid diagrams and a table of contents, with examples.",
+    "keywords": "markdown syntax,markdown guide,markdown tutorial,markdown reference,how to use markdown,markdown cheatsheet,markdown math,markdown footnotes,markdown mermaid,markdown table of contents,markdown highlight,markdown subscript superscript,github alerts syntax,extended markdown syntax",
     "backLink": "← Back to printmd",
     "heading": "Markdown Guide",
     "subheading": "Learn Markdown syntax quickly",
@@ -567,8 +567,8 @@
   "cheatsheet": {
     "title": "Markdown Cheatsheet",
     "subtitle": "Quick Reference Guide",
-    "description": "Markdown syntax cheatsheet. Quickly find headings, text formatting, links, images, lists, code blocks, tables, and more. Copy syntax or try it directly in the editor.",
-    "keywords": "markdown cheatsheet,markdown syntax,markdown reference,markdown quick guide,markdown formatting,how to write markdown,markdown basics,markdown cheat sheet",
+    "description": "Markdown syntax cheatsheet. Quickly find headings, text formatting, links, images, lists, code blocks and tables, plus footnotes, math, Mermaid diagrams, alerts and other extended syntax. Copy syntax or try it directly in the editor.",
+    "keywords": "markdown cheatsheet,markdown syntax,markdown reference,markdown quick guide,markdown formatting,how to write markdown,markdown basics,markdown cheat sheet,extended markdown cheatsheet,markdown math syntax,markdown footnote syntax,mermaid markdown syntax,markdown emoji",
     "backLink": "← Back to printmd",
     "heading": "Markdown Cheatsheet",
     "subheading": "Quick reference for common Markdown syntax",
