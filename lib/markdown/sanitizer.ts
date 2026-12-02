@@ -11,6 +11,15 @@ const ALLOWED_TAGS = [
   'div', 'span',
   'sup', 'sub',
   'input', // for checkboxes
+  // Markdown extensions (lib/markdown/extensions.ts) and common inline HTML
+  'mark', 'kbd', 'ins', 'abbr', 'small',
+  'section', 'nav', // footnotes, [TOC]
+  'dl', 'dt', 'dd',
+  'details', 'summary',
+  // KaTeX's MathML output
+  'math', 'mrow', 'mi', 'mo', 'mn', 'ms', 'mtext', 'mspace', 'msup', 'msub', 'msubsup',
+  'mfrac', 'msqrt', 'mroot', 'mover', 'munder', 'munderover', 'mtable', 'mtr', 'mtd',
+  'mstyle', 'mpadded', 'mphantom', 'menclose', 'merror',
 ];
 
 const ALLOWED_ATTR = [
@@ -19,6 +28,13 @@ const ALLOWED_ATTR = [
   'target', 'rel',
   'type', 'checked', 'disabled', // for checkboxes
   'width', 'height',
+  'start', // ordered lists that don't begin at 1
+  'open', // <details>
+  // MathML
+  'display', 'mathvariant', 'stretchy', 'fence', 'separator', 'lspace', 'rspace',
+  'accent', 'accentunder', 'columnalign', 'rowspacing', 'columnspacing', 'columnlines',
+  'rowlines', 'frame', 'linethickness', 'scriptlevel', 'displaystyle', 'minsize',
+  'maxsize', 'movablelimits', 'notation', 'symmetric', 'largeop', 'depth', 'voffset',
 ];
 
 export function sanitizeHtml(html: string): string {

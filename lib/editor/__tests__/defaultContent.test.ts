@@ -14,6 +14,14 @@ describe('DEFAULT_CONTENT', () => {
     expect(html).toContain('task-list');
     expect(html).toContain('language-python');
     expect(html).toContain('<table');
+    // Extensions
+    expect(html).toContain('<sub>2</sub>');
+    expect(html).toContain('<mark>');
+    expect(html).toContain('<mfrac>');
+    expect(html).toContain('mermaid-source');
+    expect(html).toContain('class="footnotes"');
+    expect(html).toContain('<details class="markdown-details"');
+    expect(html).toContain('<dt');
     // Code samples must not leak template-literal syntax into the document.
     expect(DEFAULT_CONTENT[locale]).not.toContain('${');
   });

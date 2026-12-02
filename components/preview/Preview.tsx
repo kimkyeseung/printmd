@@ -18,6 +18,7 @@ import { resolveStyleTarget, type StyleTarget } from '@/lib/preview/styleTarget'
 import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './InspectOverlay';
 import { useClientDictionary } from '@/hooks/useClientLocale';
 import { useLocalImageHtml } from '@/hooks/useLocalImages';
+import { useMermaidHtml } from '@/hooks/useMermaid';
 
 /** The code block under the pointer, positioned in the container's coordinates. */
 interface HoveredCode {
@@ -224,8 +225,8 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
     setEditing(null);
   }
 
-  // With images stored in this browser filled in once they load.
-  const displayHtml = useLocalImageHtml(html);
+  // With images stored in this browser and Mermaid diagrams filled in once ready.
+  const displayHtml = useMermaidHtml(useLocalImageHtml(html));
 
   // Update article innerHTML when html changes
   useEffect(() => {

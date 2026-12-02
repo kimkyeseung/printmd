@@ -3,6 +3,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, useMemo } from 'react';
 import { parseMarkdown } from '@/lib/markdown/parser';
 import { useLocalImageHtml } from '@/hooks/useLocalImages';
+import { useMermaidHtml } from '@/hooks/useMermaid';
 import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { useStyleStore } from '@/stores';
 import { mmToPx } from '@/lib/print/paperSizes';
@@ -57,7 +58,13 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
   const elementStyles = useStyleStore((state) => state.elementStyles);
   const customFonts = useStyleStore((state) => state.customFonts);
 
-  const html = useLocalImageHtml(useMemo(() => sanitizeHtml(parseMarkdown(markdown)), [markdown]));
+  // Collapsible blocks print open: a closed <details> would leave its content
+  // out of the PDF.
+  const html = useMermaidHtml(
+    useLocalImageHtml(
+      useMemo(() => sanitizeHtml(parseMarkdown(markdown)).replace(/<details(?![^>]*\sopen)/g, '<details open'), [markdown]),
+    ),
+  );
   const docTitle = useMemo(() => extractTitle(markdown), [markdown]);
   const geometry = useMemo(() => getPrintGeometry(settings), [settings]);
   const colors = useMemo(
