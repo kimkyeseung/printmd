@@ -128,6 +128,20 @@ export const CHANGELOG: ChangelogEntry[] = [
         'サンプル文書：最初に開くサンプル文書に、新しい記法を紹介するセクションを追加しました。',
       ),
       c(
+        'improved',
+        '마크다운 가이드·치트시트: 수식, Mermaid 다이어그램, 각주, ::: 블록, 목차 같은 확장 문법의 설명과 예시를 넣었습니다.',
+        'Markdown guide and cheatsheet: they now explain and show the extended syntax, including math, Mermaid diagrams, footnotes, ::: blocks and the table of contents.',
+        'Markdown 指南和速查表：新增了公式、Mermaid 图表、脚注、::: 块、目录等扩展语法的说明和示例。',
+        'Markdown ガイド・チートシート：数式、Mermaid 図、脚注、::: ブロック、目次などの拡張記法の説明と例を追加しました。',
+      ),
+      c(
+        'fixed',
+        '치트시트에서 "에디터에서 열기"를 눌러도 예시가 편집기에 들어가지 않던 문제를 고쳤습니다. 이제 예시가 새 탭으로 열립니다.',
+        'Fixed "Try in Editor" on the cheatsheet not bringing the example into the editor. The example now opens in a new tab.',
+        '修复了在速查表中点击"在编辑器中试用"后示例没有进入编辑器的问题。现在示例会在新标签页中打开。',
+        'チートシートで「エディタで試す」を押しても例がエディタに入らなかった問題を修正しました。例は新しいタブで開きます。',
+      ),
+      c(
         'fixed',
         '3.처럼 1이 아닌 번호로 시작하는 번호 목록이 1부터 매겨지던 문제를 고쳤습니다.',
         'Fixed numbered lists that start at a number other than 1, like 3., being renumbered from 1.',
