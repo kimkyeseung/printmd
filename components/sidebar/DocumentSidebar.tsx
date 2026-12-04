@@ -12,6 +12,8 @@ import { useTabsStore } from '@/stores/tabsStore';
 import { useUIStore } from '@/stores/uiStore';
 import { toast } from 'sonner';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
+import { useHistoryStrings } from '@/lib/i18n/historyStrings';
+import { currentSource, deleteDocumentWithHistory, openCompare, versionCountForDelete } from '@/lib/history/actions';
 import type { Document, DropPosition } from '@/stores/documentsStore';
 
 function HamburgerIcon({ className }: { className?: string }) {
@@ -293,6 +295,7 @@ export function DocumentSidebar() {
 
   const [selectedFolderId, setSelectedFolderId] = useState('root');
   const text = useAppStrings();
+  const historyText = useHistoryStrings();
   const [isCreatingRootFolder, setIsCreatingRootFolder] = useState(false);
 
   const handleDocumentSelect = useCallback(
@@ -309,6 +312,19 @@ export function DocumentSidebar() {
     [tabsList, setActiveTab, addTab, text],
   );
 
+  // The history panel follows the active tab, so the document opens first.
+  const handleShowHistory = useCallback(
+    (doc: Document) => {
+      handleDocumentSelect(doc);
+      useUIStore.getState().openHistoryPanel();
+    },
+    [handleDocumentSelect],
+  );
+
+  const handleCompareDocument = useCallback((doc: Document) => {
+    openCompare(currentSource(doc.id), null);
+  }, []);
+
   const handleCreateFolder = useCallback(
     (name: string, parentId: string | null) => {
       createFolder(name, parentId);
@@ -317,7 +333,6 @@ export function DocumentSidebar() {
     [createFolder, text],
   );
 
-  const deleteDocument = useDocumentsStore((s) => s.deleteDocument);
   const deleteFolder = useDocumentsStore((s) => s.deleteFolder);
   const renameDocument = useDocumentsStore((s) => s.renameDocument);
   const renameFolder = useDocumentsStore((s) => s.renameFolder);
@@ -332,11 +347,17 @@ export function DocumentSidebar() {
   );
 
   const handleDeleteDocument = useCallback(
-    (id: string) => {
+    async (id: string) => {
       const doc = documents.find((d) => d.id === id);
       if (!doc) return;
-      if (!window.confirm(format(text.sidebar.confirmDeleteDocument, { name: doc.name }))) return;
-      deleteDocument(id);
+      // Its versions go with it, so the question says how many.
+      const versionCount = await versionCountForDelete(id);
+      const question = format(text.sidebar.confirmDeleteDocument, { name: doc.name });
+      const withVersions = versionCount > 0
+        ? `${question}\n${format(historyText.history.deleteWithVersions, { count: String(versionCount) })}`
+        : question;
+      if (!window.confirm(withVersions)) return;
+      void deleteDocumentWithHistory(id);
       // Close any tabs that have this document open
       const tabWithDoc = tabsList.find((t) => t.documentId === id);
       if (tabWithDoc) {
@@ -344,7 +365,7 @@ export function DocumentSidebar() {
       }
       toast.success(text.toast.documentDeleted);
     },
-    [documents, deleteDocument, tabsList, removeTab, text],
+    [documents, tabsList, removeTab, text, historyText],
   );
 
   const handleDeleteFolder = useCallback(
@@ -526,6 +547,8 @@ export function DocumentSidebar() {
               onReorderDocument={reorderDocument}
               onReorderFolder={handleReorderFolder}
               dirtyDocumentIds={dirtyDocumentIds}
+              onShowHistory={handleShowHistory}
+              onCompareDocument={handleCompareDocument}
               showDocuments
             />
           )}

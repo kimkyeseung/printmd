@@ -5,6 +5,9 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import type { ViewMode } from '@/stores/uiStore';
 import { useAppStrings } from '@/lib/i18n/appStrings';
+import { useHistoryStrings } from '@/lib/i18n/historyStrings';
+import { SaveVersionPrompt } from '@/components/history/SaveVersionPrompt';
+import { HISTORY_SHORTCUT_LABEL } from '@/lib/history/shortcut';
 
 /**
  * False while rendering on the server and during hydration, true afterwards.
@@ -36,7 +39,14 @@ interface HeaderProps {
   onDownloadPdf: () => void;
   onShareClick: () => void;
   onSlideMode?: () => void;
+  /** "Save as new version…" in the save menu. */
+  onSaveAsVersionClick?: () => void;
+  /** The version history button beside the save menu. */
+  onHistoryClick?: () => void;
+  /** "Compare documents…" in the open menu. */
+  onCompareClick?: () => void;
   isStylePanelOpen?: boolean;
+  isHistoryPanelOpen?: boolean;
   hasCurrentDocument?: boolean;
   hasSlides?: boolean;
 }
@@ -76,7 +86,11 @@ export const Header = memo(function Header({
   onDownloadPdf,
   onShareClick,
   onSlideMode,
+  onSaveAsVersionClick,
+  onHistoryClick,
+  onCompareClick,
   isStylePanelOpen = false,
+  isHistoryPanelOpen = false,
   hasCurrentDocument = false,
   hasSlides = false,
 }: HeaderProps) {
@@ -88,6 +102,7 @@ export const Header = memo(function Header({
   const { theme, setTheme, resolvedTheme } = useTheme();
   const isHydrated = useIsHydrated();
   const t = useAppStrings().header;
+  const historyText = useHistoryStrings();
 
   return (
     <header
@@ -184,6 +199,7 @@ export const Header = memo(function Header({
                 <ShortcutItem keys="⌘S" description={t.shortcutSave} />
                 <ShortcutItem keys="⌘P" description={t.shortcutPrint} />
                 <ShortcutItem keys="⌘⇧S" description={t.shortcutStyle} />
+                <ShortcutItem keys={HISTORY_SHORTCUT_LABEL} description={historyText.history.shortcut} />
                 <ShortcutItem keys="F11" description={t.shortcutFullscreen} />
                 <ShortcutItem keys="Esc" description={t.shortcutClose} />
               </div>
@@ -240,6 +256,21 @@ export const Header = memo(function Header({
                 </svg>
                 {t.fromSaved}
               </button>
+              {onCompareClick && (
+                <button
+                  onClick={() => {
+                    onCompareClick();
+                    setShowOpen(false);
+                  }}
+                  className="w-full px-4 py-2 text-left text-sm hover:bg-[var(--ui-bg-hover)] flex items-center gap-2"
+                  role="menuitem"
+                >
+                  <svg className="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M12 3v18" />
+                  </svg>
+                  {historyText.compare.open}
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -263,7 +294,7 @@ export const Header = memo(function Header({
           </button>
           {showSave && (
             <div
-              className="dropdown-menu absolute left-0 top-full z-50 mt-1 w-44 rounded-lg border border-[var(--ui-border)] py-1 shadow-lg"
+              className="dropdown-menu absolute left-0 top-full z-50 mt-1 w-56 rounded-lg border border-[var(--ui-border)] py-1 shadow-lg"
               role="menu"
             >
               <button
@@ -298,9 +329,42 @@ export const Header = memo(function Header({
                   <span className="ml-auto text-xs text-[var(--ui-text-muted)]">⌘S</span>
                 )}
               </button>
+              {onSaveAsVersionClick && (
+                <button
+                  onClick={() => {
+                    onSaveAsVersionClick();
+                    setShowSave(false);
+                  }}
+                  className="w-full px-4 py-2 text-left text-sm hover:bg-[var(--ui-bg-hover)] flex items-center gap-2"
+                  role="menuitem"
+                >
+                  <svg className="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                  </svg>
+                  {historyText.history.saveAsVersion}
+                </button>
+              )}
             </div>
           )}
+          <SaveVersionPrompt />
         </div>
+
+        {/* Version history */}
+        {onHistoryClick && (
+          <button
+            onClick={onHistoryClick}
+            className={`rounded px-2 py-1.5 hover:bg-[var(--ui-bg-hover)] ${
+              isHistoryPanelOpen ? 'bg-[var(--ui-bg-hover)] text-[var(--foreground)]' : 'text-[var(--ui-text-muted)] hover:text-[var(--foreground)]'
+            }`}
+            aria-label={historyText.history.title}
+            aria-pressed={isHistoryPanelOpen}
+            title={`${historyText.history.title} (${HISTORY_SHORTCUT_LABEL})`}
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3M3.05 11a9 9 0 11.5 4M3 4v4h4" />
+            </svg>
+          </button>
+        )}
 
         {/* Download dropdown */}
         <div className="relative">

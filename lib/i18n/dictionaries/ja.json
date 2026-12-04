@@ -12,7 +12,7 @@
   "meta": {
     "title": "printmd - Markdown を PDF に",
     "description": "Markdown の編集・変換・印刷をひとつの場所で。リアルタイムプレビューとテーマを備え、すぐに PDF に書き出せる無料のオンライン Markdown エディタです。",
-    "keywords": "markdown pdf 変換,md pdf 変換,markdown 変換,markdown pdf 変換 オンライン,markdown pdf 無料,markdown pdf 登録不要,markdown 印刷,markdown エディタ,オンライン markdown エディタ,markdown プレビュー,markdown WYSIWYG,readme pdf,github readme pdf,markdown pdf テーマ,markdown pdf テンプレート,markdown pdf スタイル,markdown シンタックスハイライト,yaml front matter プレビュー,markdown to pdf,markdown 数式 pdf,mermaid pdf 変換,markdown 脚注,markdown 目次"
+    "keywords": "markdown pdf 変換,md pdf 変換,markdown 変換,markdown pdf 変換 オンライン,markdown pdf 無料,markdown pdf 登録不要,markdown 印刷,markdown エディタ,オンライン markdown エディタ,markdown プレビュー,markdown WYSIWYG,readme pdf,github readme pdf,markdown pdf テーマ,markdown pdf テンプレート,markdown pdf スタイル,markdown シンタックスハイライト,yaml front matter プレビュー,markdown to pdf,markdown 数式 pdf,mermaid pdf 変換,markdown 脚注,markdown 目次,markdown バージョン履歴,markdown 文書 比較"
   },
   "common": {
     "startFree": "無料ではじめる",

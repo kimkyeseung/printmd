@@ -1,0 +1,134 @@
+/*
+ * Comparison colours (the comparison tab, and +/− counts in version history).
+ *
+ * Only backgrounds change colour: text keeps the page's contrast. The + and −
+ * signs, and strike-through on removed words, tell the sides apart without
+ * colour.
+ */
+
+:root {
+  --diff-add-bg: #e6ffec;
+  --diff-add-strong: #abf2bc;
+  --diff-del-bg: #ffebe9;
+  --diff-del-strong: #ffc1c0;
+  --diff-empty-bg: var(--ui-bg-hover);
+  --diff-gutter-add: #1a7f37;
+  --diff-gutter-del: #cf222e;
+  --diff-current: var(--printmd-link-color, #2563eb);
+}
+
+.dark {
+  --diff-add-bg: rgba(46, 160, 67, 0.15);
+  --diff-add-strong: rgba(46, 160, 67, 0.4);
+  --diff-del-bg: rgba(248, 81, 73, 0.15);
+  --diff-del-strong: rgba(248, 81, 73, 0.4);
+  --diff-gutter-add: #3fb950;
+  --diff-gutter-del: #f85149;
+}
+
+.diff-view {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.diff-row {
+  display: grid;
+  /* Left edge marks the change being looked at. */
+  border-left: 3px solid transparent;
+}
+
+.diff-row--split {
+  grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem minmax(0, 1fr);
+}
+
+.diff-row--unified {
+  grid-template-columns: 3.25rem 3.25rem minmax(0, 1fr);
+}
+
+.diff-row--current {
+  border-left-color: var(--diff-current);
+}
+
+.diff-no {
+  padding: 0 0.5rem;
+  text-align: right;
+  color: var(--ui-text-muted);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff-cell {
+  display: flex;
+  min-width: 0;
+  padding-right: 0.75rem;
+}
+
+.diff-sign {
+  flex: none;
+  width: 1.25rem;
+  text-align: center;
+  user-select: none;
+}
+
+.diff-text {
+  min-width: 0;
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff-cell--add,
+.diff-no--add {
+  background: var(--diff-add-bg);
+}
+
+.diff-cell--del,
+.diff-no--del {
+  background: var(--diff-del-bg);
+}
+
+.diff-cell--add .diff-sign {
+  color: var(--diff-gutter-add);
+}
+
+.diff-cell--del .diff-sign {
+  color: var(--diff-gutter-del);
+}
+
+.diff-cell--empty,
+.diff-no--empty {
+  background: var(--diff-empty-bg);
+}
+
+.diff-view ins {
+  background: var(--diff-add-strong);
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.diff-view del {
+  background: var(--diff-del-strong);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  border-radius: 2px;
+}
+
+.diff-fold {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--ui-text-muted);
+  background: var(--ui-bg-secondary);
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.diff-fold:hover {
+  color: var(--foreground);
+  background: var(--ui-bg-hover);
+}

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import { toast } from 'sonner';
-import { useAppStrings } from '@/lib/i18n/appStrings';
+import { format, useAppStrings } from '@/lib/i18n/appStrings';
+import { useHistoryStrings } from '@/lib/i18n/historyStrings';
 import { defaultLocale, isLocale, type Locale } from '@/lib/i18n/config';
 import { tabDisplayTitle } from '@/lib/editor/tabTitle';
-import { useEditorStore, useDocumentsStore, useTabsStore, useStyleStore, openNewDocumentTab } from '@/stores';
+import { afterSave, createFirstVersion } from '@/lib/history/actions';
+import { useEditorStore, useDocumentsStore, useTabsStore, useStyleStore, useUIStore, openNewDocumentTab } from '@/stores';
 import { downloadFile } from '@/lib/file';
 import { downloadBlob } from '@/lib/file/download';
 import { buildMarkdownZip } from '@/lib/images/markdownZip';
@@ -18,6 +20,7 @@ export function useEditorOrchestrator() {
   const locale: Locale = isLocale(params?.locale) ? params.locale : defaultLocale;
   const initRef = useRef(false);
   const text = useAppStrings();
+  const historyText = useHistoryStrings();
   const { openFile } = useFileOpener();
 
   const sourceUrl = useEditorStore((state) => state.sourceUrl);
@@ -79,20 +82,35 @@ export function useEditorOrchestrator() {
 
   const handleSave = useCallback(() => {
     if (!activeTab) return false;
+    // A comparison tab has nothing of its own to save.
+    if (activeTab.compare) return true;
     if (activeTab.documentId) {
       updateDocument(activeTab.documentId, displayContent);
       markTabSaved(activeTab.id);
-      toast.success(text.toast.saved);
+      // The prompt asking about a new version says "Saved" itself, so the
+      // toast waits to hear whether it opens.
+      void afterSave(activeTab.id).then((result) => {
+        if (result.kind === 'prompted') return;
+        if (result.kind === 'kept') {
+          toast.success(format(historyText.history.savedAndKept, { seq: String(result.version.seq) }), {
+            action: { label: historyText.history.viewHistory, onClick: () => useUIStore.getState().openHistoryPanel() },
+          });
+          return;
+        }
+        toast.success(text.toast.saved);
+      });
       return true;
     }
     return false; // Need Save As dialog
-  }, [activeTab, displayContent, updateDocument, markTabSaved, text]);
+  }, [activeTab, displayContent, updateDocument, markTabSaved, text, historyText]);
 
   const handleSaveComplete = useCallback((id: string) => {
     if (!activeTabId) return;
     const doc = getDocument(id);
     markTabSaved(activeTabId, id, doc?.name);
     toast.success(text.toast.saved);
+    // A new document starts its history with what was just saved.
+    if (doc) void createFirstVersion(id, doc.content);
   }, [activeTabId, markTabSaved, getDocument, text]);
 
   const handleLoadFromDialog = useCallback((id: string, loadedContent: string) => {

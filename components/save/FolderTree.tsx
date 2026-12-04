@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { Folder, Document, DropPosition } from '@/stores/documentsStore';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
+import { useHistoryStrings } from '@/lib/i18n/historyStrings';
 
 interface FolderTreeProps {
   folders: Folder[];
@@ -25,6 +26,10 @@ interface FolderTreeProps {
   currentDocumentId?: string | null;
   /** Documents open in a tab with unsaved edits; they get a dot. */
   dirtyDocumentIds?: ReadonlySet<string>;
+  /** Open the document with its version history beside it. */
+  onShowHistory?: (document: Document) => void;
+  /** Open a comparison starting from the document. */
+  onCompareDocument?: (document: Document) => void;
 }
 
 type DragItem = { kind: 'doc' | 'folder'; id: string };
@@ -114,8 +119,11 @@ export function FolderTree({
   showDocuments = false,
   currentDocumentId,
   dirtyDocumentIds,
+  onShowHistory,
+  onCompareDocument,
 }: FolderTreeProps) {
   const text = useAppStrings().sidebar;
+  const historyText = useHistoryStrings();
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
     new Set(['root'])
   );
@@ -283,6 +291,36 @@ export function FolderTree({
             aria-label={text.unsaved}
             title={text.unsaved}
           />
+        )}
+        {!isRenaming && onShowHistory && (
+          <button
+            className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded hover:bg-[var(--ui-border)] text-[var(--ui-text-muted)]"
+            onClick={(e) => {
+              e.stopPropagation();
+              onShowHistory(doc);
+            }}
+            aria-label={`${historyText.history.title}: ${doc.name}`}
+            title={historyText.history.title}
+          >
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3M3.05 11a9 9 0 11.5 4M3 4v4h4" />
+            </svg>
+          </button>
+        )}
+        {!isRenaming && onCompareDocument && (
+          <button
+            className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 rounded hover:bg-[var(--ui-border)] text-[var(--ui-text-muted)]"
+            onClick={(e) => {
+              e.stopPropagation();
+              onCompareDocument(doc);
+            }}
+            aria-label={`${historyText.compare.withOther}: ${doc.name}`}
+            title={historyText.compare.withOther}
+          >
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M12 3v18" />
+            </svg>
+          </button>
         )}
         {!isRenaming && onDeleteDocument && (
           <button

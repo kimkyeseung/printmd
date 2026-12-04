@@ -2,7 +2,11 @@
 
 import { useCallback, useMemo, useRef, useState, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { useStyleStore, useUIStore, usePrintStore } from '@/stores';
+import { useStyleStore, useUIStore, usePrintStore, useHistoryStore, useTabsStore } from '@/stores';
+import { useHistoryStrings } from '@/lib/i18n/historyStrings';
+import { openCompare, requestSaveAsVersion, dismissPrompt, confirmCheckout, workingSource } from '@/lib/history/actions';
+import { toastUnchanged } from '@/components/history/toasts';
+import { VersionViewBanner } from '@/components/history/VersionViewBanner';
 import { Header } from '@/components/layout/Header';
 import { SplitPane } from '@/components/layout/SplitPane';
 import { TabBar } from '@/components/layout/TabBar';
@@ -10,6 +14,7 @@ import { EditorPanel } from '@/components/editor/EditorPanel';
 import { PreviewPanel } from '@/components/preview/PreviewPanel';
 import dynamic from 'next/dynamic';
 import { useExtensionReceiver, useKeyboardShortcuts, useFullscreen, useEditorOrchestrator, useDragDrop, useSharedPreset, useSlideMode } from '@/hooks';
+import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { buildDocumentShareUrl } from '@/lib/share/documentUrl';
 import { toast } from 'sonner';
 import { DragDropOverlay } from './DragDropOverlay';
@@ -21,6 +26,7 @@ import { DocumentSidebar } from '@/components/sidebar/DocumentSidebar';
 import '@/styles/editor.css';
 import '@/styles/preview.css';
 import '@/styles/print.css';
+import '@/styles/diff.css';
 
 /** Resizable wrapper for the style panel (right side) */
 function StylePanelResizer({
@@ -131,6 +137,18 @@ const ExtensionBanner = dynamic(
 const SlideView = dynamic(withChunkReload(() => import('@/components/preview/SlideView')), {
   ssr: false,
 });
+const HistoryPanel = dynamic(withChunkReload(() => import('@/components/history/HistoryPanel')), {
+  ssr: false,
+});
+const CheckoutDialog = dynamic(withChunkReload(() => import('@/components/history/CheckoutDialog')), {
+  ssr: false,
+});
+const SaveVersionDialog = dynamic(withChunkReload(() => import('@/components/history/SaveVersionDialog')), {
+  ssr: false,
+});
+const CompareView = dynamic(withChunkReload(() => import('@/components/compare/CompareView')), {
+  ssr: false,
+});
 
 export default function HomeClient() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -181,6 +199,27 @@ export default function HomeClient() {
   const isPrintPreviewOpen = usePrintStore((state) => state.isPreviewOpen);
   const openPrintPreview = usePrintStore((state) => state.openPreview);
   const closePrintPreview = usePrintStore((state) => state.closePreview);
+  const historyText = useHistoryStrings();
+  const isHistoryPanelOpen = useUIStore((state) => state.isHistoryPanelOpen);
+  const isNarrow = useIsNarrow();
+  const toggleHistoryPanel = useUIStore((state) => state.toggleHistoryPanel);
+  const closeHistoryPanel = useUIStore((state) => state.closeHistoryPanel);
+  const viewing = useHistoryStore((state) => state.viewing);
+  const hasPrompt = useHistoryStore((state) => state.prompt !== null);
+  const hasPendingCheckout = useHistoryStore((state) => state.pendingCheckout !== null);
+  const hasVersionDialog = useHistoryStore((state) => state.versionDialog !== null);
+  const activeCompareTabId = useTabsStore((state) => {
+    const active = state.tabs.find((t) => t.id === state.activeTabId);
+    return active?.compare ? active.id : null;
+  });
+
+  // Viewing a version and picking two belong to the panel: they end with it.
+  useEffect(() => {
+    if (isHistoryPanelOpen) return;
+    const history = useHistoryStore.getState();
+    if (history.viewing) history.setViewing(null);
+    if (history.selecting) history.setSelecting(false);
+  }, [isHistoryPanelOpen]);
 
   // On mobile, switch from split to editor view
   useEffect(() => {
@@ -235,6 +274,36 @@ export default function HomeClient() {
   }, [handleSave]);
 
   const handleSaveAs = useCallback(() => setIsSaveDialogOpen(true), []);
+
+  const handleSaveAsVersion = useCallback(async () => {
+    const tabId = useTabsStore.getState().activeTabId;
+    if (!tabId) return;
+    const result = await requestSaveAsVersion(tabId);
+    if (result === 'needs-document') setIsSaveDialogOpen(true);
+    else if (typeof result === 'object') toastUnchanged(historyText, result.headSeq);
+  }, [historyText]);
+
+  // A tab that isn't a saved document has no history yet: say so, with a way to save it.
+  const handleHistoryClick = useCallback(() => {
+    const { tabs, activeTabId } = useTabsStore.getState();
+    const active = tabs.find((t) => t.id === activeTabId);
+    if (isHistoryPanelOpen || active?.documentId) {
+      toggleHistoryPanel();
+      return;
+    }
+    toast.info(historyText.history.notADocument, {
+      action: active && !active.compare
+        ? { label: text.header.save, onClick: () => setIsSaveDialogOpen(true) }
+        : undefined,
+    });
+  }, [isHistoryPanelOpen, toggleHistoryPanel, historyText, text]);
+
+  // Starts from the tab being edited; the other side is picked in the comparison tab.
+  const handleCompareClick = useCallback(() => {
+    const { tabs, activeTabId } = useTabsStore.getState();
+    const active = tabs.find((t) => t.id === activeTabId);
+    openCompare(active && !active.compare ? workingSource(active.id) : null, null);
+  }, []);
   const handleLoad = useCallback(() => setIsLoadDialogOpen(true), []);
   const handleOpenFile = useCallback(() => fileInputRef.current?.click(), []);
   const handleDownloadPdf = useCallback(() => openPrintPreview(), [openPrintPreview]);
@@ -276,11 +345,20 @@ export default function HomeClient() {
 
   // Keyboard shortcuts
   const handleEscape = useCallback(() => {
-    if (isSaveDialogOpen) setIsSaveDialogOpen(false);
+    if (hasPrompt) dismissPrompt();
+    else if (hasPendingCheckout) void confirmCheckout('cancel');
+    else if (hasVersionDialog) useHistoryStore.getState().setVersionDialog(null);
+    else if (viewing) useHistoryStore.getState().setViewing(null);
+    else if (isSaveDialogOpen) setIsSaveDialogOpen(false);
     else if (isLoadDialogOpen) setIsLoadDialogOpen(false);
     else if (isPrintPreviewOpen) closePrintPreview();
+    else if (isHistoryPanelOpen) closeHistoryPanel();
     else if (isStylePanelOpen) closeStylePanel();
-  }, [isSaveDialogOpen, isLoadDialogOpen, isPrintPreviewOpen, isStylePanelOpen, closePrintPreview, closeStylePanel]);
+  }, [
+    hasPrompt, hasPendingCheckout, hasVersionDialog, viewing,
+    isSaveDialogOpen, isLoadDialogOpen, isPrintPreviewOpen, isHistoryPanelOpen, isStylePanelOpen,
+    closePrintPreview, closeHistoryPanel, closeStylePanel,
+  ]);
 
   useKeyboardShortcuts({
     onSave: handleSaveClick,
@@ -289,6 +367,7 @@ export default function HomeClient() {
     onToggleFullscreen: toggleFullscreen,
     onEscape: handleEscape,
     onNewTab: handleNewTab,
+    onToggleHistoryPanel: handleHistoryClick,
   });
 
   // Preview element used in both normal and style-panel modes
@@ -299,6 +378,9 @@ export default function HomeClient() {
 
   // Render content based on view mode and style panel state
   const renderedContent = useMemo(() => {
+    // A comparison tab has no text of its own: it fills the space by itself.
+    if (activeCompareTabId) return <CompareView tabId={activeCompareTabId} />;
+
     if (isStylePanelOpen) {
       // Style panel open — flex layout: Preview(left) + StylePanel(right)
       return (
@@ -323,21 +405,60 @@ export default function HomeClient() {
       );
     }
 
+    let mainView: React.ReactNode;
     if (viewMode === 'editor') {
-      return <EditorPanel value={displayContent} onChange={handleContentChange} />;
+      mainView = <EditorPanel value={displayContent} onChange={handleContentChange} />;
+    } else if (viewMode === 'preview') {
+      mainView = previewElement;
+    } else {
+      mainView = (
+        <SplitPane
+          defaultLeftWidth={editorWidth}
+          onWidthChange={setEditorWidth}
+          left={<EditorPanel value={displayContent} onChange={handleContentChange} />}
+          right={previewElement}
+        />
+      );
     }
-    if (viewMode === 'preview') {
-      return previewElement;
-    }
-    return (
-      <SplitPane
-        defaultLeftWidth={editorWidth}
-        onWidthChange={setEditorWidth}
-        left={<EditorPanel value={displayContent} onChange={handleContentChange} />}
-        right={previewElement}
-      />
+
+    // The history panel goes beside the editor, and a version being viewed
+    // (read-only) over it. The editor stays mounted in the same place through
+    // both, only hidden, so its cursor, scroll and undo history survive.
+    const showViewing = isHistoryPanelOpen && viewing;
+    const historyPanel = isHistoryPanelOpen && (
+      <HistoryPanel onClose={closeHistoryPanel} onSaveRequest={() => setIsSaveDialogOpen(true)} />
     );
-  }, [isStylePanelOpen, viewMode, displayContent, handleContentChange, previewElement, editorWidth, setEditorWidth, stylePanelWidth, setStylePanelWidth, closeStylePanel]);
+    return (
+      <div className="flex h-full w-full">
+        <div
+          className={`${isHistoryPanelOpen && !viewing ? 'hidden md:flex' : 'flex'} min-w-0 flex-1 overflow-hidden`}
+        >
+          <div className={showViewing ? 'hidden' : 'h-full w-full'}>{mainView}</div>
+          {showViewing && (
+            <div className="flex h-full w-full flex-col">
+              <VersionViewBanner viewing={viewing} />
+              <div className="min-h-0 flex-1">
+                <PreviewPanel markdown={viewing.content} styles={globalStyles} readOnly />
+              </div>
+            </div>
+          )}
+        </div>
+        {/* One panel: covering the screen on a phone (except while viewing a version), beside the editor otherwise */}
+        {historyPanel &&
+          (isNarrow ? (
+            !viewing && <div className="flex h-full w-full">{historyPanel}</div>
+          ) : (
+            <StylePanelResizer width={stylePanelWidth} onWidthChange={setStylePanelWidth}>
+              {historyPanel}
+            </StylePanelResizer>
+          ))}
+      </div>
+    );
+  }, [
+    activeCompareTabId, isStylePanelOpen, isHistoryPanelOpen, viewing, viewMode, displayContent, globalStyles,
+    handleContentChange, previewElement, editorWidth, setEditorWidth, stylePanelWidth, setStylePanelWidth,
+    closeStylePanel, closeHistoryPanel, isNarrow,
+  ]);
 
   return (
     <div className={`flex h-dvh max-h-dvh flex-col overflow-hidden md:pb-0 ${unfilledAds.mobile ? '' : 'pb-[50px]'}`}>
@@ -368,6 +489,10 @@ export default function HomeClient() {
         onDownloadPdf={handleDownloadPdf}
         onShareClick={handleShare}
         onSlideMode={slideMode.toggleSlideMode}
+        onSaveAsVersionClick={handleSaveAsVersion}
+        onHistoryClick={handleHistoryClick}
+        onCompareClick={handleCompareClick}
+        isHistoryPanelOpen={isHistoryPanelOpen}
         isStylePanelOpen={isStylePanelOpen}
         hasCurrentDocument={!!currentDocumentId}
         hasSlides={slideMode.hasSlides}
@@ -402,7 +527,7 @@ export default function HomeClient() {
         {/* Hidden (not unmounted) while styling, so the ad isn't reloaded each
             time the panel opens; the style panel gets the width instead. */}
         <aside
-          className={`hidden ${isStylePanelOpen ? '' : 'xl:flex'} flex-col w-[160px] shrink-0 border-l border-[var(--ui-border)]`}
+          className={`hidden ${isStylePanelOpen || isHistoryPanelOpen ? '' : 'xl:flex'} flex-col w-[160px] shrink-0 border-l border-[var(--ui-border)]`}
         >
           <div className="sticky top-0 flex flex-col items-center">
             {!unfilledAds.sidebar && (
@@ -448,6 +573,8 @@ export default function HomeClient() {
           onLoad={handleLoadFromDialog}
         />
       )}
+      {hasVersionDialog && <SaveVersionDialog />}
+      {hasPendingCheckout && <CheckoutDialog />}
 
       {!unfilledAds.mobile && (
         <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[var(--background)] border-t border-[var(--ui-border)] h-[50px] overflow-hidden">

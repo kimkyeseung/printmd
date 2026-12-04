@@ -2,6 +2,12 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { EditableElement } from '@/types/style';
 import type { AlertType } from '@/lib/markdown/alertTypes';
+import {
+  DEFAULT_COMPARE_OPTIONS,
+  type CompareMode,
+  type CompareOptions,
+  type SaveVersionPromptSetting,
+} from '@/types/history';
 
 export type ViewMode = 'split' | 'editor' | 'preview';
 
@@ -39,6 +45,12 @@ export interface UIState {
   isSidebarToolsOpen: boolean;
   /** The "Learn more" link list in the expanded document sidebar. */
   isSidebarLinksOpen: boolean;
+  /** Version history panel, in the style panel's place; the two are never open together. */
+  isHistoryPanelOpen: boolean;
+  /** After saving changes not kept as a version: ask, always keep one, or never ask. */
+  saveVersionPrompt: SaveVersionPromptSetting;
+  /** What a new comparison tab starts with: whatever was used last. */
+  compareDefaults: { mode: CompareMode; options: CompareOptions };
 }
 
 export interface UIActions {
@@ -61,6 +73,11 @@ export interface UIActions {
   setOutlinePosition: (position: { top: number; right: number }) => void;
   toggleSidebarTools: () => void;
   toggleSidebarLinks: () => void;
+  openHistoryPanel: () => void;
+  closeHistoryPanel: () => void;
+  toggleHistoryPanel: () => void;
+  setSaveVersionPrompt: (setting: SaveVersionPromptSetting) => void;
+  setCompareDefaults: (defaults: { mode?: CompareMode; options?: Partial<CompareOptions> }) => void;
 }
 
 export type UIStore = UIState & UIActions;
@@ -81,6 +98,9 @@ const initialState: UIState = {
   outlinePosition: { top: 16, right: 24 },
   isSidebarToolsOpen: true,
   isSidebarLinksOpen: true,
+  isHistoryPanelOpen: false,
+  saveVersionPrompt: 'ask',
+  compareDefaults: { mode: 'split', options: DEFAULT_COMPARE_OPTIONS },
 };
 
 export const useUIStore = create<UIStore>()(
@@ -91,9 +111,9 @@ export const useUIStore = create<UIStore>()(
       setViewMode: (viewMode: ViewMode) => set({ viewMode }),
 
       toggleStylePanel: () =>
-        set((state) => ({ isStylePanelOpen: !state.isStylePanelOpen })),
+        set((state) => ({ isStylePanelOpen: !state.isStylePanelOpen, isHistoryPanelOpen: false })),
 
-      openStylePanel: () => set({ isStylePanelOpen: true }),
+      openStylePanel: () => set({ isStylePanelOpen: true, isHistoryPanelOpen: false }),
 
       closeStylePanel: () => set({ isStylePanelOpen: false }),
 
@@ -139,6 +159,23 @@ export const useUIStore = create<UIStore>()(
       toggleSidebarTools: () => set((state) => ({ isSidebarToolsOpen: !state.isSidebarToolsOpen })),
 
       toggleSidebarLinks: () => set((state) => ({ isSidebarLinksOpen: !state.isSidebarLinksOpen })),
+
+      openHistoryPanel: () => set({ isHistoryPanelOpen: true, isStylePanelOpen: false }),
+
+      closeHistoryPanel: () => set({ isHistoryPanelOpen: false }),
+
+      toggleHistoryPanel: () =>
+        set((state) => ({ isHistoryPanelOpen: !state.isHistoryPanelOpen, isStylePanelOpen: false })),
+
+      setSaveVersionPrompt: (saveVersionPrompt) => set({ saveVersionPrompt }),
+
+      setCompareDefaults: ({ mode, options }) =>
+        set((state) => ({
+          compareDefaults: {
+            mode: mode ?? state.compareDefaults.mode,
+            options: { ...state.compareDefaults.options, ...options },
+          },
+        })),
     }),
     {
       name: 'printmd-ui',
@@ -152,6 +189,8 @@ export const useUIStore = create<UIStore>()(
         outlinePosition: state.outlinePosition,
         isSidebarToolsOpen: state.isSidebarToolsOpen,
         isSidebarLinksOpen: state.isSidebarLinksOpen,
+        saveVersionPrompt: state.saveVersionPrompt,
+        compareDefaults: state.compareDefaults,
       }),
     }
   )

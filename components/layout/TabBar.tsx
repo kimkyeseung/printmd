@@ -5,6 +5,7 @@ import { useTabsStore, openNewDocumentTab } from '@/stores';
 import type { Tab } from '@/types/editor';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
 import { tabDisplayTitle } from '@/lib/editor/tabTitle';
+import { useCompareTitle } from '@/components/compare/useCompareTitle';
 
 function CloseIcon({ className }: { className?: string }) {
   return (
@@ -26,7 +27,8 @@ function TabItem({
   onClose: () => void;
 }) {
   const t = useAppStrings().tabs;
-  const title = tabDisplayTitle(tab) ?? t.untitled;
+  const compareTitle = useCompareTitle(tab.compare);
+  const title = compareTitle ?? tabDisplayTitle(tab) ?? t.untitled;
 
   const handleClose = useCallback(
     (e: React.MouseEvent) => {
@@ -64,8 +66,15 @@ function TabItem({
         <span className="h-2 w-2 shrink-0 rounded-full bg-red-500" aria-label={t.unsaved} title={t.unsaved} />
       )}
 
+      {/* A comparison tab is marked as such: its title names two documents. */}
+      {tab.compare && (
+        <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M12 3v18" />
+        </svg>
+      )}
+
       {/* Title */}
-      <span className="max-w-[120px] truncate" title={title}>{title}</span>
+      <span className={`${tab.compare ? 'max-w-[220px]' : 'max-w-[120px]'} truncate`} title={title}>{title}</span>
 
       {/* Close button */}
       <button

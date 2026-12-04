@@ -1,4 +1,5 @@
 import { useEffect, useCallback } from 'react';
+import { isHistoryShortcut } from '@/lib/history/shortcut';
 
 interface KeyboardShortcutsOptions {
   onSave?: () => void;
@@ -9,6 +10,7 @@ interface KeyboardShortcutsOptions {
   onToggleFullscreen?: () => void;
   onEscape?: () => void;
   onNewTab?: () => void;
+  onToggleHistoryPanel?: () => void;
 }
 
 /**
@@ -20,6 +22,7 @@ interface KeyboardShortcutsOptions {
  * - Ctrl/Cmd + B: Bold (when in editor)
  * - Ctrl/Cmd + I: Italic (when in editor)
  * - Ctrl/Cmd + Shift + S: Toggle style panel
+ * - Ctrl+Alt+Shift+H / Cmd+Option+Shift+H: Toggle version history panel
  * - F11 / Ctrl/Cmd + Shift + F: Toggle fullscreen
  * - Escape: Exit fullscreen / Close modals
  */
@@ -33,6 +36,7 @@ export function useKeyboardShortcuts(options: KeyboardShortcutsOptions) {
     onToggleFullscreen,
     onEscape,
     onNewTab,
+    onToggleHistoryPanel,
   } = options;
 
   const handleKeyDown = useCallback(
@@ -51,6 +55,12 @@ export function useKeyboardShortcuts(options: KeyboardShortcutsOptions) {
       if (e.key === 'F11') {
         e.preventDefault();
         onToggleFullscreen?.();
+        return;
+      }
+
+      if (isHistoryShortcut(e, isMac)) {
+        e.preventDefault();
+        onToggleHistoryPanel?.();
         return;
       }
 
@@ -103,7 +113,7 @@ export function useKeyboardShortcuts(options: KeyboardShortcutsOptions) {
           break;
       }
     },
-    [onSave, onPrint, onBold, onItalic, onToggleStylePanel, onToggleFullscreen, onEscape, onNewTab]
+    [onSave, onPrint, onBold, onItalic, onToggleStylePanel, onToggleFullscreen, onEscape, onNewTab, onToggleHistoryPanel]
   );
 
   useEffect(() => {
