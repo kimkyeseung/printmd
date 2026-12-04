@@ -46,6 +46,44 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-04',
+    title: {
+      ko: '새 버전 배포 후 저장하려 하면 화면이 멈추던 문제 수정, 오류 안내 화면',
+      en: 'Fixed the app stopping when you saved after an update, and a clearer error screen',
+      zh: '修复了版本更新后保存时页面停止响应的问题，并改进错误提示页面',
+      ja: '更新後に保存しようとするとアプリが止まる問題を修正、エラー画面を改善',
+    },
+    summary: {
+      ko: 'printmd를 열어 둔 채 새 버전이 나온 뒤 저장 창을 열면 "Application error" 화면만 남고 편집을 이어갈 수 없던 문제를 고쳤습니다. 이제 문서 저장·문서 열기 창은 미리 준비해 두고, 열어야 할 화면을 받지 못하면 페이지를 자동으로 새로 고친 뒤 알려 드립니다. printmd를 오래 열어 두고 쓰는 분도 작성하던 문서를 잃지 않고 이어서 작업할 수 있습니다.',
+      en: 'Opening the save window in a printmd tab left open while a new version was released could leave you on an "Application error" screen with no way to keep editing. That is fixed: the Save Document and Open Document windows are now prepared in advance, and if a window still can\'t be loaded, the page reloads on its own and tells you why. If you keep printmd open for a long time, you can carry on without losing what you were writing.',
+      zh: '在 printmd 保持打开期间发布新版本后，打开保存窗口可能只剩下"Application error"页面，无法继续编辑。现已修复："保存文档"和"打开文档"窗口会提前准备好，如果仍有窗口无法加载，页面会自动刷新并告诉您原因。长时间开着 printmd 使用时，也不会丢失正在编写的内容。',
+      ja: 'printmd を開いたまま新しいバージョンが公開された後に保存画面を開くと、「Application error」画面だけが残って編集を続けられないことがありました。この問題を修正し、「文書を保存」「文書を開く」画面は前もって準備し、それでも画面を読み込めない場合はページを自動で再読み込みしてお知らせします。printmd を長く開いたまま使う方も、書いていた文書を失わずに作業を続けられます。',
+    },
+    changes: [
+      c(
+        'improved',
+        '새 버전이 배포되어 화면을 열 수 없으면 페이지를 자동으로 새로 고치고 "printmd가 업데이트되어 페이지를 새로 고쳤습니다" 알림을 띄웁니다. 작성하던 문서는 그대로 남으니 하던 작업을 다시 하면 됩니다.',
+        'If a window can\'t be opened because a new version was released, the page now reloads on its own and shows "printmd was updated, so the page was reloaded". Your documents stay as they were, so you can simply try again.',
+        '如果因为发布了新版本而无法打开窗口，页面会自动刷新，并显示"printmd 已更新，页面已重新加载"的提示。正在编写的文档会保留，只需重新操作即可。',
+        '新しいバージョンの公開により画面を開けない場合は、ページを自動で再読み込みし、「printmd が更新されたため、ページを再読み込みしました」と通知します。書いていた文書はそのまま残るので、もう一度操作するだけです。',
+      ),
+      c(
+        'improved',
+        '예기치 못한 오류가 나면 "Application error"만 있는 화면 대신 "문제가 발생했습니다" 안내와 "새로 고침"·"다시 시도" 버튼이 나옵니다.',
+        'An unexpected error now shows "Something went wrong" with "Reload page" and "Try again" buttons instead of a bare "Application error" screen.',
+        '发生意外错误时，现在会显示"出现了问题"提示以及"刷新页面"和"重试"按钮，而不是只有"Application error"的页面。',
+        '予期しないエラーが起きたときは、「Application error」だけの画面ではなく、「問題が発生しました」という案内と「再読み込み」「再試行」ボタンが表示されます。',
+      ),
+      c(
+        'fixed',
+        'printmd를 열어 둔 채 새 버전이 배포된 뒤 "저장"이나 "다른 이름으로 저장…"을 누르면 "Application error" 화면이 뜨고 멈추던 문제를 고쳤습니다. 문서 저장·문서 열기 창은 이제 페이지를 연 직후 미리 준비해 둡니다.',
+        'Fixed the app stopping on an "Application error" screen when you pressed "Save" or "Save as…" in a printmd tab left open while a new version was released. The Save Document and Open Document windows are now prepared right after the page opens.',
+        '修复了在 printmd 保持打开期间发布新版本后，点击"保存"或"另存为…"会显示"Application error"并停止响应的问题。"保存文档"和"打开文档"窗口现在会在页面打开后提前准备好。',
+        'printmd を開いたまま新しいバージョンが公開された後、「保存」や「名前を付けて保存…」を押すと「Application error」画面が出て止まってしまう問題を修正しました。「文書を保存」「文書を開く」画面は、ページを開いた直後に前もって準備するようになりました。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-02',
     title: {
       ko: '확장 마크다운 문법: 수식, Mermaid 다이어그램, 각주, 형광펜, ::: 블록, 목차',
