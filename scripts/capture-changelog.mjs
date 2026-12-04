@@ -407,7 +407,200 @@ async function capture1202(browser, locale) {
 
 const MORE_SYNTAX_ID = { ko: '더-많은-문법', en: 'more-syntax' };
 
-const SCENES = { '2026-11-20': capture20, '2026-11-23': capture23, '2026-12-01': capture1201, '2026-12-02': capture1202 };
+/** A short weekly report: saved (v1), kept twice (v2 named, v3), then continued from v1 (v4). */
+const REPORT = {
+  ko: {
+    name: '주간 보고',
+    label: '1차 검토',
+    lines: [
+      '# 주간 보고',
+      '',
+      '## 이번 주 한 일',
+      '',
+      '- 로그인 화면 디자인 확정',
+      '- 결제 모듈 연동 테스트',
+      '- 고객 문의 12건 처리',
+      '',
+      '## 다음 주 할 일',
+      '',
+      '- 결제 모듈 배포',
+      '- 알림 메일 문구 정리',
+      '',
+      '## 이슈',
+      '',
+      '- 결제 테스트 서버가 가끔 느립니다.',
+      '',
+      '## 참고',
+      '',
+      '- 회의록은 공유 폴더에 있습니다.',
+      '- 다음 회의는 목요일 오후 2시입니다.',
+    ],
+    v2: [['12건', '15건'], ['결제 모듈 배포', '결제 모듈 운영 배포']],
+    v3: [
+      ['가끔 느립니다.', '가끔 느립니다.\n- 배포 전에 보안 점검이 필요합니다.'],
+      ['목요일 오후 2시', '금요일 오전 10시'],
+    ],
+    v4: [['디자인 확정', '디자인 재검토']],
+    working: [['문구 정리', '문구 정리\n- 디자인 리뷰 일정 잡기']],
+  },
+  en: {
+    name: 'Weekly report',
+    label: 'First review',
+    lines: [
+      '# Weekly report',
+      '',
+      '## Done this week',
+      '',
+      '- Finalized the sign-in screen design',
+      '- Tested the payment integration',
+      '- Answered 12 customer questions',
+      '',
+      '## Next week',
+      '',
+      '- Release the payment module',
+      '- Tidy up the notification emails',
+      '',
+      '## Issues',
+      '',
+      '- The payment test server is sometimes slow.',
+      '',
+      '## Notes',
+      '',
+      '- Meeting notes are in the shared folder.',
+      '- The next meeting is Thursday at 2 pm.',
+    ],
+    v2: [['12 customer', '15 customer'], ['the payment module', 'the payment module to production']],
+    v3: [
+      ['sometimes slow.', 'sometimes slow.\n- Needs a security review before release.'],
+      ['Thursday at 2 pm', 'Friday at 10 am'],
+    ],
+    v4: [['Finalized the sign-in', 'Reopened the sign-in']],
+    working: [['notification emails', 'notification emails\n- Schedule a design review']],
+  },
+};
+
+const HISTORY_LABELS = {
+  ko: { history: '버전 기록', more: '더 보기', checkout: '이 버전에서 이어 쓰기', pickTwo: '두 버전 골라 비교', compare: '선택한 두 버전 비교' },
+  en: { history: 'Version history', more: 'More actions', checkout: 'Continue from this version', pickTwo: 'Pick two to compare', compare: 'Compare selected' },
+};
+
+/** The report's text after applying each step's replacements in turn. */
+function reportText(locale, steps) {
+  let text = REPORT[locale].lines.join('\n') + '\n';
+  for (const step of steps) for (const [from, to] of REPORT[locale][step]) text = text.replace(from, to);
+  return text;
+}
+
+// 2026-12-04: version history and comparison — the "keep as a new version?"
+// card after saving, the history with a branch, and two versions compared.
+async function capture1204(browser, locale) {
+  // Narrower than the other scenes so whole-window shots stay readable at the
+  // changelog's column width.
+  const context = await browser.newContext({
+    viewport: { width: 1024, height: 768 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('printmd-extension-banner-dismissed', '1');
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'networkidle' });
+  // The banner row is collapsed rather than left blank, since these shots show the whole window.
+  await page.addStyleTag({
+    content: 'div:has(> [class*="728px"]),nextjs-portal,[data-sonner-toaster]{display:none!important}',
+  });
+  const L = HISTORY_LABELS[locale];
+  const prompt = page.getByTestId('save-version-prompt');
+  const setText = async (text) => {
+    await page.locator('.cm-content').click();
+    await page.keyboard.press('Control+a');
+    await page.evaluate((t) => document.execCommand('insertText', false, t), text);
+  };
+  // Save, then keep the new version from the card with a second Ctrl+S.
+  const saveAndKeep = async (text) => {
+    await setText(text);
+    await page.keyboard.press('Control+s');
+    await prompt.waitFor();
+    await page.keyboard.press('Control+s');
+    await prompt.waitFor({ state: 'detached' });
+  };
+
+  // The first save of a new document is v1.
+  await setText(reportText(locale, []));
+  await page.keyboard.press('Control+s');
+  await page.locator('#document-name').fill(REPORT[locale].name);
+  await page.locator('#document-name').press('Enter');
+  await page.locator('#document-name').waitFor({ state: 'detached' });
+  await page.waitForTimeout(500);
+
+  // 1. Saving again asks, without covering the editor, whether to keep a version.
+  await setText(reportText(locale, ['v2']));
+  await page.keyboard.press('Control+s');
+  await prompt.waitFor();
+  await prompt.getByText('+2').waitFor();
+  await prompt.getByRole('textbox').fill(REPORT[locale].label);
+  await page.mouse.move(5, 5);
+  // The top of the window, with the card over the document being edited.
+  const promptBox = await prompt.boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-save-prompt.png`),
+    // Down past the preview's second heading, so it isn't cut through.
+    clip: { x: 0, y: 0, width: 1024, height: promptBox.y + promptBox.height + 64 },
+  });
+  await prompt.getByRole('textbox').press('Enter');
+  await prompt.waitFor({ state: 'detached' });
+
+  await saveAndKeep(reportText(locale, ['v2', 'v3']));
+
+  // Continue from v1, keep v4 there, and leave an edit unkept.
+  await page.getByRole('button', { name: L.history, exact: true }).click();
+  const panel = page.getByTestId('history-panel');
+  const rows = panel.locator('li:has([data-version-row])');
+  await rows.nth(2).waitFor();
+  await rows.nth(2).getByRole('button', { name: L.more }).click();
+  await page.getByRole('menuitem', { name: L.checkout }).click();
+  await page.waitForTimeout(500);
+  await saveAndKeep(reportText(locale, ['v4']));
+  await setText(reportText(locale, ['v4', 'working']));
+  await panel.getByTestId('working-state-row').getByText('+1').waitFor();
+
+  // 2. The history: v4 continues from v1, v2 and v3 stay on the other branch.
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(300);
+  const lastRow = await rows.last().boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-history.png`),
+    clip: { x: 0, y: 0, width: 1024, height: lastRow.y + lastRow.height + 16 },
+  });
+
+  // 3. v1 and v3 compared side by side, changed words marked.
+  await panel.getByRole('button', { name: L.pickTwo }).click();
+  await panel.getByRole('checkbox', { name: 'v1', exact: true }).check();
+  await panel.getByRole('checkbox', { name: 'v3', exact: true }).check();
+  await panel.getByRole('button', { name: L.compare }).click();
+  const view = page.getByTestId('compare-view');
+  await view.locator('.diff-row ins').first().waitFor();
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(300);
+  const viewBox = await view.boundingBox();
+  const lastDiffRow = await view.locator('.diff-row').last().boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-compare.png`),
+    clip: { x: viewBox.x, y: viewBox.y, width: viewBox.width, height: lastDiffRow.y + lastDiffRow.height + 16 - viewBox.y },
+  });
+
+  await context.close();
+}
+
+const SCENES = {
+  '2026-11-20': capture20,
+  '2026-11-23': capture23,
+  '2026-12-01': capture1201,
+  '2026-12-02': capture1202,
+  '2026-12-04': capture1204,
+};
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);
 
