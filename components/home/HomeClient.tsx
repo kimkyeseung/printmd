@@ -14,6 +14,7 @@ import { buildDocumentShareUrl } from '@/lib/share/documentUrl';
 import { toast } from 'sonner';
 import { DragDropOverlay } from './DragDropOverlay';
 import { useAppStrings } from '@/lib/i18n/appStrings';
+import { takeReloadNotice, withChunkReload } from '@/lib/chunkReload';
 import { FeedbackLink } from '@/components/layout/FeedbackLink';
 import { CustomFontLoader } from '@/components/style/CustomFontLoader';
 import { DocumentSidebar } from '@/components/sidebar/DocumentSidebar';
@@ -82,6 +83,8 @@ function StylePanelResizer({
 
 const loadStylePanel = () => import('@/components/style/StylePanel');
 const loadPrintPreview = () => import('@/components/print/PrintPreview');
+const loadSaveDialog = () => import('@/components/save/SaveDialog');
+const loadLoadDialog = () => import('@/components/save/LoadDialog');
 
 /** Stand-in while the style panel chunk loads, so the column isn't blank. */
 function StylePanelSkeleton() {
@@ -98,27 +101,36 @@ function StylePanelSkeleton() {
   );
 }
 
-const StylePanel = dynamic(loadStylePanel, { ssr: false, loading: StylePanelSkeleton });
-const PrintPreview = dynamic(loadPrintPreview, { ssr: false });
-const SaveDialog = dynamic(() => import('@/components/save/SaveDialog'), { ssr: false });
-const LoadDialog = dynamic(() => import('@/components/save/LoadDialog'), { ssr: false });
+// Every lazy chunk goes through withChunkReload: in a tab left open across a
+// deployment, the old chunks are gone and loading one would crash the page.
+const StylePanel = dynamic(withChunkReload(loadStylePanel), {
+  ssr: false,
+  loading: StylePanelSkeleton,
+});
+const PrintPreview = dynamic(withChunkReload(loadPrintPreview), { ssr: false });
+const SaveDialog = dynamic(withChunkReload(loadSaveDialog), { ssr: false });
+const LoadDialog = dynamic(withChunkReload(loadLoadDialog), { ssr: false });
 const AdKakaoBanner = dynamic(
-  () => import('@/components/adsense/AdKakaoBanner').then((m) => m.AdKakaoBanner),
+  withChunkReload(() => import('@/components/adsense/AdKakaoBanner').then((m) => m.AdKakaoBanner)),
   { ssr: false },
 );
 const AdKakaoMobile = dynamic(
-  () => import('@/components/adsense/AdKakaoMobile').then((m) => m.AdKakaoMobile),
+  withChunkReload(() => import('@/components/adsense/AdKakaoMobile').then((m) => m.AdKakaoMobile)),
   { ssr: false },
 );
 const AdKakaoSidebar = dynamic(
-  () => import('@/components/adsense/AdKakaoSidebar').then((m) => m.AdKakaoSidebar),
+  withChunkReload(() => import('@/components/adsense/AdKakaoSidebar').then((m) => m.AdKakaoSidebar)),
   { ssr: false },
 );
 const ExtensionBanner = dynamic(
-  () => import('@/components/extension/ExtensionBanner').then((m) => m.ExtensionBanner),
+  withChunkReload(() =>
+    import('@/components/extension/ExtensionBanner').then((m) => m.ExtensionBanner),
+  ),
   { ssr: false },
 );
-const SlideView = dynamic(() => import('@/components/preview/SlideView'), { ssr: false });
+const SlideView = dynamic(withChunkReload(() => import('@/components/preview/SlideView')), {
+  ssr: false,
+});
 
 export default function HomeClient() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -186,12 +198,14 @@ export default function HomeClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Fetch the style panel and print preview once the page is idle, so opening
-  // them later doesn't wait on the network.
+  // Fetch the panels and dialogs once the page is idle, so opening them later
+  // doesn't wait on the network — or fail, if a deployment has replaced this
+  // tab's chunks by then. A failed preload is retried when the panel opens.
   useEffect(() => {
     const preload = () => {
-      void loadStylePanel();
-      void loadPrintPreview();
+      for (const load of [loadStylePanel, loadPrintPreview, loadSaveDialog, loadLoadDialog]) {
+        load().catch(() => {});
+      }
     };
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(preload, { timeout: 5000 });
@@ -199,6 +213,17 @@ export default function HomeClient() {
     }
     const timer = setTimeout(preload, 2000);
     return () => clearTimeout(timer);
+  }, []);
+
+  // withChunkReload reloaded the page for a new deployment instead of opening
+  // what the user asked for: say why, so they know to ask again.
+  useEffect(() => {
+    if (takeReloadNotice()) {
+      toast.info(text.toast.reloadedForUpdate, {
+        description: text.toast.reloadedForUpdateHint,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Action handlers

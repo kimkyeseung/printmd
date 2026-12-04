@@ -146,6 +146,14 @@ const en = {
     folderImportFailedFiles: '{{count}} item(s) couldn’t be read.',
     folderNoDocuments: 'No .md, .markdown, .txt, .hwp or .hwpx files in this folder.',
     folderReadFailed: "Couldn't read the folder.",
+    reloadedForUpdate: 'printmd was updated, so the page was reloaded',
+    reloadedForUpdateHint: 'Your documents are still here. Please try that again.',
+  },
+  errorPage: {
+    title: 'Something went wrong',
+    description: 'Your documents are kept in this browser. Reload the page to continue.',
+    retry: 'Try again',
+    reload: 'Reload page',
   },
   dropOverlay: {
     label: 'File drop area',
@@ -369,6 +377,14 @@ const ko: AppStrings = {
     folderImportFailedFiles: '항목 {{count}}개는 읽지 못했습니다.',
     folderNoDocuments: '폴더에 .md, .markdown, .txt, .hwp, .hwpx 파일이 없습니다.',
     folderReadFailed: '폴더를 읽지 못했습니다.',
+    reloadedForUpdate: 'printmd가 업데이트되어 페이지를 새로 고쳤습니다',
+    reloadedForUpdateHint: '작성하던 문서는 그대로 있습니다. 방금 하던 작업을 다시 해 주세요.',
+  },
+  errorPage: {
+    title: '문제가 발생했습니다',
+    description: '작성하던 문서는 이 브라우저에 남아 있습니다. 페이지를 새로 고쳐 계속해 주세요.',
+    retry: '다시 시도',
+    reload: '새로 고침',
   },
   dropOverlay: {
     label: '파일 드롭 영역',
@@ -590,6 +606,14 @@ const zh: AppStrings = {
     folderImportFailedFiles: '有 {{count}} 项无法读取。',
     folderNoDocuments: '文件夹中没有 .md、.markdown、.txt、.hwp 或 .hwpx 文件。',
     folderReadFailed: '无法读取文件夹。',
+    reloadedForUpdate: 'printmd 已更新，页面已重新加载',
+    reloadedForUpdateHint: '您的文档仍然保留。请重新执行刚才的操作。',
+  },
+  errorPage: {
+    title: '出现了问题',
+    description: '您的文档保存在此浏览器中。请刷新页面后继续。',
+    retry: '重试',
+    reload: '刷新页面',
   },
   dropOverlay: {
     label: '文件拖放区域',
@@ -811,6 +835,14 @@ const ja: AppStrings = {
     folderImportFailedFiles: '{{count}} 件の項目を読み込めませんでした。',
     folderNoDocuments: 'フォルダーに .md、.markdown、.txt、.hwp、.hwpx ファイルがありません。',
     folderReadFailed: 'フォルダーを読み込めませんでした。',
+    reloadedForUpdate: 'printmd が更新されたため、ページを再読み込みしました',
+    reloadedForUpdateHint: '文書はそのまま残っています。もう一度操作してください。',
+  },
+  errorPage: {
+    title: '問題が発生しました',
+    description: '文書はこのブラウザに保存されています。ページを再読み込みして続けてください。',
+    retry: '再試行',
+    reload: '再読み込み',
   },
   dropOverlay: {
     label: 'ファイルのドロップ領域',
