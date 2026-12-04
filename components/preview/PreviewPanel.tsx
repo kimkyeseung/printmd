@@ -12,9 +12,11 @@ interface PreviewPanelProps {
   markdown: string;
   styles: GlobalStyles;
   sourceUrl?: string | null;
+  /** Showing a kept version rather than the text being edited. */
+  readOnly?: boolean;
 }
 
-export const PreviewPanel = memo(function PreviewPanel({ markdown, styles, sourceUrl }: PreviewPanelProps) {
+export const PreviewPanel = memo(function PreviewPanel({ markdown, styles, sourceUrl, readOnly = false }: PreviewPanelProps) {
   const t = useAppStrings().previewPanel;
   const printSettings = usePrintStore((state) => state.settings);
   const updateGlobalStyles = useStyleStore((state) => state.updateGlobalStyles);
@@ -68,7 +70,7 @@ export const PreviewPanel = memo(function PreviewPanel({ markdown, styles, sourc
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-hidden">
-        <Preview markdown={markdown} styles={styles} />
+        <Preview markdown={markdown} styles={styles} readOnly={readOnly} />
       </div>
     </div>
   );

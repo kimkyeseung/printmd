@@ -5,6 +5,8 @@ import { FolderTree } from './FolderTree';
 import { ConfirmDialog } from './ConfirmDialog';
 import { useDocumentsStore, type Document, type Folder } from '@/stores/documentsStore';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
+import { useHistoryStrings } from '@/lib/i18n/historyStrings';
+import { deleteDocumentWithHistory, versionCountForDelete } from '@/lib/history/actions';
 
 interface LoadDialogProps {
   isOpen: boolean;
@@ -15,8 +17,8 @@ interface LoadDialogProps {
 export function LoadDialog({ isOpen, onClose, onLoad }: LoadDialogProps) {
   const folders = useDocumentsStore((state) => state.folders);
   const text = useAppStrings();
+  const historyText = useHistoryStrings();
   const documents = useDocumentsStore((state) => state.documents);
-  const deleteDocument = useDocumentsStore((state) => state.deleteDocument);
   const deleteFolder = useDocumentsStore((state) => state.deleteFolder);
   const getDocumentsInFolder = useDocumentsStore((state) => state.getDocumentsInFolder);
   const getFoldersInFolder = useDocumentsStore((state) => state.getFoldersInFolder);
@@ -27,6 +29,8 @@ export function LoadDialog({ isOpen, onClose, onLoad }: LoadDialogProps) {
     id: string;
     name: string;
     hasContent?: boolean;
+    /** Versions deleted along with a document. */
+    versionCount?: number;
   } | null>(null);
 
   const handleDocumentSelect = useCallback(
@@ -37,13 +41,15 @@ export function LoadDialog({ isOpen, onClose, onLoad }: LoadDialogProps) {
     [onLoad, onClose]
   );
 
-  const handleDeleteDocument = useCallback((id: string) => {
+  const handleDeleteDocument = useCallback(async (id: string) => {
     const doc = documents.find((d) => d.id === id);
     if (doc) {
+      const versionCount = await versionCountForDelete(id);
       setConfirmDelete({
         type: 'document',
         id,
         name: doc.name,
+        versionCount,
       });
     }
   }, [documents]);
@@ -72,7 +78,7 @@ export function LoadDialog({ isOpen, onClose, onLoad }: LoadDialogProps) {
     if (!confirmDelete) return;
 
     if (confirmDelete.type === 'document') {
-      deleteDocument(confirmDelete.id);
+      void deleteDocumentWithHistory(confirmDelete.id);
     } else {
       const success = deleteFolder(confirmDelete.id);
       if (!success) {
@@ -81,7 +87,7 @@ export function LoadDialog({ isOpen, onClose, onLoad }: LoadDialogProps) {
       }
     }
     setConfirmDelete(null);
-  }, [confirmDelete, deleteDocument, deleteFolder]);
+  }, [confirmDelete, deleteFolder]);
 
   const isEmpty = documents.length === 0 && folders.length === 0;
 
@@ -187,7 +193,10 @@ export function LoadDialog({ isOpen, onClose, onLoad }: LoadDialogProps) {
         }
         message={
           confirmDelete?.type === 'document'
-            ? format(text.loadDialog.confirmDeleteDocument, { name: confirmDelete.name })
+            ? format(text.loadDialog.confirmDeleteDocument, { name: confirmDelete.name }) +
+              (confirmDelete.versionCount
+                ? '\n' + format(historyText.history.deleteWithVersions, { count: String(confirmDelete.versionCount) })
+                : '')
             : confirmDelete?.hasContent
               ? format(text.loadDialog.folderNotEmpty, { name: confirmDelete.name })
               : format(text.loadDialog.confirmDeleteFolder, { name: confirmDelete?.name ?? '' })

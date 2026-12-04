@@ -5,7 +5,7 @@ import { createDebouncedStorage } from '@/lib/storage/debouncedStorage';
 import { DEFAULT_TAB_TITLE } from '@/lib/editor/tabTitle';
 import { useUIStore } from './uiStore';
 
-type PersistedTab = Pick<Tab, 'id' | 'documentId' | 'title' | 'content' | 'isDirty'>;
+type PersistedTab = Pick<Tab, 'id' | 'documentId' | 'title' | 'content' | 'isDirty' | 'compare'>;
 
 interface PersistedTabs {
   tabs: PersistedTab[];
@@ -17,6 +17,8 @@ interface PersistedTabs {
  * never saved as a document, and saved documents with unsaved edits. A clean
  * document tab is restored from the documents store instead, which keeps
  * localStorage from holding two copies of every open document.
+ *
+ * A comparison tab keeps only what it compares (ids), never the texts.
  */
 export function serializeTabs(state: TabsState): PersistedTabs {
   return {
@@ -26,6 +28,7 @@ export function serializeTabs(state: TabsState): PersistedTabs {
       title: t.title,
       content: t.documentId === null || t.isDirty ? t.content : '',
       isDirty: t.isDirty,
+      ...(t.compare && { compare: t.compare }),
     })),
     activeTabId: state.activeTabId,
   };
@@ -161,6 +164,36 @@ export const useTabsStore = create<TabsStore>()(
       getActiveTab: () => {
         const { tabs, activeTabId } = get();
         return tabs.find((t) => t.id === activeTabId);
+      },
+
+      addCompareTab: (compare) => {
+        const tab: Tab = {
+          id: crypto.randomUUID(),
+          documentId: null,
+          title: '',
+          content: '',
+          lastSavedContent: '',
+          isDirty: false,
+          compare,
+        };
+        set((state) => ({ tabs: [...state.tabs, tab], activeTabId: tab.id }));
+        return tab.id;
+      },
+
+      updateCompareTab: (tabId, patch) => {
+        set((state) => ({
+          tabs: state.tabs.map((t) =>
+            t.id === tabId && t.compare ? { ...t, compare: { ...t.compare, ...patch } } : t
+          ),
+        }));
+      },
+
+      replaceTabContent: (tabId, content) => {
+        set((state) => ({
+          tabs: state.tabs.map((t) =>
+            t.id === tabId ? { ...t, content, lastSavedContent: content, isDirty: false } : t
+          ),
+        }));
       },
     }),
     {

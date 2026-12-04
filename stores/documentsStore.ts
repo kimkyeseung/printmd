@@ -8,6 +8,12 @@ export interface Document {
   folderId: string; // 'root' for root folder
   createdAt: number;
   updatedAt: number;
+  /**
+   * The version the content continues from ("you're here"); absent until a
+   * version is kept. Saving changes only `content`, so it can differ from
+   * this version's text: those are the changes not kept as a version yet.
+   */
+  headVersionId?: string;
 }
 
 export interface Folder {
@@ -36,6 +42,8 @@ interface DocumentsActions {
   getDocumentsInFolder: (folderId: string) => Document[];
   getFoldersInFolder: (parentId: string | null) => Folder[];
   getDocument: (id: string) => Document | undefined;
+  /** Point "you're here" at a version, or clear it. Not an edit, so updatedAt stays. */
+  setHeadVersion: (id: string, versionId: string | undefined) => void;
 }
 
 /** Where a dragged item lands relative to the item it is dropped on. */
@@ -200,6 +208,18 @@ export const useDocumentsStore = create<DocumentsStore>()(
 
       getDocument: (id: string) => {
         return get().documents.find((doc) => doc.id === id);
+      },
+
+      setHeadVersion: (id: string, versionId: string | undefined) => {
+        set((state) => ({
+          documents: state.documents.map((doc) => {
+            if (doc.id !== id) return doc;
+            const next = { ...doc };
+            if (versionId) next.headVersionId = versionId;
+            else delete next.headVersionId;
+            return next;
+          }),
+        }));
       },
 
     }),

@@ -35,6 +35,8 @@ const CODE_TOOLBAR_HIDE_DELAY = 150;
 interface PreviewProps {
   markdown: string;
   styles: GlobalStyles;
+  /** Shows a kept version: no inline editing, checkbox toggling, code toolbar or width ruler. */
+  readOnly?: boolean;
 }
 
 interface EditingState {
@@ -181,7 +183,7 @@ function InlineEditor({
 /** Single-line block tags where Enter confirms the edit */
 const SINGLE_LINE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
 
-export const Preview = memo(function Preview({ markdown, styles }: PreviewProps) {
+export const Preview = memo(function Preview({ markdown, styles, readOnly = false }: PreviewProps) {
   const deferredMarkdown = useDeferredValue(markdown);
   const elementStyles = useStyleStore((state) => state.elementStyles);
   const spacingHighlight = useUIStore((state) => state.spacingHighlight);
@@ -495,6 +497,15 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
   useEffect(() => {
     const article = articleRef.current;
     if (!article) return;
+    if (readOnly) {
+      // A kept version can't change: checkboxes don't even tick on screen.
+      const keepCheckboxes = (e: MouseEvent) => {
+        const target = e.target as HTMLElement;
+        if (target.tagName === 'INPUT' && target.getAttribute('type') === 'checkbox') e.preventDefault();
+      };
+      article.addEventListener('click', keepCheckboxes);
+      return () => article.removeEventListener('click', keepCheckboxes);
+    }
     article.addEventListener('click', handleCheckboxClick);
     article.addEventListener('click', handleInspectClick);
     article.addEventListener('dblclick', handleDblClick);
@@ -503,7 +514,7 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
       article.removeEventListener('click', handleInspectClick);
       article.removeEventListener('dblclick', handleDblClick);
     };
-  }, [handleCheckboxClick, handleInspectClick, handleDblClick]);
+  }, [readOnly, handleCheckboxClick, handleInspectClick, handleDblClick]);
 
   // The article's HTML was just rewritten (this runs after the innerHTML
   // effect above): re-anchor the toolbar to the block on the same source line,
@@ -544,7 +555,7 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
     <div
       ref={containerRef}
       className="preview-container h-full min-w-0 flex-1 overflow-auto"
-      onPointerMove={(e) => {
+      onPointerMove={readOnly ? undefined : (e) => {
         handleCodePointerMove(e);
         handleInspectPointerMove(e);
       }}
@@ -563,12 +574,14 @@ export const Preview = memo(function Preview({ markdown, styles }: PreviewProps)
       {highlightCss ? (
         <style dangerouslySetInnerHTML={{ __html: highlightCss }} />
       ) : null}
-      <PreviewWidthRuler
-        width={contentWidth}
-        onDrag={setDraggedWidth}
-        onCommit={handleWidthCommit}
-        onCancel={handleWidthCancel}
-      />
+      {!readOnly && (
+        <PreviewWidthRuler
+          width={contentWidth}
+          onDrag={setDraggedWidth}
+          onCommit={handleWidthCommit}
+          onCancel={handleWidthCancel}
+        />
+      )}
       <article
         ref={articleRef}
         className="preview-content"
