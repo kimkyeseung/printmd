@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { encodeContentParam } from '@/lib/share/contentParam';
 
 interface CheatsheetItem {
   name: string;
@@ -153,6 +154,26 @@ const categories: CheatsheetCategory[] = [
     ],
   },
   {
+    id: 'extended',
+    title: 'Extended Syntax',
+    titleKo: '확장 문법', titleZh: '扩展语法', titleJa: '拡張記法',
+    items: [
+      { name: "Alert (GitHub)", nameKo: "알림 (GitHub)", nameZh: "提示框（GitHub）", nameJa: "アラート（GitHub）", markdown: "> [!NOTE]\n> Useful information." },
+      { name: "Highlight", nameKo: "형광펜", nameZh: "高亮", nameJa: "ハイライト", markdown: "==highlighted text==" },
+      { name: "Subscript & Superscript", nameKo: "아래첨자·위첨자", nameZh: "下标和上标", nameJa: "下付き・上付き文字", markdown: "H~2~O, x^2^" },
+      { name: "Emoji", nameKo: "이모지", nameZh: "表情", nameJa: "絵文字", markdown: ":rocket: :smile: :tada:" },
+      { name: "Keyboard Keys", nameKo: "키 표시", nameZh: "按键", nameJa: "キー表示", markdown: "<kbd>Ctrl</kbd> + <kbd>P</kbd>" },
+      { name: "Footnote", nameKo: "각주", nameZh: "脚注", nameJa: "脚注", markdown: "A claim[^1].\n\n[^1]: The source." },
+      { name: "Inline Math", nameKo: "문장 안 수식", nameZh: "行内公式", nameJa: "文中の数式", markdown: "$E = mc^2$" },
+      { name: "Math Block", nameKo: "블록 수식", nameZh: "块公式", nameJa: "ブロック数式", markdown: "$$\n\\frac{a}{b} = \\sqrt{x^2 + y^2}\n$$" },
+      { name: "Mermaid Diagram", nameKo: "Mermaid 다이어그램", nameZh: "Mermaid 图表", nameJa: "Mermaid 図", markdown: "```mermaid\nflowchart LR\n  A --> B --> C\n```" },
+      { name: "Admonition (:::)", nameKo: "::: 알림 블록", nameZh: "::: 提示块", nameJa: "::: アラート", markdown: ":::tip Title\nTip content.\n:::" },
+      { name: "Collapsible Block", nameKo: "접는 블록", nameZh: "折叠块", nameJa: "折りたたみブロック", markdown: ":::details Show more\nHidden content.\n:::" },
+      { name: "Definition List", nameKo: "정의 목록", nameZh: "定义列表", nameJa: "定義リスト", markdown: "Term\n: Definition" },
+      { name: "Table of Contents", nameKo: "목차", nameZh: "目录", nameJa: "目次", markdown: "[TOC]" },
+    ],
+  },
+  {
     id: 'other',
     title: 'Other',
     titleKo: '기타', titleZh: '其他', titleJa: 'その他',
@@ -245,7 +266,7 @@ function CheatsheetCard({
     source: string;
   };
 }) {
-  const editorUrl = `/${locale}?content=${encodeURIComponent(btoa(unescape(encodeURIComponent(item.markdown))))}`;
+  const editorUrl = `/${locale}?content=${encodeURIComponent(encodeContentParam(item.markdown))}`;
 
   return (
     <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">

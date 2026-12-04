@@ -365,7 +365,49 @@ const INSPECT_LABELS = {
   en: { style: 'Style settings', warning: 'Warning' },
 };
 
-const SCENES = { '2026-11-20': capture20, '2026-11-23': capture23, '2026-12-01': capture1201 };
+// 2026-12-02: the sample document's "More syntax" section — highlight, emoji,
+// keys, footnote ref, math, a Mermaid diagram, a ::: alert and an opened
+// :::details block with a definition list.
+async function capture1202(browser, locale) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 1800 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('printmd-extension-banner-dismissed', '1');
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: '[class*="728px"],[class*="160px"],[class*="90px"]{visibility:hidden!important} nextjs-portal{display:none!important}' });
+
+  await page.locator('#view-tab-preview').click();
+  const heading = page.locator(`.preview-content h2#${MORE_SYNTAX_ID[locale]}`);
+  await heading.waitFor();
+  await page.locator('.preview-content .mermaid-diagram svg').waitFor();
+  const details = page.locator('.preview-content details.markdown-details').first();
+  await details.locator('summary').click();
+  await heading.evaluate((el) => {
+    el.scrollIntoView({ block: 'start' });
+    el.closest('.preview-container')?.scrollBy(0, -120);
+  });
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(300);
+  const first = await heading.boundingBox();
+  const last = await details.boundingBox();
+  const pad = 24;
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-syntax.png`),
+    clip: { x: first.x - pad, y: first.y - pad, width: first.width + pad * 2, height: last.y + last.height - first.y + pad * 2 },
+  });
+
+  await context.close();
+}
+
+const MORE_SYNTAX_ID = { ko: '더-많은-문법', en: 'more-syntax' };
+
+const SCENES = { '2026-11-20': capture20, '2026-11-23': capture23, '2026-12-01': capture1201, '2026-12-02': capture1202 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);
 

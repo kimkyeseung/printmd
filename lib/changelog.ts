@@ -46,6 +46,111 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-02',
+    title: {
+      ko: '확장 마크다운 문법: 수식, Mermaid 다이어그램, 각주, 형광펜, ::: 블록, 목차',
+      en: 'Extended Markdown: math, Mermaid diagrams, footnotes, highlights, ::: blocks and a table of contents',
+      zh: '扩展 Markdown 语法：公式、Mermaid 图表、脚注、高亮、::: 块和目录',
+      ja: '拡張 Markdown 記法：数式、Mermaid 図、脚注、ハイライト、::: ブロック、目次',
+    },
+    summary: {
+      ko: 'GitHub, Obsidian, Typora, Docusaurus에서 쓰던 확장 문법을 printmd에서도 그대로 쓸 수 있습니다. 수식과 다이어그램이 들어간 기술 문서, 각주가 달린 보고서, 다른 문서 도구에서 옮겨 온 마크다운도 미리보기·인쇄·PDF에서 같은 모습으로 보입니다. 기존 문법과 겹치지 않도록 1~3 같은 범위, $5 같은 가격, ~~취소선~~은 예전처럼 보입니다.',
+      en: 'Extensions you know from GitHub, Obsidian, Typora and Docusaurus now work in printmd as they are. Technical docs with math and diagrams, reports with footnotes and Markdown brought over from other tools look the same in the preview, in print and in PDFs. To avoid clashing with ordinary text, ranges like 1~3, prices like $5 and ~~strikethrough~~ look as before.',
+      zh: '在 GitHub、Obsidian、Typora、Docusaurus 中使用的扩展语法，现在在 printmd 中也可以直接使用。含有公式和图表的技术文档、带脚注的报告，以及从其他工具迁移过来的 Markdown，在预览、打印和 PDF 中效果一致。为避免与普通文本冲突，1~3 这样的范围、$5 这样的价格以及 ~~删除线~~ 的显示保持不变。',
+      ja: 'GitHub・Obsidian・Typora・Docusaurus で使われている拡張記法が、printmd でもそのまま使えるようになりました。数式や図の入った技術文書、脚注付きのレポート、他のツールから移した Markdown も、プレビュー・印刷・PDF で同じ見た目になります。普通の文章とぶつからないよう、1~3 のような範囲、$5 のような金額、~~取り消し線~~ はこれまでどおり表示されます。',
+    },
+    images: [
+      {
+        name: 'syntax',
+        size: { ko: [1536, 1456], en: [1536, 1456] },
+        alt: {
+          ko: '미리보기에 표시된 확장 문법: 노란 형광펜과 로켓 이모지, 키 모양의 Ctrl + P, 각주 번호, 적분 수식, "마크다운 작성 → 스타일 고르기 → PDF로 저장" 다이어그램, 초록 팁 상자, 펼쳐진 접는 블록 안의 정의 목록',
+          en: 'Extended syntax in the preview: a yellow highlight and a rocket emoji, Ctrl + P shown as keys, a footnote number, an integral formula, a "Write Markdown → Pick a style → Save as PDF" diagram, a green tip box, and a definition list inside an opened collapsible block',
+          zh: '预览中显示的扩展语法：黄色高亮和火箭表情、按键样式的 Ctrl + P、脚注编号、积分公式、"编写 Markdown → 选择样式 → 保存为 PDF"图表、绿色技巧框，以及展开的折叠块中的定义列表',
+          ja: 'プレビューに表示された拡張記法：黄色のハイライトとロケットの絵文字、キーの形の Ctrl + P、脚注番号、積分の数式、「Markdown を書く → スタイルを選ぶ → PDF で保存」の図、緑のヒントボックス、開いた折りたたみブロック内の定義リスト',
+        },
+        caption: {
+          ko: '처음 열면 보이는 예시 문서의 "더 많은 문법" 섹션입니다.',
+          en: 'The "More Syntax" section of the sample document you see first.',
+          zh: '首次打开时看到的示例文档中的"更多语法"部分。',
+          ja: '最初に開くサンプル文書の「そのほかの記法」セクションです。',
+        },
+      },
+    ],
+    changes: [
+      c(
+        'new',
+        '수식: $E = mc^2$처럼 문장 안에, $$ … $$나 math 코드블럭으로 블록 수식을 쓸 수 있습니다. 미리보기·인쇄·PDF에 같은 모습으로 나옵니다.',
+        'Math: write formulas inline like $E = mc^2$, or as a block with $$ … $$ or a math code block. They look the same in the preview, in print and in PDFs.',
+        '公式：可以像 $E = mc^2$ 这样写在句中，也可以用 $$ … $$ 或 math 代码块写成块公式。预览、打印和 PDF 中效果一致。',
+        '数式：$E = mc^2$ のように文中に、または $$ … $$ や math コードブロックでブロック数式を書けます。プレビュー・印刷・PDF で同じ見た目になります。',
+      ),
+      c(
+        'new',
+        'Mermaid 다이어그램: mermaid 코드블럭에 순서도, 시퀀스 다이어그램 등을 적으면 그림으로 그려집니다. 문법이 틀리면 원래 코드와 오류 내용을 보여 줍니다.',
+        'Mermaid diagrams: flowcharts, sequence diagrams and more in a mermaid code block are drawn as pictures. If the syntax is wrong, you see the code and the error.',
+        'Mermaid 图表：在 mermaid 代码块中写流程图、时序图等，会绘制成图形。语法有误时会显示原代码和错误信息。',
+        'Mermaid 図：mermaid コードブロックにフローチャートやシーケンス図などを書くと図として描かれます。記法が間違っていれば、元のコードとエラー内容を表示します。',
+      ),
+      c(
+        'new',
+        '::: 블록: Docusaurus·VitePress처럼 :::tip, :::warning, :::danger, :::info로 알림 상자를 만들 수 있고, 스타일 패널의 알림 설정이 그대로 적용됩니다. :::details 제목으로 감싸면 접었다 펼 수 있고, 인쇄할 때는 펼친 채로 나옵니다.',
+        '::: blocks: as in Docusaurus and VitePress, :::tip, :::warning, :::danger and :::info make alert boxes that follow the alert settings in the Style panel. Wrap content in :::details Title to fold it away; it prints unfolded.',
+        '::: 块：和 Docusaurus、VitePress 一样，可以用 :::tip、:::warning、:::danger、:::info 生成提示框，并沿用样式面板中的提示框设置。用 :::details 标题 包起来即可折叠，打印时会展开显示。',
+        '::: ブロック：Docusaurus や VitePress と同じく、:::tip・:::warning・:::danger・:::info でアラートを作れ、スタイルパネルのアラート設定がそのまま適用されます。:::details タイトル で囲むと折りたためて、印刷時は開いた状態で出力されます。',
+      ),
+      c(
+        'new',
+        '각주·형광펜·아래첨자·위첨자: 문장[^1]과 [^1]: 내용으로 각주를 달면 문서 끝에 모여 보입니다. ==형광펜==, H~2~O, x^2^도 쓸 수 있습니다.',
+        'Footnotes, highlights, subscript and superscript: a sentence[^1] with [^1]: text adds a footnote, gathered at the end of the document. ==Highlight==, H~2~O and x^2^ work too.',
+        '脚注、高亮、下标和上标：用 句子[^1] 和 [^1]: 内容 添加脚注，脚注会集中显示在文档末尾。也可以使用 ==高亮==、H~2~O、x^2^。',
+        '脚注・ハイライト・下付き・上付き文字：文[^1] と [^1]: 内容 で脚注を付けると、文書の最後にまとめて表示されます。==ハイライト==、H~2~O、x^2^ も使えます。',
+      ),
+      c(
+        'new',
+        '목차와 제목 링크: [TOC] 한 줄을 쓰면 그 자리에 제목 목차가 생깁니다. 제목마다 GitHub와 같은 주소가 붙어 [설치](#설치)처럼 문서 안의 제목으로 이동하는 링크를 걸 수 있습니다.',
+        'Table of contents and heading links: a line with just [TOC] becomes a table of contents. Each heading gets the same anchor as on GitHub, so links like [Install](#install) jump to it.',
+        '目录和标题链接：单独一行写 [TOC] 就会在该位置生成标题目录。每个标题都有与 GitHub 相同的锚点，可以用 [安装](#安装) 这样的链接跳转到文档内的标题。',
+        '目次と見出しリンク：[TOC] だけの行を書くと、その場所に見出しの目次ができます。見出しごとに GitHub と同じアンカーが付くので、[インストール](#インストール) のように文書内の見出しへ移動するリンクを張れます。',
+      ),
+      c(
+        'new',
+        '이모지·정의 목록·키 표시: :rocket: 같은 이모지 이름이 그림 문자로 바뀌고, 용어 다음 줄에 : 설명을 적으면 정의 목록이 됩니다. <kbd>Ctrl</kbd>처럼 쓴 단축키와 <details> 태그도 이제 그대로 보입니다.',
+        'Emoji, definition lists and keys: emoji names like :rocket: turn into emoji, and a term followed by a line starting with : makes a definition list. Shortcuts written as <kbd>Ctrl</kbd> and <details> tags now show as well.',
+        '表情、定义列表和按键：:rocket: 这样的表情名称会变成表情，在术语的下一行写 : 说明 即可生成定义列表。以 <kbd>Ctrl</kbd> 形式写的快捷键和 <details> 标签现在也能正常显示。',
+        '絵文字・定義リスト・キー表示：:rocket: のような絵文字名が絵文字になり、用語の次の行に : 説明 を書くと定義リストになります。<kbd>Ctrl</kbd> のように書いたショートカットや <details> タグもそのまま表示されるようになりました。',
+      ),
+      c(
+        'improved',
+        '예시 문서: 처음 열면 보이는 예시 문서에 새 문법을 소개하는 섹션을 넣었습니다.',
+        'Sample document: the sample document you see first has a new section introducing this syntax.',
+        '示例文档：首次打开时看到的示例文档新增了介绍这些语法的部分。',
+        'サンプル文書：最初に開くサンプル文書に、新しい記法を紹介するセクションを追加しました。',
+      ),
+      c(
+        'improved',
+        '마크다운 가이드·치트시트: 수식, Mermaid 다이어그램, 각주, ::: 블록, 목차 같은 확장 문법의 설명과 예시를 넣었습니다.',
+        'Markdown guide and cheatsheet: they now explain and show the extended syntax, including math, Mermaid diagrams, footnotes, ::: blocks and the table of contents.',
+        'Markdown 指南和速查表：新增了公式、Mermaid 图表、脚注、::: 块、目录等扩展语法的说明和示例。',
+        'Markdown ガイド・チートシート：数式、Mermaid 図、脚注、::: ブロック、目次などの拡張記法の説明と例を追加しました。',
+      ),
+      c(
+        'fixed',
+        '치트시트에서 "에디터에서 열기"를 눌러도 예시가 편집기에 들어가지 않던 문제를 고쳤습니다. 이제 예시가 새 탭으로 열립니다.',
+        'Fixed "Try in Editor" on the cheatsheet not bringing the example into the editor. The example now opens in a new tab.',
+        '修复了在速查表中点击"在编辑器中试用"后示例没有进入编辑器的问题。现在示例会在新标签页中打开。',
+        'チートシートで「エディタで試す」を押しても例がエディタに入らなかった問題を修正しました。例は新しいタブで開きます。',
+      ),
+      c(
+        'fixed',
+        '3.처럼 1이 아닌 번호로 시작하는 번호 목록이 1부터 매겨지던 문제를 고쳤습니다.',
+        'Fixed numbered lists that start at a number other than 1, like 3., being renumbered from 1.',
+        '修复了以 3. 等非 1 数字开头的编号列表被从 1 重新编号的问题。',
+        '3. のように 1 以外の番号で始まる番号付きリストが 1 から振り直される問題を修正しました。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-01',
     title: {
       ko: 'GitHub 알림(> [!NOTE]) 문법, 이미지 넣기와 zip 내려받기, 미리보기에서 요소 골라 꾸미기',
@@ -1006,7 +1111,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd 업데이트', '마크다운 에디터 업데이트', '메타 프롬프트', '메타 프롬프트 PDF', '프롬프터',
       '프롬프트 문서 PDF 변환', '프롬프트 마크다운', 'SKILL.md 뷰어', 'YAML 프론트매터 미리보기',
-      '마크다운 프론트매터', '마크다운 코드블럭 문법 강조', '마크다운 코드 테마', 'GitHub 알림 마크다운', '마크다운 콜아웃', '마크다운 NOTE WARNING',
+      '마크다운 프론트매터', '마크다운 코드블럭 문법 강조', '마크다운 코드 테마', 'GitHub 알림 마크다운', '마크다운 콜아웃', '마크다운 NOTE WARNING', '마크다운 수식', '마크다운 Mermaid', '마크다운 각주', '마크다운 목차', '마크다운 형광펜',
     ],
     kinds: { new: '새 기능', improved: '개선', fixed: '수정' },
     cta: '새 기능을 바로 써 보세요.',
@@ -1019,7 +1124,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd updates', 'printmd changelog', 'markdown editor updates', 'meta prompt', 'meta prompt to pdf',
       'prompter', 'prompt markdown to pdf', 'SKILL.md viewer', 'yaml front matter preview',
-      'markdown front matter', 'markdown syntax highlighting', 'markdown code theme', 'github markdown alerts', 'markdown callouts', 'markdown note warning',
+      'markdown front matter', 'markdown syntax highlighting', 'markdown code theme', 'github markdown alerts', 'markdown callouts', 'markdown note warning', 'markdown math', 'markdown mermaid pdf', 'markdown footnotes', 'markdown table of contents', 'markdown highlight',
     ],
     kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
     cta: 'Try the new features now.',
@@ -1032,7 +1137,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd 更新', 'printmd 更新日志', 'markdown 编辑器 更新', '元提示词', '元提示词 PDF',
       '提示词 markdown 转 PDF', 'SKILL.md 查看器', 'yaml front matter 预览',
-      'markdown front matter', 'markdown 代码高亮', 'markdown 代码主题', 'GitHub 提示框 markdown', 'markdown callout',
+      'markdown front matter', 'markdown 代码高亮', 'markdown 代码主题', 'GitHub 提示框 markdown', 'markdown callout', 'markdown 公式', 'markdown mermaid', 'markdown 脚注', 'markdown 目录',
     ],
     kinds: { new: '新功能', improved: '改进', fixed: '修复' },
     cta: '马上试试新功能吧。',
@@ -1045,7 +1150,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
     keywords: [
       'printmd アップデート', 'printmd 更新履歴', 'markdown エディタ アップデート', 'メタプロンプト', 'メタプロンプト PDF',
       'プロンプト markdown PDF', 'SKILL.md ビューア', 'yaml フロントマター プレビュー',
-      'markdown フロントマター', 'markdown シンタックスハイライト', 'markdown コードテーマ', 'GitHub アラート markdown', 'markdown コールアウト',
+      'markdown フロントマター', 'markdown シンタックスハイライト', 'markdown コードテーマ', 'GitHub アラート markdown', 'markdown コールアウト', 'markdown 数式', 'markdown mermaid', 'markdown 脚注', 'markdown 目次',
     ],
     kinds: { new: '新機能', improved: '改善', fixed: '修正' },
     cta: '新しい機能をさっそく使ってみましょう。',

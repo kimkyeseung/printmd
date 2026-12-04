@@ -12,7 +12,7 @@
   "meta": {
     "title": "printmd - Markdown to PDF",
     "description": "마크다운을 PDF로 변환하는 무료 온라인 도구. 브라우저에서 편집하고 원하는 스타일대로 PDF를 저장하세요.",
-    "keywords": "마크다운 PDF 변환,마크다운 변환기,md 파일 PDF 변환,마크다운 PDF 저장,마크다운 PDF 변환 무료,마크다운 온라인 변환,마크다운 인쇄,마크다운 프린트,마크다운 편집기,온라인 마크다운 에디터,마크다운 미리보기,마크다운 위지윅,마크다운 인라인 편집,README PDF 변환,깃허브 README PDF,마크다운 테마,마크다운 PDF 템플릿,마크다운 커스텀 스타일,메타 프롬프트,메타 프롬프트 PDF,프롬프트 문서 PDF 변환,프롬프터,프롬프트 마크다운,SKILL.md 뷰어,YAML 프론트매터 미리보기,마크다운 코드블럭 문법 강조,마크다운 코드 테마"
+    "keywords": "마크다운 PDF 변환,마크다운 변환기,md 파일 PDF 변환,마크다운 PDF 저장,마크다운 PDF 변환 무료,마크다운 온라인 변환,마크다운 인쇄,마크다운 프린트,마크다운 편집기,온라인 마크다운 에디터,마크다운 미리보기,마크다운 위지윅,마크다운 인라인 편집,README PDF 변환,깃허브 README PDF,마크다운 테마,마크다운 PDF 템플릿,마크다운 커스텀 스타일,메타 프롬프트,메타 프롬프트 PDF,프롬프트 문서 PDF 변환,프롬프터,프롬프트 마크다운,SKILL.md 뷰어,YAML 프론트매터 미리보기,마크다운 코드블럭 문법 강조,마크다운 코드 테마,마크다운 수식 PDF,마크다운 Mermaid PDF,마크다운 각주,마크다운 목차 만들기,GitHub 알림 마크다운"
   },
   "common": {
     "startFree": "무료로 시작하기",
@@ -470,8 +470,8 @@
   "guide": {
     "title": "마크다운 가이드",
     "subtitle": "문법 총정리",
-    "description": "마크다운(Markdown) 문법 완벽 가이드. 제목, 목록, 링크, 이미지, 코드 블록, 테이블 등 모든 문법을 예제와 함께 설명합니다.",
-    "keywords": "마크다운 문법,markdown guide,마크다운 가이드,markdown syntax,마크다운 사용법,마크다운 튜토리얼,markdown tutorial",
+    "description": "마크다운(Markdown) 문법 완벽 가이드. 제목, 목록, 링크, 이미지, 코드 블록, 테이블부터 GitHub 알림, 각주, 수식(LaTeX), Mermaid 다이어그램, 목차 같은 확장 문법까지 예제와 함께 설명합니다.",
+    "keywords": "마크다운 문법,markdown guide,마크다운 가이드,markdown syntax,마크다운 사용법,마크다운 튜토리얼,markdown tutorial,마크다운 수식,마크다운 각주,마크다운 Mermaid,마크다운 목차,마크다운 형광펜,마크다운 위첨자 아래첨자,GitHub 알림 문법,마크다운 확장 문법",
     "backLink": "← printmd로 돌아가기",
     "heading": "마크다운 가이드",
     "subheading": "마크다운 문법을 빠르게 익혀보세요",
@@ -567,8 +567,8 @@
   "cheatsheet": {
     "title": "마크다운 치트시트",
     "subtitle": "마크다운 문법 한눈에 보기",
-    "description": "마크다운(Markdown) 문법 치트시트. 제목, 텍스트 서식, 링크, 이미지, 목록, 코드 블록, 테이블 등 자주 쓰는 마크다운 문법을 한눈에 확인하고 에디터에서 바로 사용해보세요.",
-    "keywords": "마크다운 문법,마크다운 치트시트,markdown cheatsheet,markdown syntax,마크다운 사용법,마크다운 기본 문법,마크다운 작성법,markdown 문법 정리",
+    "description": "마크다운(Markdown) 문법 치트시트. 제목, 텍스트 서식, 링크, 이미지, 목록, 코드 블록, 테이블에 각주, 수식, Mermaid 다이어그램, 알림 같은 확장 문법까지 한눈에 확인하고 에디터에서 바로 사용해보세요.",
+    "keywords": "마크다운 문법,마크다운 치트시트,markdown cheatsheet,markdown syntax,마크다운 사용법,마크다운 기본 문법,마크다운 작성법,markdown 문법 정리,마크다운 확장 문법,마크다운 수식 문법,마크다운 각주 문법,마크다운 Mermaid 문법,마크다운 이모지",
     "backLink": "← printmd로 돌아가기",
     "heading": "마크다운 치트시트",
     "subheading": "자주 쓰는 마크다운 문법을 한눈에 확인하세요",

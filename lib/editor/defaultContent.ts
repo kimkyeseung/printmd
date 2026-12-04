@@ -76,7 +76,7 @@ GitHub와 같은 문법으로 눈에 띄는 안내 상자를 만들 수 있습�
 - ~~취소선~~ — 삭제된 내용 표시
 - \`인라인 코드\` — 코드나 명령어를 본문 안에 표시
 - **굵게 + *기울임*** — 조합도 가능합니다
-- H<sub>2</sub>O, E = mc<sup>2</sup> — HTML로 아래첨자·위첨자도 쓸 수 있습니다
+- H~2~O, E = mc^2^ — 아래첨자·위첨자도 쓸 수 있습니다
 
 링크도 간단합니다: [printmd 홈페이지](https://printmd.app). 주소만 적어도 링크가 됩니다: https://printmd.app
 
@@ -183,6 +183,39 @@ npm install && npm run build
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="크기 조절 예시">
 
+## 더 많은 문법
+
+GitHub, Obsidian, Typora, Docusaurus에서 쓰는 확장 문법도 그대로 쓸 수 있습니다.
+
+- ==형광펜==으로 강조하고, :rocket: 처럼 이모지 이름을 적으면 그림 문자가 됩니다
+- 단축키는 <kbd>Ctrl</kbd> + <kbd>P</kbd>처럼 키 모양으로 보여 줍니다
+- 문장 끝에 각주를 달 수 있습니다[^1]
+- \`[TOC]\` 한 줄을 쓰면 그 자리에 제목 목차가 생깁니다
+
+수식은 $E = mc^2$처럼 문장 안에, 또는 블록으로 씁니다.
+
+$$
+\\int_0^1 x^2\\,dx = \\frac{1}{3}
+$$
+
+\`\`\`mermaid
+flowchart LR
+  A[마크다운 작성] --> B[스타일 고르기] --> C[PDF로 저장]
+\`\`\`
+
+:::tip ::: 블록
+Docusaurus·VitePress처럼 \`:::tip\`, \`:::warning\`, \`:::danger\`로도 알림 상자를 만들 수 있습니다.
+:::
+
+:::details 정의 목록과 접는 블록
+printmd
+: 마크다운을 보기 좋은 PDF로 만들어 주는 편집기
+
+\`:::details 제목\`으로 감싸면 이렇게 접었다 펼 수 있습니다. 인쇄할 때는 펼친 채로 나옵니다.
+:::
+
+[^1]: 각주는 문서 맨 끝에 모아서 보여 줍니다.
+
 ---
 
 ## 슬라이드처럼 보기
@@ -259,7 +292,7 @@ Markdown supports plenty of **text formatting**:
 - ~~Strikethrough~~ — Mark removed content
 - \`Inline code\` — Show code or commands within a sentence
 - **Bold + *italic*** — Combine them freely
-- H<sub>2</sub>O, E = mc<sup>2</sup> — Subscript and superscript with HTML
+- H~2~O, E = mc^2^ — Subscript and superscript
 
 Links are simple too: [printmd homepage](https://printmd.app). A bare address becomes a link as well: https://printmd.app
 
@@ -366,6 +399,39 @@ Both Markdown syntax and HTML tags work:
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="Resized image example">
 
+## More Syntax
+
+Extensions from GitHub, Obsidian, Typora and Docusaurus work as they are.
+
+- ==Highlight== text, and write an emoji name like :rocket: to get the emoji
+- Show shortcuts as keys: <kbd>Ctrl</kbd> + <kbd>P</kbd>
+- Add footnotes to any sentence[^1]
+- A line with just \`[TOC]\` becomes a table of contents
+
+Write math inline like $E = mc^2$, or as a block:
+
+$$
+\\int_0^1 x^2\\,dx = \\frac{1}{3}
+$$
+
+\`\`\`mermaid
+flowchart LR
+  A[Write Markdown] --> B[Pick a style] --> C[Save as PDF]
+\`\`\`
+
+:::tip ::: blocks
+As in Docusaurus and VitePress, \`:::tip\`, \`:::warning\` and \`:::danger\` make alert boxes too.
+:::
+
+:::details Definition lists and collapsible blocks
+printmd
+: An editor that turns Markdown into good-looking PDFs
+
+Wrap content in \`:::details Title\` to fold it away. It prints unfolded.
+:::
+
+[^1]: Footnotes are gathered at the end of the document.
+
 ---
 
 ## View It as Slides
@@ -442,7 +508,7 @@ Markdown 支持多种**文本格式**：
 - ~~删除线~~ — 标记已删除的内容
 - \`行内代码\` — 在正文中显示代码或命令
 - **粗体 + *斜体*** — 可以自由组合
-- H<sub>2</sub>O、E = mc<sup>2</sup> — 用 HTML 写下标和上标
+- H~2~O、E = mc^2^ — 下标和上标
 
 链接也很简单：[printmd 主页](https://printmd.app)。只写网址也会自动变成链接：https://printmd.app
 
@@ -549,6 +615,39 @@ Markdown 语法和 HTML 标签都支持：
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="调整尺寸示例">
 
+## 更多语法
+
+GitHub、Obsidian、Typora、Docusaurus 的扩展语法也可以直接使用。
+
+- 用 ==高亮== 标记重点，写 :rocket: 这样的表情名称即可显示表情
+- 快捷键可以显示成按键样式：<kbd>Ctrl</kbd> + <kbd>P</kbd>
+- 句末可以添加脚注[^1]
+- 单独一行写 \`[TOC]\` 就会生成标题目录
+
+公式可以像 $E = mc^2$ 这样写在句中，也可以写成块：
+
+$$
+\\int_0^1 x^2\\,dx = \\frac{1}{3}
+$$
+
+\`\`\`mermaid
+flowchart LR
+  A[编写 Markdown] --> B[选择样式] --> C[保存为 PDF]
+\`\`\`
+
+:::tip ::: 块
+和 Docusaurus、VitePress 一样，\`:::tip\`、\`:::warning\`、\`:::danger\` 也能生成提示框。
+:::
+
+:::details 定义列表和折叠块
+printmd
+: 把 Markdown 变成美观 PDF 的编辑器
+
+用 \`:::details 标题\` 包起来即可折叠。打印时会展开显示。
+:::
+
+[^1]: 脚注会集中显示在文档末尾。
+
 ---
 
 ## 以幻灯片查看
@@ -625,7 +724,7 @@ Markdown はさまざまな**テキスト書式**に対応しています：
 - ~~取り消し線~~ — 削除した内容を示す
 - \`インラインコード\` — 本文中にコードやコマンドを表示
 - **太字 + *斜体*** — 組み合わせも可能
-- H<sub>2</sub>O、E = mc<sup>2</sup> — HTML で下付き・上付き文字も書けます
+- H~2~O、E = mc^2^ — 下付き・上付き文字も書けます
 
 リンクも簡単です：[printmd ホームページ](https://printmd.app)。URL だけ書いてもリンクになります：https://printmd.app
 
@@ -731,6 +830,39 @@ Markdown 記法と HTML タグの両方に対応しています：
 ![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="サイズ変更の例">
+
+## そのほかの記法
+
+GitHub・Obsidian・Typora・Docusaurus の拡張記法もそのまま使えます。
+
+- ==ハイライト== で強調し、:rocket: のように絵文字名を書くと絵文字になります
+- ショートカットは <kbd>Ctrl</kbd> + <kbd>P</kbd> のようにキーの形で表示できます
+- 文末に脚注を付けられます[^1]
+- \`[TOC]\` だけの行を書くと、その場所に目次ができます
+
+数式は $E = mc^2$ のように文中に、またはブロックで書けます。
+
+$$
+\\int_0^1 x^2\\,dx = \\frac{1}{3}
+$$
+
+\`\`\`mermaid
+flowchart LR
+  A[Markdown を書く] --> B[スタイルを選ぶ] --> C[PDF で保存]
+\`\`\`
+
+:::tip ::: ブロック
+Docusaurus や VitePress と同じく \`:::tip\`・\`:::warning\`・\`:::danger\` でもアラートを作れます。
+:::
+
+:::details 定義リストと折りたたみブロック
+printmd
+: Markdown を見やすい PDF にするエディター
+
+\`:::details タイトル\` で囲むと折りたためます。印刷時は開いた状態で出力されます。
+:::
+
+[^1]: 脚注は文書の最後にまとめて表示されます。
 
 ---
 

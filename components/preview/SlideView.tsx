@@ -3,6 +3,7 @@
 import { memo, useMemo, useEffect, useRef, useCallback } from 'react';
 import { parseMarkdown } from '@/lib/markdown/parser';
 import { useLocalImageHtml } from '@/hooks/useLocalImages';
+import { useMermaidHtml } from '@/hooks/useMermaid';
 import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { ContentStyles } from './ContentStyles';
 import type { GlobalStyles } from '@/types/style';
@@ -31,11 +32,11 @@ export const SlideView = memo(function SlideView({
   const articleRef = useRef<HTMLElement>(null);
   const t = useAppStrings().slides;
 
-  const html = useLocalImageHtml(useMemo(() => {
+  const html = useMermaidHtml(useLocalImageHtml(useMemo(() => {
     const slideContent = slides[currentSlide] || '';
     const parsed = parseMarkdown(slideContent);
     return sanitizeHtml(parsed);
-  }, [slides, currentSlide]));
+  }, [slides, currentSlide])));
 
   // Update article innerHTML when html changes
   useEffect(() => {

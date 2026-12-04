@@ -12,7 +12,7 @@
   "meta": {
     "title": "printmd - Markdown 转 PDF",
     "description": "在一个地方编辑、转换和打印 Markdown。免费的在线 Markdown 编辑器，支持实时预览、多种主题，一键导出 PDF。",
-    "keywords": "markdown转pdf,md转pdf,markdown转换器,markdown pdf转换,在线markdown转pdf,免费markdown转pdf,markdown转pdf免注册,打印markdown,markdown打印,markdown编辑器,在线markdown编辑器,markdown预览,markdown所见即所得,readme转pdf,github readme转pdf,markdown pdf主题,markdown pdf模板,markdown pdf样式,markdown代码高亮,yaml front matter预览,markdown to pdf"
+    "keywords": "markdown转pdf,md转pdf,markdown转换器,markdown pdf转换,在线markdown转pdf,免费markdown转pdf,markdown转pdf免注册,打印markdown,markdown打印,markdown编辑器,在线markdown编辑器,markdown预览,markdown所见即所得,readme转pdf,github readme转pdf,markdown pdf主题,markdown pdf模板,markdown pdf样式,markdown代码高亮,yaml front matter预览,markdown to pdf,markdown公式转pdf,mermaid转pdf,markdown脚注,markdown目录"
   },
   "common": {
     "startFree": "免费开始",
@@ -470,8 +470,8 @@
   "guide": {
     "title": "Markdown 指南",
     "subtitle": "完整语法参考",
-    "description": "完整的 Markdown 语法指南。通过示例学习标题、列表、链接、图片、代码块、表格等写法。",
-    "keywords": "markdown语法,markdown教程,markdown指南,markdown参考,markdown怎么用,markdown速查表",
+    "description": "完整的 Markdown 语法指南。通过示例学习标题、列表、链接、图片、代码块、表格，以及 GitHub 提示框、脚注、LaTeX 公式、Mermaid 图表、目录等扩展语法。",
+    "keywords": "markdown语法,markdown教程,markdown指南,markdown参考,markdown怎么用,markdown速查表,markdown公式,markdown脚注,markdown mermaid,markdown目录,markdown高亮,markdown上标下标,GitHub提示框语法,markdown扩展语法",
     "backLink": "← 返回 printmd",
     "heading": "Markdown 指南",
     "subheading": "快速掌握 Markdown 语法",
@@ -567,8 +567,8 @@
   "cheatsheet": {
     "title": "Markdown 速查表",
     "subtitle": "快速参考指南",
-    "description": "Markdown 语法速查表。快速查找标题、文字格式、链接、图片、列表、代码块、表格等写法，可以复制语法或直接在编辑器中试用。",
-    "keywords": "markdown速查表,markdown语法,markdown参考,markdown快速入门,markdown格式,markdown怎么写,markdown基础,markdown cheat sheet",
+    "description": "Markdown 语法速查表。快速查找标题、文字格式、链接、图片、列表、代码块、表格，以及脚注、公式、Mermaid 图表、提示框等扩展语法，可以复制语法或直接在编辑器中试用。",
+    "keywords": "markdown速查表,markdown语法,markdown参考,markdown快速入门,markdown格式,markdown怎么写,markdown基础,markdown cheat sheet,markdown扩展语法速查,markdown公式语法,markdown脚注语法,mermaid语法,markdown表情",
     "backLink": "← 返回 printmd",
     "heading": "Markdown 速查表",
     "subheading": "常用 Markdown 语法速查",

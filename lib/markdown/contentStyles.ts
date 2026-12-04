@@ -126,6 +126,7 @@ export function getContentStyles(options?: ContentStyleOptions): string {
       margin-bottom: 0;
     }
 ${getAlertStyles(isLightText)}
+${getExtensionStyles(isLightText, overlayBase)}
     .preview-content code {
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
       font-size: 0.875em;
@@ -555,4 +556,138 @@ function isLight(color: string): boolean {
     return (r * 299 + g * 587 + b * 114) / 1000 > 128;
   }
   return false;
+}
+
+/**
+ * Defaults for the Markdown extensions (lib/markdown/extensions.ts and the
+ * markdown-it plugins): ==highlight==, <kbd>, footnotes, definition lists,
+ * :::details, [TOC], math and Mermaid diagrams.
+ */
+function getExtensionStyles(isLightText: boolean, overlayBase: string): string {
+  return `
+    .preview-content mark {
+      background-color: ${isLightText ? 'rgba(255, 214, 0, 0.35)' : 'rgba(255, 214, 0, 0.45)'};
+      color: inherit;
+      padding: 0 0.15em;
+      border-radius: 2px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .preview-content kbd {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.8em;
+      padding: 0.1em 0.45em;
+      border: 1px solid rgba(${overlayBase}, 0.2);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background-color: rgba(${overlayBase}, 0.04);
+      white-space: nowrap;
+    }
+    .preview-content sub,
+    .preview-content sup {
+      font-size: 0.75em;
+      line-height: 0;
+    }
+    .preview-content .footnote-ref a,
+    .preview-content .footnote-backref {
+      text-decoration: none;
+    }
+    .preview-content hr.footnotes-sep {
+      height: 1px;
+      margin: 2em 0 1em;
+    }
+    .preview-content .footnotes {
+      font-size: 0.875em;
+      opacity: 0.85;
+    }
+    .preview-content .footnotes-list p {
+      margin-bottom: 0.25em;
+    }
+    .preview-content dl {
+      margin: 0 0 1em;
+    }
+    .preview-content dt {
+      font-weight: 600;
+      margin-top: 0.75em;
+    }
+    .preview-content dt:first-child {
+      margin-top: 0;
+    }
+    .preview-content dd {
+      margin: 0.25em 0 0 1.5em;
+    }
+    .preview-content dd > p:last-child {
+      margin-bottom: 0;
+    }
+    .preview-content details {
+      margin: 0 0 1em;
+      padding: 0.5em 1em;
+      border: 1px solid rgba(${overlayBase}, 0.15);
+      border-radius: 6px;
+    }
+    .preview-content summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .preview-content details[open] > summary {
+      margin-bottom: 0.5em;
+    }
+    .preview-content details > :last-child {
+      margin-bottom: 0;
+    }
+    .preview-content .table-of-contents {
+      margin: 0 0 1em;
+      padding: 0.75em 1em;
+      border-left: 3px solid rgba(${overlayBase}, 0.2);
+      background-color: rgba(${overlayBase}, 0.03);
+    }
+    .preview-content .table-of-contents ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .preview-content .table-of-contents li {
+      margin: 0.15em 0;
+    }
+    .preview-content .table-of-contents a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .preview-content .toc-level-1 { padding-left: 1.25em; }
+    .preview-content .toc-level-2 { padding-left: 2.5em; }
+    .preview-content .toc-level-3 { padding-left: 3.75em; }
+    .preview-content .toc-level-4,
+    .preview-content .toc-level-5 { padding-left: 5em; }
+    .preview-content math {
+      font-size: 1.1em;
+    }
+    .preview-content .math-block,
+    .preview-content .math-display {
+      display: block;
+      margin: 0 0 1em;
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: center;
+    }
+    .preview-content .katex-error {
+      color: #cc0000;
+    }
+    .preview-content .mermaid-diagram {
+      margin: 0 0 1em;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .preview-content .mermaid-diagram svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .preview-content .mermaid-diagram > pre {
+      text-align: left;
+    }
+    .preview-content .mermaid-error-message {
+      color: #cc0000;
+      font-size: 0.85em;
+      text-align: left;
+    }
+  `;
 }

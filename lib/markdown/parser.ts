@@ -3,6 +3,11 @@ import { hljs } from './hljs';
 import { extractFrontmatter, blankFrontmatter, renderFrontmatterTable } from './frontmatter';
 import type { AlertType } from './alertTypes';
 import { localImageIdFromUrl } from '@/lib/images/localImages';
+import footnote from 'markdown-it-footnote';
+import deflist from 'markdown-it-deflist';
+import mark from 'markdown-it-mark';
+import { full as emoji } from 'markdown-it-emoji';
+import { extensionsPlugin, fencePlugin } from './extensions';
 
 const md = new MarkdownIt({
   html: true,
@@ -75,6 +80,16 @@ function cjkEmphasisPlugin(mdi: MarkdownIt) {
 }
 
 md.use(cjkEmphasisPlugin);
+
+// Popular extensions: footnotes ([^1]), ==highlight==, definition lists
+// (Term / : definition), :emoji: shortcodes (no :) style shortcuts, which
+// would turn ordinary text like "<3" or ":p" into emoji), plus the ones in
+// extensions.ts.
+md.use(footnote);
+md.use(deflist);
+md.use(mark);
+md.use(emoji, { shortcuts: {} });
+md.use(extensionsPlugin);
 
 // Task list plugin: converts `- [ ]` / `- [x]` into checkboxes
 function taskListPlugin(mdi: MarkdownIt) {
@@ -349,6 +364,7 @@ function lineAnnotationPlugin(mdi: MarkdownIt) {
 }
 
 md.use(lineAnnotationPlugin);
+md.use(fencePlugin);
 
 // Images stored in this browser (`![x](printmd-image:<id>)`) render without a
 // src: the views fill it in with the stored image's object URL after

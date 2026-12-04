@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useEditorStore, useTabsStore } from '@/stores';
 import { decodeDocumentFromUrl } from '@/lib/share/documentUrl';
+import { decodeContentParam } from '@/lib/share/contentParam';
 
 /**
  * Content handed over by the extension. Its marker script posts this from
@@ -23,13 +24,24 @@ const handledHandoffs = new Set<string>();
 
 /**
  * Hook to receive content from the Chrome extension
- * Handles URL parameters (?src=, ?doc=) and postMessage methods
+ * Handles URL parameters (?src=, ?doc=, ?content=) and postMessage methods
  */
 export function useExtensionReceiver() {
   const setSourceUrl = useEditorStore((state) => state.setSourceUrl);
   const addTab = useTabsStore((state) => state.addTab);
 
   useEffect(() => {
+    // "Try it in the editor" example (?content=): open it in a new tab. The URL
+    // is cleaned before the tab is added, so React's dev double-mount opens it once.
+    const contentParam = new URLSearchParams(window.location.search).get('content');
+    if (contentParam !== null) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('content');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      const content = decodeContentParam(contentParam);
+      if (content) addTab({ content });
+    }
+
     // Handle URL parameter method
     const handleUrlParam = async () => {
       const params = new URLSearchParams(window.location.search);
