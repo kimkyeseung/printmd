@@ -48,16 +48,16 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-04',
     title: {
-      ko: '새 버전 배포 후 저장하려 하면 화면이 멈추던 문제 수정, 오류 안내 화면',
-      en: 'Fixed the app stopping when you saved after an update, and a clearer error screen',
-      zh: '修复了版本更新后保存时页面停止响应的问题，并改进错误提示页面',
-      ja: '更新後に保存しようとするとアプリが止まる問題を修正、エラー画面を改善',
+      ko: '업데이트 후 저장 시 멈춤·오프라인 에디터 문제 수정, 오류 안내 화면',
+      en: 'Fixes for saving after an update and for the editor offline, and a clearer error screen',
+      zh: '修复更新后保存时停止响应和离线时无法打开编辑器的问题，并改进错误提示页面',
+      ja: '更新後の保存で止まる問題とオフラインでエディタが開けない問題を修正、エラー画面を改善',
     },
     summary: {
-      ko: 'printmd를 열어 둔 채 새 버전이 나온 뒤 저장 창을 열면 "Application error" 화면만 남고 편집을 이어갈 수 없던 문제를 고쳤습니다. 이제 문서 저장·문서 열기 창은 미리 준비해 두고, 열어야 할 화면을 받지 못하면 페이지를 자동으로 새로 고친 뒤 알려 드립니다. printmd를 오래 열어 두고 쓰는 분도 작성하던 문서를 잃지 않고 이어서 작업할 수 있습니다.',
-      en: 'Opening the save window in a printmd tab left open while a new version was released could leave you on an "Application error" screen with no way to keep editing. That is fixed: the Save Document and Open Document windows are now prepared in advance, and if a window still can\'t be loaded, the page reloads on its own and tells you why. If you keep printmd open for a long time, you can carry on without losing what you were writing.',
-      zh: '在 printmd 保持打开期间发布新版本后，打开保存窗口可能只剩下"Application error"页面，无法继续编辑。现已修复："保存文档"和"打开文档"窗口会提前准备好，如果仍有窗口无法加载，页面会自动刷新并告诉您原因。长时间开着 printmd 使用时，也不会丢失正在编写的内容。',
-      ja: 'printmd を開いたまま新しいバージョンが公開された後に保存画面を開くと、「Application error」画面だけが残って編集を続けられないことがありました。この問題を修正し、「文書を保存」「文書を開く」画面は前もって準備し、それでも画面を読み込めない場合はページを自動で再読み込みしてお知らせします。printmd を長く開いたまま使う方も、書いていた文書を失わずに作業を続けられます。',
+      ko: 'printmd를 열어 둔 채 새 버전이 나온 뒤 저장 창을 열면 "Application error" 화면만 남고 편집을 이어갈 수 없던 문제를 고쳤습니다. 이제 문서 저장·문서 열기 창은 미리 준비해 두고, 열어야 할 화면을 받지 못하면 페이지를 자동으로 새로 고친 뒤 알려 드립니다. printmd를 오래 열어 두고 쓰는 분도 작성하던 문서를 잃지 않고 이어서 작업할 수 있습니다. 인터넷이 끊겼을 때 에디터가 열리지 않던 문제도 고쳐, 한 번 방문한 뒤에는 오프라인에서도 에디터를 쓸 수 있습니다.',
+      en: 'Opening the save window in a printmd tab left open while a new version was released could leave you on an "Application error" screen with no way to keep editing. That is fixed: the Save Document and Open Document windows are now prepared in advance, and if a window still can\'t be loaded, the page reloads on its own and tells you why. If you keep printmd open for a long time, you can carry on without losing what you were writing. We also fixed the editor sometimes not opening without an internet connection: once you have visited printmd, you can use the editor offline.',
+      zh: '在 printmd 保持打开期间发布新版本后，打开保存窗口可能只剩下"Application error"页面，无法继续编辑。现已修复："保存文档"和"打开文档"窗口会提前准备好，如果仍有窗口无法加载，页面会自动刷新并告诉您原因。长时间开着 printmd 使用时，也不会丢失正在编写的内容。此外还修复了断网时编辑器有时无法打开的问题：只要访问过一次 printmd，离线时也能使用编辑器。',
+      ja: 'printmd を開いたまま新しいバージョンが公開された後に保存画面を開くと、「Application error」画面だけが残って編集を続けられないことがありました。この問題を修正し、「文書を保存」「文書を開く」画面は前もって準備し、それでも画面を読み込めない場合はページを自動で再読み込みしてお知らせします。printmd を長く開いたまま使う方も、書いていた文書を失わずに作業を続けられます。また、インターネットに接続していないときにエディタが開かないことがある問題も修正し、一度アクセスすれば、オフラインでもエディタを使えるようになりました。',
     },
     changes: [
       c(
@@ -80,6 +80,20 @@ export const CHANGELOG: ChangelogEntry[] = [
         'Fixed the app stopping on an "Application error" screen when you pressed "Save" or "Save as…" in a printmd tab left open while a new version was released. The Save Document and Open Document windows are now prepared right after the page opens.',
         '修复了在 printmd 保持打开期间发布新版本后，点击"保存"或"另存为…"会显示"Application error"并停止响应的问题。"保存文档"和"打开文档"窗口现在会在页面打开后提前准备好。',
         'printmd を開いたまま新しいバージョンが公開された後、「保存」や「名前を付けて保存…」を押すと「Application error」画面が出て止まってしまう問題を修正しました。「文書を保存」「文書を開く」画面は、ページを開いた直後に前もって準備するようになりました。',
+      ),
+      c(
+        'fixed',
+        '인터넷이 끊긴 상태에서, 마지막으로 온라인에서 printmd를 연 지 하루가 지났거나 그사이 다른 페이지를 많이 둘러봤으면 에디터가 열리지 않던 문제를 고쳤습니다. 이제 한 번 방문한 뒤에는 오프라인에서도 에디터가 열립니다.',
+        'Fixed the editor not opening without an internet connection when more than a day had passed since you last opened printmd online, or when you had browsed many other pages since. Once you have visited printmd, the editor now opens offline.',
+        '修复了在没有网络连接时，如果距上次在线打开 printmd 已超过一天，或在此期间浏览了很多其他页面，编辑器就无法打开的问题。现在只要访问过一次 printmd，离线时也能打开编辑器。',
+        'インターネットに接続していないとき、最後にオンラインで printmd を開いてから1日以上たっていたり、その間にほかのページを多く見ていたりすると、エディタが開かない問題を修正しました。一度アクセスすれば、オフラインでもエディタが開くようになりました。',
+      ),
+      c(
+        'fixed',
+        '오프라인에서 열어 본 적 없는 페이지(블로그 글, 가이드 등)를 열면 오프라인 안내 대신 브라우저 오류 화면이 뜨던 문제를 고쳤습니다. 이제 "Offline" 안내와 에디터로 돌아가는 "Open Editor" 버튼이 나옵니다.',
+        'Fixed pages you had never opened, such as blog posts or the guide, showing the browser\'s error screen offline instead of the offline notice. They now show "Offline" with an "Open Editor" button that takes you back to the editor.',
+        '修复了离线时打开从未访问过的页面（博客文章、指南等）会显示浏览器错误页面而不是离线提示的问题。现在会显示"Offline"提示和返回编辑器的"Open Editor"按钮。',
+        'オフラインで一度も開いたことのないページ（ブログ記事やガイドなど）を開くと、オフラインの案内ではなくブラウザのエラー画面が表示される問題を修正しました。今は「Offline」の案内と、エディタに戻る「Open Editor」ボタンが表示されます。',
       ),
     ],
   },
