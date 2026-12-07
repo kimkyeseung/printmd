@@ -13,10 +13,12 @@ printmd is a free, browser-based tool that converts Markdown files to beautifull
 - Instant PDF export and print
 - Custom CSS styling
 - Drag & drop file import
+- Version history: keep versions of a document, look back at or continue writing from an earlier one
+- Document comparison (diff): two documents, or two versions of one, side by side with changed lines and words marked
 - HWP/HWPX (Hangul) to Markdown conversion in the browser
 - PWA support (works offline)
 - Chrome extension for GitHub README conversion
-- Multilingual (English, Korean)
+- Multilingual (English, Korean, Simplified Chinese, Japanese)
 
 ## URLs
 
@@ -38,7 +40,7 @@ printmd is a free, browser-based tool that converts Markdown files to beautifull
 
 ## Technical Details
 
-- Built with Next.js 15, React 19, TypeScript
+- Built with Next.js 16, React 19, TypeScript
 - Editor: CodeMirror 6
 - Renderer: markdown-it
 - All processing happens client-side in the browser

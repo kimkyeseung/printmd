@@ -27,8 +27,8 @@ export async function generateMetadata({
     title: `${t.title} - ${t.subtitle}`,
     description: t.hero.description,
     keywords: locale === 'zh' ? CJK_KEYWORDS.markdownEditor.zh : locale === 'ja' ? CJK_KEYWORDS.markdownEditor.ja : locale === 'ko'
-      ? ['마크다운 편집기', '마크다운 에디터', 'markdown editor', '온라인 마크다운 편집기', '무료 마크다운 편집기', '웹 마크다운 편집기', '마크다운 편집', '마크다운 작성', '마크다운 편집 도구', '마크다운 뷰어', '마크다운 미리보기', '마크다운 실시간 편집', '마크다운 라이브 프리뷰', 'md 편집기', 'md 에디터']
-      : ['markdown editor', 'online markdown editor', 'md editor', 'free markdown editor', 'markdown editing', 'edit markdown online', 'web markdown editor', 'markdown editor online free', 'markdown live preview', 'markdown writing tool', 'markdown viewer', 'markdown preview editor', 'best free markdown editor', 'browser markdown editor', 'markdown editor no signup'],
+      ? ['마크다운 편집기', '마크다운 에디터', 'markdown editor', '온라인 마크다운 편집기', '무료 마크다운 편집기', '웹 마크다운 편집기', '마크다운 편집', '마크다운 작성', '마크다운 편집 도구', '마크다운 뷰어', '마크다운 미리보기', '마크다운 실시간 편집', '마크다운 라이브 프리뷰', 'md 편집기', 'md 에디터', '마크다운 버전 기록', '마크다운 문서 비교']
+      : ['markdown editor', 'online markdown editor', 'md editor', 'free markdown editor', 'markdown editing', 'edit markdown online', 'web markdown editor', 'markdown editor online free', 'markdown live preview', 'markdown writing tool', 'markdown viewer', 'markdown preview editor', 'best free markdown editor', 'browser markdown editor', 'markdown editor no signup', 'markdown version history', 'compare markdown files'],
   });
 }
 
@@ -66,6 +66,7 @@ export default async function MarkdownEditorPage({
       { '@type': 'Question', name: t.faq.q3, acceptedAnswer: { '@type': 'Answer', text: t.faq.a3 } },
       { '@type': 'Question', name: t.faq.q4, acceptedAnswer: { '@type': 'Answer', text: t.faq.a4 } },
       { '@type': 'Question', name: t.faq.q5, acceptedAnswer: { '@type': 'Answer', text: t.faq.a5 } },
+      { '@type': 'Question', name: t.faq.q6, acceptedAnswer: { '@type': 'Answer', text: t.faq.a6 } },
     ],
   };
 
@@ -147,13 +148,15 @@ export default async function MarkdownEditorPage({
             <h2 className="text-center text-3xl font-bold text-gray-900">
               {t.features.title}
             </h2>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <Feature icon="⚡" title={t.features.preview} description={t.features.previewDesc} />
               <Feature icon="🎨" title={t.features.themes} description={t.features.themesDesc} />
               <Feature icon="💡" title={t.features.syntax} description={t.features.syntaxDesc} />
               <Feature icon="📱" title={t.features.responsive} description={t.features.responsiveDesc} />
               <Feature icon="⌨️" title={t.features.shortcuts} description={t.features.shortcutsDesc} />
               <Feature icon="📂" title={t.features.dragDrop} description={t.features.dragDropDesc} />
+              <Feature icon="🕘" title={t.features.history} description={t.features.historyDesc} />
+              <Feature icon="↔️" title={t.features.diff} description={t.features.diffDesc} />
             </div>
           </section>
 
@@ -223,6 +226,7 @@ export default async function MarkdownEditorPage({
                   <CompareRow feature={t.compare.customTheme} printmd="✅" others="💰" />
                   <CompareRow feature={t.compare.offline} printmd="✅" others="❌" />
                   <CompareRow feature={t.compare.privacy} printmd="✅" others="❓" />
+                  <CompareRow feature={t.compare.history} printmd="✅" others="❓" />
                 </tbody>
               </table>
             </div>
@@ -240,6 +244,7 @@ export default async function MarkdownEditorPage({
                 <FaqItem question={t.faq.q3} answer={t.faq.a3} />
                 <FaqItem question={t.faq.q4} answer={t.faq.a4} />
                 <FaqItem question={t.faq.q5} answer={t.faq.a5} />
+                <FaqItem question={t.faq.q6} answer={t.faq.a6} />
               </div>
             </div>
           </section>
