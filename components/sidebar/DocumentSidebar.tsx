@@ -13,13 +13,31 @@ import { useUIStore } from '@/stores/uiStore';
 import { toast } from 'sonner';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
-import { currentSource, deleteDocumentWithHistory, openCompare, versionCountForDelete } from '@/lib/history/actions';
+import {
+  currentSource,
+  deleteDocumentWithHistory,
+  fillCompareSide,
+  isPickingSide,
+  openCompare,
+  sourceDocumentId,
+  startCompare,
+  versionCountForDelete,
+} from '@/lib/history/actions';
 import type { Document, DropPosition } from '@/stores/documentsStore';
 
 function HamburgerIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  );
+}
+
+/** Two halves of a page: the same icon as "Compare with another document". */
+function CompareIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M12 3v18" />
     </svg>
   );
 }
@@ -291,14 +309,19 @@ export function DocumentSidebar() {
   const setActiveTab = useTabsStore((s) => s.setActiveTab);
   const removeTab = useTabsStore((s) => s.removeTab);
   const activeTab = useTabsStore((s) => s.getActiveTab());
-  const currentDocumentId = activeTab?.documentId ?? null;
+  // A comparison waiting for a side: clicking a document puts it there.
+  const pickingCompare = activeTab?.compare && isPickingSide(activeTab.compare) ? activeTab : null;
+  const pickingAnchor = pickingCompare?.compare ? (pickingCompare.compare.left ?? pickingCompare.compare.right) : null;
+  const currentDocumentId = pickingCompare
+    ? pickingAnchor && sourceDocumentId(pickingAnchor)
+    : (activeTab?.documentId ?? null);
 
   const [selectedFolderId, setSelectedFolderId] = useState('root');
   const text = useAppStrings();
   const historyText = useHistoryStrings();
   const [isCreatingRootFolder, setIsCreatingRootFolder] = useState(false);
 
-  const handleDocumentSelect = useCallback(
+  const openDocument = useCallback(
     (doc: Document) => {
       // Check if this document is already open in a tab
       const existingTab = tabsList.find((t) => t.documentId === doc.id);
@@ -312,18 +335,39 @@ export function DocumentSidebar() {
     [tabsList, setActiveTab, addTab, text],
   );
 
+  /** Put the document on the waiting side of the comparison; false when none is waiting. */
+  const pickingCompareId = pickingCompare?.id ?? null;
+  const pickForCompare = useCallback(
+    (doc: Document) => {
+      if (!pickingCompareId) return false;
+      if (!fillCompareSide(pickingCompareId, currentSource(doc.id))) toast.info(historyText.compare.alreadyPicked);
+      return true;
+    },
+    [pickingCompareId, historyText],
+  );
+
+  const handleDocumentSelect = useCallback(
+    (doc: Document) => {
+      if (!pickForCompare(doc)) openDocument(doc);
+    },
+    [pickForCompare, openDocument],
+  );
+
   // The history panel follows the active tab, so the document opens first.
   const handleShowHistory = useCallback(
     (doc: Document) => {
-      handleDocumentSelect(doc);
+      openDocument(doc);
       useUIStore.getState().openHistoryPanel();
     },
-    [handleDocumentSelect],
+    [openDocument],
   );
 
-  const handleCompareDocument = useCallback((doc: Document) => {
-    openCompare(currentSource(doc.id), null);
-  }, []);
+  const handleCompareDocument = useCallback(
+    (doc: Document) => {
+      if (!pickForCompare(doc)) openCompare(currentSource(doc.id), null);
+    },
+    [pickForCompare],
+  );
 
   const handleCreateFolder = useCallback(
     (name: string, parentId: string | null) => {
@@ -482,16 +526,26 @@ export function DocumentSidebar() {
             </svg>
           }
           actions={
-            <button
-              onClick={() => setIsCreatingRootFolder(true)}
-              className="flex h-6 w-6 items-center justify-center rounded hover:bg-[var(--ui-bg-hover)] text-[var(--ui-text-muted)] hover:text-[var(--foreground)]"
-              title={text.common.newFolder}
-              aria-label={text.common.newFolder}
-            >
-              <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-            </button>
+            <>
+              <button
+                onClick={() => startCompare()}
+                className="flex h-6 w-6 items-center justify-center rounded hover:bg-[var(--ui-bg-hover)] text-[var(--ui-text-muted)] hover:text-[var(--foreground)]"
+                title={historyText.compare.open}
+                aria-label={historyText.compare.open}
+              >
+                <CompareIcon className="h-3.5 w-3.5" />
+              </button>
+              <button
+                onClick={() => setIsCreatingRootFolder(true)}
+                className="flex h-6 w-6 items-center justify-center rounded hover:bg-[var(--ui-bg-hover)] text-[var(--ui-text-muted)] hover:text-[var(--foreground)]"
+                title={text.common.newFolder}
+                aria-label={text.common.newFolder}
+              >
+                <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
+            </>
           }
         >
           {/* Root-level new folder input */}
@@ -525,6 +579,22 @@ export function DocumentSidebar() {
             </div>
           )}
 
+          {pickingCompareId && !isEmpty && (
+            <div
+              role="status"
+              className="mx-2 mb-1 flex items-center gap-2 rounded-md border border-blue-500/40 bg-blue-500/10 px-2 py-1.5 text-xs"
+            >
+              <CompareIcon className="h-3.5 w-3.5 shrink-0 text-blue-500" />
+              <span className="min-w-0 flex-1">{historyText.compare.sidebarPick}</span>
+              <button
+                onClick={() => removeTab(pickingCompareId)}
+                className="shrink-0 rounded px-1.5 py-0.5 text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
+              >
+                {historyText.compare.cancel}
+              </button>
+            </div>
+          )}
+
           {isEmpty ? (
             <div className="px-3 py-6 text-center text-xs text-[var(--ui-text-muted)]">
               {text.common.noSavedDocuments}
@@ -549,6 +619,7 @@ export function DocumentSidebar() {
               dirtyDocumentIds={dirtyDocumentIds}
               onShowHistory={handleShowHistory}
               onCompareDocument={handleCompareDocument}
+              picking={!!pickingCompareId}
               showDocuments
             />
           )}

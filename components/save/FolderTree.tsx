@@ -30,6 +30,8 @@ interface FolderTreeProps {
   onShowHistory?: (document: Document) => void;
   /** Open a comparison starting from the document. */
   onCompareDocument?: (document: Document) => void;
+  /** A comparison is waiting for a side: clicking a document picks it. */
+  picking?: boolean;
 }
 
 type DragItem = { kind: 'doc' | 'folder'; id: string };
@@ -121,6 +123,7 @@ export function FolderTree({
   dirtyDocumentIds,
   onShowHistory,
   onCompareDocument,
+  picking = false,
 }: FolderTreeProps) {
   const text = useAppStrings().sidebar;
   const historyText = useHistoryStrings();
@@ -231,9 +234,9 @@ export function FolderTree({
           if (item.id !== doc.id) onReorderDocument(item.id, doc.id, halfOf(e));
           endDrag();
         }}
-        className={`group flex items-center gap-1 rounded px-2 py-1.5 cursor-pointer hover:bg-[var(--ui-bg-hover)] ${
-          currentDocumentId === doc.id ? 'bg-[var(--ui-bg-hover)] font-medium' : ''
-        } ${dropTarget?.id === doc.id && dropTarget.position !== 'inside' ? DROP_LINE[dropTarget.position] : ''}`}
+        className={`group flex items-center gap-1 rounded px-2 py-1.5 cursor-pointer ${
+          picking ? 'hover:bg-blue-500/15' : 'hover:bg-[var(--ui-bg-hover)]'
+        } ${currentDocumentId === doc.id ? 'bg-[var(--ui-bg-hover)] font-medium' : ''} ${dropTarget?.id === doc.id && dropTarget.position !== 'inside' ? DROP_LINE[dropTarget.position] : ''}`}
         style={{ paddingLeft: `${depth * 16 + 8}px` }}
         onClick={() => !isRenaming && onDocumentSelect?.(doc)}
         role="button"
