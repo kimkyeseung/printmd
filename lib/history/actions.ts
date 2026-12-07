@@ -7,7 +7,7 @@
  * happened and leave the toasts to the caller, which has the UI strings.
  */
 
-import type { CompareSource, DiffStats, VersionMeta, VersionReason } from '@/types/history';
+import type { CompareSource, CompareTabState, DiffStats, VersionMeta, VersionReason } from '@/types/history';
 import { countLineChanges } from '@/lib/diff/engine';
 import { useDocumentsStore } from '@/stores/documentsStore';
 import { useHistoryStore } from '@/stores/historyStore';
@@ -364,6 +364,74 @@ export function workingSource(tabId: string): CompareSource {
 export function currentSource(documentId: string): CompareSource {
   const tab = documentTab(documentId);
   return tab ? workingSource(tab.id) : { kind: 'document', documentId };
+}
+
+/** The document one side belongs to: an open tab's own document first. */
+export function sourceDocumentId(source: CompareSource): string | null {
+  if (source.kind !== 'working') return source.documentId;
+  const tab = useTabsStore.getState().tabs.find((t) => t.id === source.tabId);
+  return tab?.documentId ?? source.documentId ?? null;
+}
+
+/**
+ * How far back one state of a document is: its versions in the order they
+ * were kept, then the saved text, then the text being edited.
+ */
+function stateAge(source: CompareSource): number {
+  if (source.kind === 'working') return Number.MAX_SAFE_INTEGER;
+  if (source.kind === 'document') return Number.MAX_SAFE_INTEGER - 1;
+  const versions = useHistoryStore.getState().versions[source.documentId];
+  return versions?.find((v) => v.id === source.versionId)?.seq ?? 0;
+}
+
+/**
+ * Two states of one document read oldest first, so they swap when the newer
+ * one is on the left. Sides from different documents stay where they are.
+ */
+export function orderSides(
+  left: CompareSource | null,
+  right: CompareSource | null,
+): { left: CompareSource | null; right: CompareSource | null } {
+  if (left && right) {
+    const documentId = sourceDocumentId(left);
+    if (documentId && documentId === sourceDocumentId(right) && stateAge(left) > stateAge(right)) {
+      return { left: right, right: left };
+    }
+  }
+  return { left, right };
+}
+
+/** A comparison still waiting for one or both sides to be picked. */
+export function isPickingSide(compare: CompareTabState | undefined): boolean {
+  return !!compare && (!compare.left || !compare.right);
+}
+
+/**
+ * Put `source` on the comparison's empty side, the left one first, and order
+ * the two. Returns false when both sides are already chosen or `source` is
+ * the side already there.
+ */
+export function fillCompareSide(tabId: string, source: CompareSource): boolean {
+  const compare = useTabsStore.getState().tabs.find((t) => t.id === tabId)?.compare;
+  if (!compare || !isPickingSide(compare)) return false;
+  if (sameSource(compare.left ?? compare.right, source)) return false;
+  const next = compare.left ? orderSides(compare.left, source) : orderSides(source, compare.right);
+  useTabsStore.getState().updateCompareTab(tabId, next);
+  return true;
+}
+
+/**
+ * "Compare documents": start from the tab being edited when it holds
+ * something, and pick the other side in the comparison tab (or the sidebar).
+ * A comparison already waiting for a side stays as it is.
+ */
+export function startCompare(): string {
+  const { tabs, activeTabId } = useTabsStore.getState();
+  const active = tabs.find((t) => t.id === activeTabId);
+  if (active?.compare && isPickingSide(active.compare)) return active.id;
+  const anchor =
+    active && !active.compare && (active.documentId || active.content.trim()) ? workingSource(active.id) : null;
+  return openCompare(anchor, null);
 }
 
 /** Compare a version (before) with the document now (after). */

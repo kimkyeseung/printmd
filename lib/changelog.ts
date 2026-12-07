@@ -46,6 +46,62 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-06',
+    title: {
+      ko: '문서 비교를 더 쉽게: 목록에서 바로 고르고 사이드바에서 한 번에 비교',
+      en: 'Easier document comparison: pick from a list, or click a document in the sidebar',
+      zh: '更简单的文档比较：从列表中直接选择，或在侧边栏中点击文档',
+      ja: '文書の比較をもっと簡単に：一覧から選ぶか、サイドバーでクリックするだけ',
+    },
+    summary: {
+      ko: '문서 비교를 시작하면 비교 탭에 고를 수 있는 문서가 목록으로 나오고, 하나를 누르면 곧바로 바뀐 부분을 보여 줍니다. 작은 메뉴 두 개를 차례로 고르던 단계가 없어져, 지난주와 이번 주 보고서를 맞대 보거나 저장하기 전에 무엇을 고쳤는지 확인할 때 한두 번만 누르면 됩니다.',
+      en: "Starting a comparison now lists what you can compare with, and one click shows what changed. There are no longer two small menus to work through, so checking this week's report against last week's, or what you changed before saving, takes a click or two.",
+      zh: '开始比较后，比较标签页会直接列出可以比较的文档，点击一个即可看到改动的部分。不再需要依次选择两个小菜单，无论是对照本周和上周的报告，还是在保存前确认改了什么，点一两下就够了。',
+      ja: '比較を始めると、比較タブに比べられる文書が一覧で表示され、1つクリックするだけで変わったところが見られます。小さなメニューを2つ順に選ぶ手間がなくなり、今週と先週の報告書を見比べたり、保存する前に何を直したか確かめたりするのが1〜2回のクリックで済みます。',
+    },
+    images: [
+      {
+        name: 'compare-picker',
+        size: { ko: [2048, 1098], en: [2048, 1138] },
+        alt: {
+          ko: '주간 보고(12월 1주)를 편집하다 연 비교 탭: "무엇과 비교할까요?" 아래에 이전 쪽에 놓인 주간 보고(편집 중)와 바꾸기 버튼, 그 아래 이 문서의 다른 시점의 저장본, 열린 탭의 회의록, 저장된 문서의 제품 소개서와 주간 보고(11월 4주) 목록. 왼쪽 사이드바에는 "비교할 문서를 누르세요" 안내와 취소 버튼이 있고, 주간 보고(11월 4주)에 마우스가 올라가 있음',
+          en: 'A comparison tab opened while editing the weekly report for the first week of December: under "What should it be compared with?", the report (Editing) on the Before side with a Change button, then Saved under This document at another point, the meeting notes under Open tabs, and the product overview and the last November weekly report under Saved documents. The sidebar shows "Click a document to compare" with Cancel, and the pointer is on the November weekly report',
+          zh: '编辑 12 月第一周周报时打开的比较标签页：提问“要和什么比较”下方，是放在“之前”一侧的周报（编辑中）和更换按钮，再往下依次是此文档的已保存版、已打开标签页中的会议记录，以及已保存文档中的产品介绍和 11 月最后一周的周报。左侧侧边栏显示“点击要比较的文档”提示和取消按钮，鼠标停在 11 月的周报上',
+          ja: '12月第1週の週報を編集中に開いた比較タブ：「何と比較しますか」の下に、変更前の側に置かれた週報（編集中）と変更ボタン、その下にこの文書の保存版、開いているタブの議事録、保存した文書の製品紹介と11月最終週の週報の一覧。左のサイドバーには「比較する文書をクリック」の案内とキャンセルボタンがあり、11月の週報にマウスが乗っている',
+        },
+        caption: {
+          ko: '비교를 시작하면 비교할 수 있는 문서가 목록으로 나오고, 목록이나 사이드바에서 하나를 누르면 바로 비교합니다.',
+          en: 'Start a comparison and the documents you can compare with are listed; click one here or in the sidebar to compare.',
+          zh: '开始比较后，可比较的文档会以列表显示，在列表或侧边栏中点击一个即可比较。',
+          ja: '比較を始めると比べられる文書が一覧で表示され、一覧かサイドバーで1つクリックすると比較します。',
+        },
+      },
+    ],
+    changes: [
+      c(
+        'improved',
+        '문서 비교를 시작하면 비교 탭에 열린 탭과 저장된 문서가 목록으로 나오고, 하나를 누르면 바로 비교합니다. 문서가 많으면 검색할 수 있고, 같은 문서의 저장본이나 예전 버전과도 바로 비교할 수 있습니다.',
+        "Starting a comparison lists your open tabs and saved documents in the comparison tab, and clicking one compares right away. With many documents you can search, and the same document's saved text and earlier versions are listed too.",
+        '开始比较后，比较标签页会列出已打开的标签页和已保存的文档，点击一个即可立即比较。文档较多时可以搜索，也可以直接与同一文档的已保存版或旧版本比较。',
+        '比較を始めると、比較タブに開いているタブと保存した文書が一覧で表示され、1つクリックするとすぐに比較します。文書が多いときは検索でき、同じ文書の保存版や以前のバージョンとも直接比較できます。',
+      ),
+      c(
+        'improved',
+        '비교할 문서를 고르는 동안 사이드바의 문서를 누르면 문서가 열리는 대신 비교할 쪽에 들어갑니다. 사이드바 "문서" 옆에 문서 비교 버튼도 생겼습니다.',
+        'While a comparison is waiting for a document, clicking one in the sidebar puts it in the comparison instead of opening it. There is also a Compare documents button next to "Documents" in the sidebar.',
+        '在选择要比较的文档时，点击侧边栏中的文档会把它放入比较，而不是打开它。侧边栏“文档”旁边也新增了比较文档按钮。',
+        '比較する文書を選んでいる間は、サイドバーの文書をクリックすると、開く代わりに比較に入ります。サイドバーの「文書」の横に文書を比較するボタンも追加しました。',
+      ),
+      c(
+        'improved',
+        '같은 문서의 두 시점을 비교하면 오래된 쪽이 자동으로 "이전"에 놓이고, 보기 옵션은 양쪽을 다 고른 뒤에 나타납니다.',
+        'Two points of the same document are placed with the older one on the Before side, and the view options appear once both sides are chosen.',
+        '比较同一文档的两个时间点时，较早的一方会自动放在“之前”一侧；显示选项会在两侧都选好后才出现。',
+        '同じ文書の2つの時点を比較すると、古いほうが自動で「変更前」になり、表示オプションは両側を選んでから表示されます。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-04',
     title: {
       ko: '문서 버전 기록과 이어 쓰기, 문서 비교, 업데이트 후 저장 창이 멈추던 문제 수정',
@@ -1223,7 +1279,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
   ko: {
     title: '업데이트 내역',
     heading: 'printmd 업데이트 내역',
-    description: 'printmd의 새 기능과 개선 사항을 날짜별로 정리했습니다. 코드블럭 문법 강조와 코드 테마, 메타 프롬프트·스킬 파일 같은 프롬프트 문서의 프론트매터를 보여주는 문서 정보 카드 등 최근 변경 사항을 확인하세요.',
+    description: 'printmd의 새 기능과 개선 사항을 날짜별로 정리했습니다. 마크다운 문서의 버전 기록, 두 문서나 두 버전을 나란히 놓고 보는 문서 비교(diff), 수식·Mermaid 다이어그램, 코드블럭 문법 강조 등 최근 변경 사항을 확인하세요.',
     keywords: [
       'printmd 업데이트', '마크다운 에디터 업데이트', '메타 프롬프트', '메타 프롬프트 PDF', '프롬프터',
       '프롬프트 문서 PDF 변환', '프롬프트 마크다운', 'SKILL.md 뷰어', 'YAML 프론트매터 미리보기',
@@ -1237,7 +1293,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
   en: {
     title: 'Updates',
     heading: 'printmd updates',
-    description: 'New features and improvements in printmd, by date: syntax highlighting and code themes, and a document info card that shows the front matter of prompt files such as meta prompts and skill files.',
+    description: 'New features and improvements in printmd, by date: version history for Markdown documents, side-by-side comparison (diff) of two documents or two versions, math and Mermaid diagrams, and syntax highlighting.',
     keywords: [
       'printmd updates', 'printmd changelog', 'markdown editor updates', 'meta prompt', 'meta prompt to pdf',
       'prompter', 'prompt markdown to pdf', 'SKILL.md viewer', 'yaml front matter preview',
@@ -1251,7 +1307,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
   zh: {
     title: '更新日志',
     heading: 'printmd 更新日志',
-    description: '按日期整理的 printmd 新功能与改进：代码块语法高亮与代码主题、为元提示词和技能文件等提示词文档显示 front matter 的文档信息卡片等最新变化。',
+    description: '按日期整理的 printmd 新功能与改进：Markdown 文档的版本记录、两个文档或两个版本的并排比较（diff）、公式与 Mermaid 图表、代码块语法高亮等最新变化。',
     keywords: [
       'printmd 更新', 'printmd 更新日志', 'markdown 编辑器 更新', '元提示词', '元提示词 PDF',
       '提示词 markdown 转 PDF', 'SKILL.md 查看器', 'yaml front matter 预览',
@@ -1265,7 +1321,7 @@ export const CHANGELOG_PAGE: Record<Locale, {
   ja: {
     title: 'アップデート履歴',
     heading: 'printmd のアップデート履歴',
-    description: 'printmd の新機能と改善点を日付順にまとめました。コードブロックのシンタックスハイライトとコードテーマ、メタプロンプトやスキルファイルなどプロンプト文書のフロントマターを表示する文書情報カードなど、最近の変更をご覧ください。',
+    description: 'printmd の新機能と改善点を日付順にまとめました。Markdown 文書のバージョン履歴、2つの文書やバージョンを並べて見る比較（diff）、数式・Mermaid 図、コードブロックのシンタックスハイライトなど、最近の変更をご覧ください。',
     keywords: [
       'printmd アップデート', 'printmd 更新履歴', 'markdown エディタ アップデート', 'メタプロンプト', 'メタプロンプト PDF',
       'プロンプト markdown PDF', 'SKILL.md ビューア', 'yaml フロントマター プレビュー',

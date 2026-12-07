@@ -61,6 +61,8 @@ export default async function Home({
       'Custom styling',
       'GitHub integration',
       'Chrome extension',
+      'Document version history',
+      'Document comparison (diff) of two documents or two versions',
     ],
     softwareHelp: {
       '@type': 'CreativeWork',

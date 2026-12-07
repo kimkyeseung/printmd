@@ -594,12 +594,103 @@ async function capture1204(browser, locale) {
   await context.close();
 }
 
+/** Saved documents for the comparison picker: two weekly reports and two others. */
+const PICK_DOCUMENTS = {
+  ko: {
+    current: '주간 보고 (12월 1주)',
+    previous: '주간 보고 (11월 4주)',
+    notes: '회의록 (12월 3일)',
+    overview: '제품 소개서',
+    notesText: '# 회의록\n\n- 결제 모듈 운영 배포 일정 확인\n- 디자인 리뷰는 다음 주에\n',
+    overviewText: '# 제품 소개서\n\n마크다운으로 쓰고 PDF로 내보냅니다.\n',
+  },
+  en: {
+    current: 'Weekly report (Dec, week 1)',
+    previous: 'Weekly report (Nov, week 4)',
+    notes: 'Meeting notes (Dec 3)',
+    overview: 'Product overview',
+    notesText: '# Meeting notes\n\n- Check the payment module release date\n- Design review next week\n',
+    overviewText: '# Product overview\n\nWrite in Markdown and export to PDF.\n',
+  },
+};
+
+const PICK_LABELS = {
+  ko: { compare: '문서 비교…' },
+  en: { compare: 'Compare documents…' },
+};
+
+// 2026-12-06: starting a comparison — the comparison tab lists what to compare
+// with, and the sidebar picks a document with one click.
+async function capture1206(browser, locale) {
+  const context = await browser.newContext({
+    // Taller than 12-04's scenes, so the sidebar's document list shows all four.
+    viewport: { width: 1024, height: 900 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  const D = PICK_DOCUMENTS[locale];
+  const hour = 60 * 60 * 1000;
+  const now = Date.now();
+  const documents = [
+    { id: 'doc-current', name: D.current, content: reportText(locale, ['v2']), updatedAt: now - 2 * hour },
+    { id: 'doc-notes', name: D.notes, content: D.notesText, updatedAt: now - 30 * hour },
+    { id: 'doc-overview', name: D.overview, content: D.overviewText, updatedAt: now - 75 * hour },
+    { id: 'doc-previous', name: D.previous, content: reportText(locale, []), updatedAt: now - 170 * hour },
+  ].map((d) => ({ ...d, folderId: 'root', createdAt: d.updatedAt }));
+  // The report and the meeting notes are open; clean tabs read their text from the documents.
+  const tabs = [
+    { id: 'tab-current', documentId: 'doc-current', title: D.current, content: '', isDirty: false },
+    { id: 'tab-notes', documentId: 'doc-notes', title: D.notes, content: '', isDirty: false },
+  ];
+  await context.addInitScript(
+    ({ documents, tabs }) => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('printmd-extension-banner-dismissed', '1');
+      localStorage.setItem('printmd-documents', JSON.stringify({ state: { documents, folders: [] }, version: 0 }));
+      localStorage.setItem('printmd-tabs', JSON.stringify({ state: { tabs, activeTabId: 'tab-current' }, version: 0 }));
+      localStorage.setItem('printmd-ui', JSON.stringify({ state: { isSidebarOpen: true, viewMode: 'split' }, version: 0 }));
+    },
+    { documents, tabs },
+  );
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'networkidle' });
+  await page.addStyleTag({
+    content: 'div:has(> [class*="728px"]),nextjs-portal,[data-sonner-toaster]{display:none!important}',
+  });
+
+  // An edit not saved yet, so the report's saved text is offered too.
+  const edited = `${reportText(locale, ['v2'])}${REPORT[locale].working[0][1].split('\n')[1]}\n`;
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.evaluate((t) => document.execCommand('insertText', false, t), edited);
+
+  // Start from the sidebar: the comparison tab lists what to compare the report with.
+  await page.getByRole('button', { name: PICK_LABELS[locale].compare, exact: true }).click();
+  const picker = page.getByTestId('compare-picker');
+  await picker.locator('li').last().waitFor();
+  // Point at a document in the sidebar, as if about to click it. The mouse is
+  // moved there directly: hover() would scroll the sidebar past its heading.
+  const row = await page.locator('aside [data-tree-id="doc-doc-previous"]').boundingBox();
+  await page.mouse.move(row.x + 60, row.y + row.height / 2);
+  await page.waitForTimeout(300);
+  const lastItem = await picker.locator('li').last().boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-compare-picker.png`),
+    clip: { x: 0, y: 0, width: 1024, height: lastItem.y + lastItem.height + 32 },
+  });
+
+  await context.close();
+}
+
 const SCENES = {
   '2026-11-20': capture20,
   '2026-11-23': capture23,
   '2026-12-01': capture1201,
   '2026-12-02': capture1202,
   '2026-12-04': capture1204,
+  '2026-12-06': capture1206,
 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);

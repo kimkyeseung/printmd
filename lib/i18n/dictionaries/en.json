@@ -169,7 +169,7 @@
     "hero": {
       "title1": "Markdown Editor",
       "title2": "Live Preview",
-      "description": "Start right in your browser. Syntax highlighting, themes, and PDF export included.",
+      "description": "Start right in your browser. Syntax highlighting, themes, version history with document comparison, and PDF export included.",
       "cta": "Open Editor"
     },
     "features": {
@@ -185,7 +185,11 @@
       "shortcuts": "Keyboard Shortcuts",
       "shortcutsDesc": "Ctrl+S save, Ctrl+P print, and more",
       "dragDrop": "Drag & Drop",
-      "dragDropDesc": "Drop files to open instantly"
+      "dragDropDesc": "Drop files to open instantly",
+      "history": "Version history",
+      "historyDesc": "Keep the moments that matter as versions and continue from any earlier one",
+      "diff": "Compare documents",
+      "diffDesc": "Two documents or two versions side by side, with changed words highlighted"
     },
     "shortcuts": {
       "title": "Keyboard Shortcuts",
@@ -209,7 +213,8 @@
       "pdf": "PDF Export",
       "customTheme": "Custom Themes",
       "offline": "Offline Use",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "history": "Version history & document comparison"
     },
     "useCases": {
       "title": "Who Uses printmd?",
@@ -233,7 +238,9 @@
       "q4": "Which browsers are supported?",
       "a4": "You can use it on all modern browsers including Chrome, Firefox, Safari, and Edge.",
       "q5": "Where is my data stored?",
-      "a5": "All data is stored in your browser's local storage. Nothing is sent to a server, keeping your data private."
+      "a5": "All data is stored in your browser's local storage. Nothing is sent to a server, keeping your data private.",
+      "q6": "Can I go back to an earlier version or compare two documents?",
+      "a6": "Yes. Keep a saved document as versions, then open an earlier version from the version history or continue writing from it. Put two documents, or two versions of one, side by side in a comparison tab and the changed lines and words are highlighted, so you can see what changed without a separate diff tool. Version history is stored only in this browser."
     },
     "cta": {
       "title": "Start Editing Now",

@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useStyleStore, useUIStore, usePrintStore, useHistoryStore, useTabsStore } from '@/stores';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
-import { openCompare, requestSaveAsVersion, dismissPrompt, confirmCheckout, workingSource } from '@/lib/history/actions';
+import { startCompare, requestSaveAsVersion, dismissPrompt, confirmCheckout } from '@/lib/history/actions';
 import { toastUnchanged } from '@/components/history/toasts';
 import { VersionViewBanner } from '@/components/history/VersionViewBanner';
 import { Header } from '@/components/layout/Header';
@@ -300,9 +300,7 @@ export default function HomeClient() {
 
   // Starts from the tab being edited; the other side is picked in the comparison tab.
   const handleCompareClick = useCallback(() => {
-    const { tabs, activeTabId } = useTabsStore.getState();
-    const active = tabs.find((t) => t.id === activeTabId);
-    openCompare(active && !active.compare ? workingSource(active.id) : null, null);
+    startCompare();
   }, []);
   const handleLoad = useCallback(() => setIsLoadDialogOpen(true), []);
   const handleOpenFile = useCallback(() => fileInputRef.current?.click(), []);

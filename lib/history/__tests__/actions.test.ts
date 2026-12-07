@@ -13,11 +13,14 @@ import {
   createFirstVersion,
   deleteDocumentWithHistory,
   dismissPrompt,
+  fillCompareSide,
   keepVersionFromPrompt,
   openCompare,
+  orderSides,
   requestCheckout,
   requestSaveAsVersion,
   saveAsNewVersion,
+  startCompare,
 } from '../actions';
 
 beforeEach(() => {
@@ -262,5 +265,64 @@ describe('openCompare', () => {
     const id = openCompare(null, null);
     const compare = useTabsStore.getState().tabs.find((t) => t.id === id)?.compare;
     expect(compare).toMatchObject({ left: null, right: null, mode: 'unified', options: { collapse: false } });
+  });
+});
+
+describe('picking what to compare', () => {
+  const compareOf = (id: string) => useTabsStore.getState().tabs.find((t) => t.id === id)?.compare;
+
+  it('starts from the tab being edited, or from nothing for an empty tab', async () => {
+    const { tabId } = await openDocument('one\n');
+    const id = startCompare();
+    expect(compareOf(id)).toMatchObject({ left: { kind: 'working', tabId }, right: null });
+
+    const blank = useTabsStore.getState().addTab({ content: '' });
+    useTabsStore.getState().setActiveTab(blank);
+    expect(compareOf(startCompare())).toMatchObject({ left: null, right: null });
+  });
+
+  it('stays on a comparison that is still waiting for a side', () => {
+    const id = openCompare(null, null);
+    expect(startCompare()).toBe(id);
+    expect(useTabsStore.getState().tabs.filter((t) => t.compare)).toHaveLength(1);
+  });
+
+  it('fills the left side first, then the right, and no further', () => {
+    const a = useDocumentsStore.getState().saveDocument('A', 'a\n', 'root');
+    const b = useDocumentsStore.getState().saveDocument('B', 'b\n', 'root');
+    const c = useDocumentsStore.getState().saveDocument('C', 'c\n', 'root');
+    const id = openCompare(null, null);
+    expect(fillCompareSide(id, { kind: 'document', documentId: b })).toBe(true);
+    expect(fillCompareSide(id, { kind: 'document', documentId: a })).toBe(true);
+    // Different documents stay in the order they were picked.
+    expect(compareOf(id)).toMatchObject({ left: { documentId: b }, right: { documentId: a } });
+    expect(fillCompareSide(id, { kind: 'document', documentId: c })).toBe(false);
+  });
+
+  it("won't put the same thing on both sides", () => {
+    const a = useDocumentsStore.getState().saveDocument('A', 'a\n', 'root');
+    const id = openCompare({ kind: 'document', documentId: a }, null);
+    expect(fillCompareSide(id, { kind: 'document', documentId: a })).toBe(false);
+    expect(compareOf(id)?.right).toBeNull();
+  });
+
+  it('puts the older state of one document first', async () => {
+    const { documentId, tabId } = await openDocument('one\n');
+    editAndSave(tabId, documentId, 'two\n');
+    await saveAsNewVersion(tabId);
+    await useHistoryStore.getState().loadVersions(documentId);
+    const [v2, v1] = useHistoryStore.getState().versions[documentId]!;
+    const working = { kind: 'working' as const, tabId, documentId };
+    const saved = { kind: 'document' as const, documentId };
+    const version = (v: { id: string }) => ({ kind: 'version' as const, documentId, versionId: v.id });
+
+    expect(orderSides(working, saved)).toEqual({ left: saved, right: working });
+    expect(orderSides(saved, version(v1))).toEqual({ left: version(v1), right: saved });
+    expect(orderSides(version(v2), version(v1))).toEqual({ left: version(v1), right: version(v2) });
+    expect(orderSides(version(v1), working)).toEqual({ left: version(v1), right: working });
+
+    const id = openCompare(working, null);
+    fillCompareSide(id, saved);
+    expect(compareOf(id)).toMatchObject({ left: saved, right: working });
   });
 });

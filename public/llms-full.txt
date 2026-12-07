@@ -21,6 +21,13 @@ GitHub: https://github.com/kimkyeseung/printmd
 - Open Hangul .hwp and .hwpx documents: converted to Markdown in the browser (headings, tables, bold/italic, text boxes, images)
 - Auto-save to browser localStorage
 
+### Version History and Document Comparison
+- Keep a document's important moments as named versions while you revise it (offered after saving, or from the Version history panel)
+- Look back at an earlier version, or continue writing from it; later versions stay in the history on their own branch
+- Compare two documents, or two versions of one document, side by side: removed lines in red, added lines in green, changed words highlighted
+- Start a comparison and pick what to compare with from a list (other versions of the same document, open tabs, saved documents), or click a document in the sidebar
+- Version history is stored only in the browser and is deleted along with its document
+
 ### PDF Conversion
 - One-click PDF export via browser print dialog
 - Print-optimized CSS for clean output
@@ -109,6 +116,9 @@ Yes. Choose from 15 built-in themes or write your own custom CSS for full contro
 ### Where is my data stored?
 All data is stored in your browser's localStorage. Nothing is sent to any server.
 
+### Can I keep versions of a document and compare them?
+Yes. Keep versions of a document as you revise it, go back to an earlier one or continue writing from it, and compare two versions or two different documents side by side to see only what changed.
+
 ## Technology Stack
 
 - Framework: Next.js 16 (App Router)
@@ -117,7 +127,7 @@ All data is stored in your browser's localStorage. Nothing is sent to any server
 - Markdown Renderer: markdown-it
 - Styling: Tailwind CSS
 - Deployment: Vercel
-- Internationalization: Custom i18n (English, Korean)
+- Internationalization: Custom i18n (English, Korean, Simplified Chinese, Japanese)
 
 ## Use Cases
 

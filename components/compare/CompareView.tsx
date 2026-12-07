@@ -11,13 +11,11 @@ import { useTabsStore } from '@/stores/tabsStore';
 import { useUIStore } from '@/stores/uiStore';
 import type { CompareMode, CompareOptions, CompareSource, CompareTabState } from '@/types/history';
 import { DiffStatsText } from '@/components/history/DiffStatsText';
+import { orderSides } from '@/lib/history/actions';
+import { ComparePicker } from './ComparePicker';
 import { SplitDiffRows, UnifiedDiffRows, type DiffItem } from './DiffRows';
 import { SourcePicker } from './SourcePicker';
 import { useCompareSource } from './useCompareSource';
-
-function versionSeq(source: CompareSource | null): { documentId: string; versionId: string } | null {
-  return source?.kind === 'version' ? source : null;
-}
 
 /** A comparison tab: two sources, how to show them, and the differences. */
 export function CompareView({ tabId }: { tabId: string }) {
@@ -49,19 +47,11 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
     useUIStore.getState().setCompareDefaults({ options: patch });
   };
 
-  // Picking two versions of one document puts the older one first.
+  // Two states of one document put the older one first.
   const setSide = (side: 'left' | 'right', source: CompareSource | null) => {
-    let next = side === 'left' ? { left: source, right: compare.right } : { left: compare.left, right: source };
-    const a = versionSeq(next.left);
-    const b = versionSeq(next.right);
-    if (a && b && a.documentId === b.documentId) {
-      const versions = useHistoryStore.getState().versions[a.documentId];
-      const seqA = versions?.find((v) => v.id === a.versionId)?.seq ?? 0;
-      const seqB = versions?.find((v) => v.id === b.versionId)?.seq ?? 0;
-      if (seqA > seqB) next = { left: next.right, right: next.left };
-    }
-    update(next);
+    update(side === 'left' ? orderSides(source, compare.right) : orderSides(compare.left, source));
   };
+  const bothChosen = !!compare.left && !!compare.right;
 
   // A compared tab that was closed falls back to its document as saved.
   const tabs = useTabsStore((s) => s.tabs);
@@ -195,7 +185,7 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
   let body: React.ReactNode;
   const missingSide = left.state === 'missing' ? 'left' : right.state === 'missing' ? 'right' : null;
   if (left.state === 'empty' || right.state === 'empty') {
-    body = <Message>{c.pickSide}</Message>;
+    body = <ComparePicker tabId={tabId} compare={compare} />;
   } else if (missingSide) {
     body = (
       <Message>
@@ -239,77 +229,79 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
           </button>
           <SourcePicker label={c.after} source={compare.right} onChange={(s) => setSide('right', s)} />
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-          {!narrow && (
-            <div className="flex rounded-md border border-[var(--ui-border)] p-0.5" role="group">
-              {(['split', 'unified'] as const).map((m) => (
+        {bothChosen && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            {!narrow && (
+              <div className="flex rounded-md border border-[var(--ui-border)] p-0.5" role="group">
+                {(['split', 'unified'] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mode === m}
+                    onClick={() => setMode(m)}
+                    className={`rounded px-2 py-0.5 ${mode === m ? 'bg-[var(--ui-bg-hover)] font-medium' : 'hover:bg-[var(--ui-bg-hover)]'}`}
+                  >
+                    {m === 'split' ? c.split : c.unified}
+                  </button>
+                ))}
+              </div>
+            )}
+            <label className="flex items-center gap-1.5">
+              <input type="checkbox" checked={options.collapse} onChange={(e) => setOption({ collapse: e.target.checked })} />
+              {c.collapse}
+            </label>
+            <label className="flex items-center gap-1.5">
+              {c.highlight}
+              <select
+                value={options.granularity}
+                onChange={(e) => setOption({ granularity: e.target.value as CompareOptions['granularity'] })}
+                className="rounded border border-[var(--ui-border)] bg-[var(--background)] px-1.5 py-0.5"
+              >
+                <option value="word">{c.word}</option>
+                <option value="char">{c.char}</option>
+              </select>
+            </label>
+            <label className="flex items-center gap-1.5">
+              <input
+                type="checkbox"
+                checked={options.ignoreWhitespace}
+                onChange={(e) => setOption({ ignoreWhitespace: e.target.checked })}
+              />
+              {c.ignoreWhitespace}
+            </label>
+            {ready && result && (
+              <span className="ml-auto flex items-center gap-2">
+                <DiffStatsText stats={result.stats} />
+                <span className="text-[var(--ui-text-muted)]">·</span>
+                <span className="tabular-nums" aria-live="polite">
+                  {currentChange >= 0 ? `${currentChange + 1}/${total}` : `${total}`}
+                </span>
                 <button
-                  key={m}
                   type="button"
-                  aria-pressed={mode === m}
-                  onClick={() => setMode(m)}
-                  className={`rounded px-2 py-0.5 ${mode === m ? 'bg-[var(--ui-bg-hover)] font-medium' : 'hover:bg-[var(--ui-bg-hover)]'}`}
+                  onClick={() => goToChange(-1)}
+                  aria-label={`${c.previousChange} (Alt+↑)`}
+                  title={`${c.previousChange} (Alt+↑)`}
+                  className="rounded p-0.5 hover:bg-[var(--ui-bg-hover)]"
                 >
-                  {m === 'split' ? c.split : c.unified}
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+                  </svg>
                 </button>
-              ))}
-            </div>
-          )}
-          <label className="flex items-center gap-1.5">
-            <input type="checkbox" checked={options.collapse} onChange={(e) => setOption({ collapse: e.target.checked })} />
-            {c.collapse}
-          </label>
-          <label className="flex items-center gap-1.5">
-            {c.highlight}
-            <select
-              value={options.granularity}
-              onChange={(e) => setOption({ granularity: e.target.value as CompareOptions['granularity'] })}
-              className="rounded border border-[var(--ui-border)] bg-[var(--background)] px-1.5 py-0.5"
-            >
-              <option value="word">{c.word}</option>
-              <option value="char">{c.char}</option>
-            </select>
-          </label>
-          <label className="flex items-center gap-1.5">
-            <input
-              type="checkbox"
-              checked={options.ignoreWhitespace}
-              onChange={(e) => setOption({ ignoreWhitespace: e.target.checked })}
-            />
-            {c.ignoreWhitespace}
-          </label>
-          {ready && result && (
-            <span className="ml-auto flex items-center gap-2">
-              <DiffStatsText stats={result.stats} />
-              <span className="text-[var(--ui-text-muted)]">·</span>
-              <span className="tabular-nums" aria-live="polite">
-                {currentChange >= 0 ? `${currentChange + 1}/${total}` : `${total}`}
+                <button
+                  type="button"
+                  onClick={() => goToChange(1)}
+                  aria-label={`${c.nextChange} (Alt+↓)`}
+                  title={`${c.nextChange} (Alt+↓)`}
+                  className="rounded p-0.5 hover:bg-[var(--ui-bg-hover)]"
+                >
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
               </span>
-              <button
-                type="button"
-                onClick={() => goToChange(-1)}
-                aria-label={`${c.previousChange} (Alt+↑)`}
-                title={`${c.previousChange} (Alt+↑)`}
-                className="rounded p-0.5 hover:bg-[var(--ui-bg-hover)]"
-              >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                onClick={() => goToChange(1)}
-                aria-label={`${c.nextChange} (Alt+↓)`}
-                title={`${c.nextChange} (Alt+↓)`}
-                className="rounded p-0.5 hover:bg-[var(--ui-bg-hover)]"
-              >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-            </span>
-          )}
-        </div>
+            )}
+          </div>
+        )}
         {ready && result?.degraded && (
           <p className="text-xs text-[var(--ui-text-muted)]">{c.degraded}</p>
         )}
