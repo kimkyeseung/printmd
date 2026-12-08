@@ -46,6 +46,30 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-08',
+    title: {
+      ko: '열기 메뉴에서 폴더째 문서 가져오기',
+      en: 'Bring in a whole folder of documents from the Open menu',
+      zh: '从“打开”菜单导入整个文件夹的文档',
+      ja: '「開く」メニューからフォルダごと文書を取り込む',
+    },
+    summary: {
+      ko: '마크다운이나 한글 문서가 든 폴더를 끌어다 놓지 않고도, 열기 메뉴에서 골라 폴더 구조 그대로 사이드바 문서로 가져올 수 있습니다. 끌어다 놓기가 불편한 노트북 터치패드나 키보드로 쓰는 분께 편합니다.',
+      en: 'A folder of Markdown or Hangul documents can now be picked from the Open menu instead of dragged in, and it lands in the sidebar with its folder structure intact. Handy on a laptop touchpad, or when you work from the keyboard and dragging is awkward.',
+      zh: '装有 Markdown 或韩文文档的文件夹，现在无需拖放，在“打开”菜单中选择即可，并会按原有的文件夹结构加入侧边栏文档。在笔记本触控板上或用键盘操作、不方便拖放时更省事。',
+      ja: 'Markdown やハングル文書が入ったフォルダを、ドラッグせずに「開く」メニューから選んで、フォルダ構成のままサイドバーの文書に取り込めるようになりました。ノートパソコンのタッチパッドやキーボード操作でドラッグしにくいときに便利です。',
+    },
+    changes: [
+      c(
+        'new',
+        '폴더에서 열기: 열기 메뉴의 "폴더에서…"로 폴더를 고르면 하위 폴더까지 구조 그대로 사이드바 문서에 추가됩니다. 이미지처럼 문서가 아닌 파일과 숨김 파일은 끌어다 놓을 때처럼 건너뜁니다.',
+        'Open from folder: choose "From folder…" in the Open menu and the folder, subfolders included, is added to the sidebar documents as it is. Files that aren\'t documents, such as images, and hidden files are skipped, just as when you drag a folder in.',
+        '从文件夹打开：在“打开”菜单中选择“从文件夹…”并选好文件夹，它会连同子文件夹按原结构加入侧边栏文档。图片等非文档文件和隐藏文件会像拖放时一样被跳过。',
+        'フォルダから開く：「開く」メニューの「フォルダから…」でフォルダを選ぶと、サブフォルダも含めて構成そのままサイドバーの文書に追加されます。画像など文書以外のファイルや隠しファイルは、ドラッグしたときと同じく取り込みません。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-06',
     title: {
       ko: '문서 비교를 더 쉽게: 목록에서 바로 고르고 사이드바에서 한 번에 비교',
