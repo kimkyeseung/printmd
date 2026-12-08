@@ -59,6 +59,8 @@ const LINK_ICONS = {
   feedback: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
   // Sparkles: "what's new"
   changelog: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
+  // Three dots: the rail's "More" toggle
+  more: 'M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z',
   blog: 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z',
 } as const;
 
@@ -112,15 +114,17 @@ function FoldableLinks({
  * Links to the rest of the site. The home page is the editor alone, so this
  * is where it links out to the tool landing pages, guides and presets — for
  * visitors, and for crawlers, which is why the collapsed rail (the default,
- * and what the server renders) carries them all as icon links too. The home
- * page is the site's strongest page; without these links the landing pages
- * are reachable only through each other's footers.
+ * and what the server renders) carries them all as icon links too, folded
+ * behind a "More" button. The home page is the site's strongest page; without
+ * these links the landing pages are reachable only through each other's
+ * footers.
  */
 function SiteLinks({ collapsed }: { collapsed: boolean }) {
   const params = useParams();
   const locale = (params?.locale as string) || 'en';
   const strings = useAppStrings();
   const t = strings.sidebar;
+  const [railMoreOpen, setRailMoreOpen] = useState(false);
   const toolsOpen = useUIStore((s) => s.isSidebarToolsOpen);
   const toggleTools = useUIStore((s) => s.toggleSidebarTools);
   const linksOpen = useUIStore((s) => s.isSidebarLinksOpen);
@@ -160,20 +164,46 @@ function SiteLinks({ collapsed }: { collapsed: boolean }) {
       </Link>
     );
     return (
-      <div className="mt-auto flex flex-col items-center gap-1 pb-2">
-        <nav aria-label={t.toolsHeading} className="flex flex-col items-center gap-1">
-          {tools.map(iconLink)}
-        </nav>
-        <span className="my-1 h-px w-5 bg-[var(--ui-border)]" aria-hidden="true" />
-        <nav aria-label={t.linksHeading} className="flex flex-col items-center gap-1">
-          {main.map(iconLink)}
-        </nav>
-        <span className="my-1 h-px w-5 bg-[var(--ui-border)]" aria-hidden="true" />
+      <div className="mt-auto flex min-h-0 flex-col items-center gap-1 pb-2">
+        {/*
+          Hidden rather than removed, so the links stay in the page for
+          crawlers. The attribute sits on a wrapper with no display class of
+          its own, which would otherwise override it. On a short window the
+          list scrolls, so the button that folds it never leaves the screen.
+        */}
+        <div id="sidebar-rail-more" hidden={!railMoreOpen} className="min-h-0 overflow-y-auto scrollbar-none">
+          <div className="flex flex-col items-center gap-1">
+            <nav aria-label={t.toolsHeading} className="flex flex-col items-center gap-1">
+              {tools.map(iconLink)}
+            </nav>
+            <span className="my-1 h-px w-5 bg-[var(--ui-border)]" aria-hidden="true" />
+            <nav aria-label={t.linksHeading} className="flex flex-col items-center gap-1">
+              {main.map(iconLink)}
+            </nav>
+            <span className="my-1 h-px w-5 bg-[var(--ui-border)]" aria-hidden="true" />
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setRailMoreOpen((open) => !open)}
+          aria-expanded={railMoreOpen}
+          aria-controls="sidebar-rail-more"
+          title={t.more}
+          aria-label={t.more}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)] ${
+            railMoreOpen ? 'bg-[var(--ui-bg-hover)] text-[var(--foreground)]' : 'text-[var(--ui-text-muted)]'
+          }`}
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={LINK_ICONS.more} />
+          </svg>
+        </button>
+        <span className="my-1 h-px w-5 shrink-0 bg-[var(--ui-border)]" aria-hidden="true" />
         <Link
           href={changelogHref}
           title={`${t.changelog} · ${latestUpdate}`}
           aria-label={t.changelog}
-          className="flex h-8 w-8 items-center justify-center rounded text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={LINK_ICONS.changelog} />
@@ -182,7 +212,7 @@ function SiteLinks({ collapsed }: { collapsed: boolean }) {
         <FeedbackLink
           title={strings.shell.feedback}
           aria-label={strings.shell.feedback}
-          className="flex h-8 w-8 items-center justify-center rounded text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={LINK_ICONS.feedback} />
@@ -488,7 +518,7 @@ export function DocumentSidebar() {
       <div className="hidden md:flex h-full w-9 shrink-0 flex-col items-center border-r border-[var(--ui-border)] bg-[var(--background)] pt-1">
         <button
           onClick={toggleSidebar}
-          className="flex h-8 w-8 items-center justify-center rounded hover:bg-[var(--ui-bg-hover)]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded hover:bg-[var(--ui-bg-hover)]"
           title={text.sidebar.open}
           aria-label={text.sidebar.open}
         >
