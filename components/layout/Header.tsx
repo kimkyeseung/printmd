@@ -35,6 +35,7 @@ interface HeaderProps {
   onSaveAsClick: () => void;
   onLoadClick: () => void;
   onOpenFileClick: () => void;
+  onOpenFolderClick: () => void;
   onDownloadMd: () => void;
   onDownloadPdf: () => void;
   onShareClick: () => void;
@@ -82,6 +83,7 @@ export const Header = memo(function Header({
   onSaveAsClick,
   onLoadClick,
   onOpenFileClick,
+  onOpenFolderClick,
   onDownloadMd,
   onDownloadPdf,
   onShareClick,
@@ -242,6 +244,19 @@ export const Header = memo(function Header({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
                 </svg>
                 {t.fromFile}
+              </button>
+              <button
+                onClick={() => {
+                  onOpenFolderClick();
+                  setShowOpen(false);
+                }}
+                className="w-full px-4 py-2 text-left text-sm hover:bg-[var(--ui-bg-hover)] flex items-center gap-2"
+                role="menuitem"
+              >
+                <svg className="h-4 w-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                </svg>
+                {t.fromFolder}
               </button>
               <button
                 onClick={() => {

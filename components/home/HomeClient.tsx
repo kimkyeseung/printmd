@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState, useEffect } from 'react';
+import { useCallback, useMemo, useRef, useState, useEffect, type ChangeEvent } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useStyleStore, useUIStore, usePrintStore, useHistoryStore, useTabsStore } from '@/stores';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
-import { OPENABLE_FILE_TYPES } from '@/lib/file';
+import { OPENABLE_FILE_TYPES, treeFromFileList } from '@/lib/file';
 import { startCompare, requestSaveAsVersion, dismissPrompt, confirmCheckout } from '@/lib/history/actions';
 import { toastUnchanged } from '@/components/history/toasts';
 import { VersionViewBanner } from '@/components/history/VersionViewBanner';
@@ -14,7 +14,7 @@ import { TabBar } from '@/components/layout/TabBar';
 import { EditorPanel } from '@/components/editor/EditorPanel';
 import { PreviewPanel } from '@/components/preview/PreviewPanel';
 import dynamic from 'next/dynamic';
-import { useExtensionReceiver, useKeyboardShortcuts, useFullscreen, useEditorOrchestrator, useDragDrop, useSharedPreset, useSlideMode } from '@/hooks';
+import { useExtensionReceiver, useKeyboardShortcuts, useFullscreen, useEditorOrchestrator, useDragDrop, useFileOpener, useSharedPreset, useSlideMode } from '@/hooks';
 import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { buildDocumentShareUrl } from '@/lib/share/documentUrl';
 import { toast } from 'sonner';
@@ -153,6 +153,7 @@ const CompareView = dynamic(withChunkReload(() => import('@/components/compare/C
 
 export default function HomeClient() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
   const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
   const [isLoadDialogOpen, setIsLoadDialogOpen] = useState(false);
   const text = useAppStrings();
@@ -168,6 +169,7 @@ export default function HomeClient() {
   useSharedPreset();
   const { toggleFullscreen } = useFullscreen();
   const { isDragging } = useDragDrop();
+  const { importFolders } = useFileOpener();
   const {
     displayContent,
     sourceUrl,
@@ -305,6 +307,13 @@ export default function HomeClient() {
   }, []);
   const handleLoad = useCallback(() => setIsLoadDialogOpen(true), []);
   const handleOpenFile = useCallback(() => fileInputRef.current?.click(), []);
+  const handleOpenFolder = useCallback(() => folderInputRef.current?.click(), []);
+  const handleFolderChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    // Reset so picking the same folder again still fires a change.
+    e.target.value = '';
+    if (files.length > 0) void importFolders(Promise.resolve(treeFromFileList(files)));
+  }, [importFolders]);
   const handleDownloadPdf = useCallback(() => openPrintPreview(), [openPrintPreview]);
 
   // Toasts here go through sonner's app-wide Toaster: the `showToast` stack
@@ -471,6 +480,18 @@ export default function HomeClient() {
         onChange={handleFileChange}
         aria-label={text.shell.chooseFile}
       />
+      <input
+        ref={(el) => {
+          folderInputRef.current = el;
+          // Not in React's input props: picks a whole folder, files listed flat.
+          if (el) el.webkitdirectory = true;
+        }}
+        type="file"
+        multiple
+        className="hidden"
+        onChange={handleFolderChange}
+        aria-label={text.shell.chooseFolder}
+      />
 
       <Header
         viewMode={shownViewMode}
@@ -484,6 +505,7 @@ export default function HomeClient() {
         onSaveAsClick={handleSaveAs}
         onLoadClick={handleLoad}
         onOpenFileClick={handleOpenFile}
+        onOpenFolderClick={handleOpenFolder}
         onDownloadMd={handleDownloadMd}
         onDownloadPdf={handleDownloadPdf}
         onShareClick={handleShare}

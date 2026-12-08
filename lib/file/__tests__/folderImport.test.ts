@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { importDroppedTree, readDroppedFolders, type DroppedFolder } from '../folderImport';
+import { importDroppedTree, readDroppedFolders, treeFromFileList, type DroppedFolder } from '../folderImport';
 import type { FileInfo } from '../fileHandler';
 
 const file = (name: string, content = name) => new File([content], name);
@@ -161,5 +161,42 @@ describe('readDroppedFolders', () => {
       name: f.name, content: '', size: 0, lastModified: 0,
     }));
     expect(result).toMatchObject({ documents: 1, failed: 2 });
+  });
+});
+
+describe('treeFromFileList', () => {
+  const picked = (path: string) => {
+    const f = new File(['x'], path.split('/').pop()!);
+    Object.defineProperty(f, 'webkitRelativePath', { value: path });
+    return f;
+  };
+  const names = (folder: { name: string; folders: DroppedFolder[]; files: File[] }): unknown => ({
+    name: folder.name,
+    files: folder.files.map((f) => f.name),
+    folders: folder.folders.map(names),
+  });
+
+  it('rebuilds the folder structure from relative paths, sorted by name', () => {
+    const tree = treeFromFileList([
+      picked('docs/guide/setup10.md'),
+      picked('docs/intro.md'),
+      picked('docs/guide/setup2.md'),
+    ]);
+    expect(tree.files).toEqual([]);
+    expect(tree.unreadable).toBe(0);
+    expect(tree.folders.map(names)).toEqual([{
+      name: 'docs',
+      files: ['intro.md'],
+      folders: [{ name: 'guide', files: ['setup2.md', 'setup10.md'], folders: [] }],
+    }]);
+  });
+
+  it('leaves out hidden files and anything inside hidden folders', () => {
+    const tree = treeFromFileList([
+      picked('docs/.DS_Store'),
+      picked('docs/.git/HEAD'),
+      picked('docs/a.md'),
+    ]);
+    expect(tree.folders.map(names)).toEqual([{ name: 'docs', files: ['a.md'], folders: [] }]);
   });
 });

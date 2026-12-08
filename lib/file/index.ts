@@ -14,6 +14,7 @@ export {
 
 export {
   readDroppedFolders,
+  treeFromFileList,
   importDroppedTree,
   type DroppedFolder,
   type DroppedTree,

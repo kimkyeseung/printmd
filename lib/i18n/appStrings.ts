@@ -29,6 +29,7 @@ const en = {
   shell: {
     skipToContent: 'Skip to content',
     chooseFile: 'Choose a Markdown or Hangul (HWP/HWPX) file',
+    chooseFolder: 'Choose a folder of documents',
     feedback: 'Send feedback',
     feedbackHint: 'Bugs, ideas, anything',
     feedbackSubject: '[printmd] Feedback',
@@ -52,6 +53,7 @@ const en = {
     open: 'Open',
     openOptions: 'Open options',
     fromFile: 'From file…',
+    fromFolder: 'From folder…',
     fromSaved: 'From saved…',
     save: 'Save',
     saveOptions: 'Save options',
@@ -261,6 +263,7 @@ const ko: AppStrings = {
   shell: {
     skipToContent: '본문으로 건너뛰기',
     chooseFile: '마크다운 또는 한글(HWP·HWPX) 파일 선택',
+    chooseFolder: '문서 폴더 선택',
     feedback: '의견 보내기',
     feedbackHint: '버그, 아이디어 무엇이든',
     feedbackSubject: '[printmd] 의견',
@@ -284,6 +287,7 @@ const ko: AppStrings = {
     open: '열기',
     openOptions: '열기 옵션',
     fromFile: '파일에서…',
+    fromFolder: '폴더에서…',
     fromSaved: '저장한 문서에서…',
     save: '저장',
     saveOptions: '저장 옵션',
@@ -491,6 +495,7 @@ const zh: AppStrings = {
   shell: {
     skipToContent: '跳到正文',
     chooseFile: '选择 Markdown 或韩文（HWP/HWPX）文件',
+    chooseFolder: '选择文档文件夹',
     feedback: '发送反馈',
     feedbackHint: '问题、建议，什么都可以',
     feedbackSubject: '[printmd] 反馈',
@@ -514,6 +519,7 @@ const zh: AppStrings = {
     open: '打开',
     openOptions: '打开选项',
     fromFile: '从文件…',
+    fromFolder: '从文件夹…',
     fromSaved: '从已保存的文档…',
     save: '保存',
     saveOptions: '保存选项',
@@ -721,6 +727,7 @@ const ja: AppStrings = {
   shell: {
     skipToContent: '本文へスキップ',
     chooseFile: 'Markdown またはハングル（HWP/HWPX）ファイルを選択',
+    chooseFolder: 'ドキュメントのフォルダを選択',
     feedback: 'フィードバックを送る',
     feedbackHint: '不具合、アイデア、なんでも',
     feedbackSubject: '[printmd] フィードバック',
@@ -744,6 +751,7 @@ const ja: AppStrings = {
     open: '開く',
     openOptions: '開くオプション',
     fromFile: 'ファイルから…',
+    fromFolder: 'フォルダから…',
     fromSaved: '保存した文書から…',
     save: '保存',
     saveOptions: '保存オプション',

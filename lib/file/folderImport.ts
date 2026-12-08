@@ -94,6 +94,40 @@ export function readDroppedFolders(dataTransfer: DataTransfer | null): Promise<D
   })();
 }
 
+const byName = (a: { name: string }, b: { name: string }) =>
+  a.name.localeCompare(b.name, undefined, { numeric: true });
+
+function sortFolder(folder: { folders: DroppedFolder[]; files: File[] }): void {
+  folder.folders.sort(byName);
+  folder.files.sort(byName);
+  folder.folders.forEach(sortFolder);
+}
+
+/**
+ * Build the same tree a folder drop gives from the files of a folder picker
+ * (`<input webkitdirectory>`), which lists every file flat with its path
+ * relative to the picked folder in `webkitRelativePath`.
+ */
+export function treeFromFileList(files: Iterable<File>): DroppedTree {
+  const tree: DroppedTree = { folders: [], files: [], unreadable: 0 };
+  for (const file of files) {
+    const parts = (file.webkitRelativePath || file.name).split('/').filter(Boolean);
+    if (parts.some(isHidden)) continue;
+    let into: { folders: DroppedFolder[]; files: File[] } = tree;
+    for (const name of parts.slice(0, -1)) {
+      let folder = into.folders.find((f) => f.name === name);
+      if (!folder) {
+        folder = { name, folders: [], files: [] };
+        into.folders.push(folder);
+      }
+      into = folder;
+    }
+    into.files.push(file);
+  }
+  sortFolder(tree);
+  return tree;
+}
+
 export interface FolderImportTarget {
   createFolder: (name: string, parentId: string | null) => string;
   saveDocument: (name: string, content: string, folderId: string) => string;
