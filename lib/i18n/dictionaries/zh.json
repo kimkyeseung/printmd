@@ -12,7 +12,17 @@
   "meta": {
     "title": "printmd - Markdown 转 PDF",
     "description": "在一个地方编辑、转换和打印 Markdown。免费的在线 Markdown 编辑器，支持实时预览、多种主题，一键导出 PDF。",
-    "keywords": "markdown转pdf,md转pdf,markdown转换器,markdown pdf转换,在线markdown转pdf,免费markdown转pdf,markdown转pdf免注册,打印markdown,markdown打印,markdown编辑器,在线markdown编辑器,markdown预览,markdown所见即所得,readme转pdf,github readme转pdf,markdown pdf主题,markdown pdf模板,markdown pdf样式,markdown代码高亮,yaml front matter预览,markdown to pdf,markdown公式转pdf,mermaid转pdf,markdown脚注,markdown目录,markdown版本记录,markdown文档比较"
+    "keywords": "markdown转pdf,md转pdf,markdown转换器,markdown pdf转换,在线markdown转pdf,免费markdown转pdf,markdown转pdf免注册,打印markdown,markdown打印,markdown编辑器,在线markdown编辑器,markdown预览,markdown所见即所得,readme转pdf,github readme转pdf,markdown pdf主题,markdown pdf模板,markdown pdf样式,markdown代码高亮,yaml front matter预览,markdown to pdf,markdown公式转pdf,mermaid转pdf,markdown脚注,markdown目录,markdown版本记录,markdown文档对比",
+    "featureList": [
+      "Markdown 转 PDF",
+      "实时预览",
+      "15 种预设主题",
+      "自定义样式",
+      "GitHub 集成",
+      "Chrome 扩展",
+      "文档版本记录",
+      "两个文档或两个版本的文本对比（diff）"
+    ]
   },
   "common": {
     "startFree": "免费开始",
@@ -169,7 +179,7 @@
     "hero": {
       "title1": "Markdown 编辑器",
       "title2": "实时预览",
-      "description": "在浏览器中直接开始。内置语法高亮、主题、版本记录与文档比较，以及 PDF 导出。",
+      "description": "在浏览器中直接开始。内置语法高亮、主题、版本记录与文档对比，以及 PDF 导出。",
       "cta": "打开编辑器"
     },
     "features": {
@@ -188,8 +198,8 @@
       "dragDropDesc": "拖入文件即可立即打开",
       "history": "版本记录",
       "historyDesc": "把重要节点保留为版本，随时从旧版本继续编辑",
-      "diff": "比较文档",
-      "diffDesc": "并排查看两个文档或两个版本，突出显示改动的词"
+      "diff": "文档对比",
+      "diffDesc": "并排对比两个文档或两个版本，突出显示改动的行和词"
     },
     "shortcuts": {
       "title": "键盘快捷键",
@@ -214,7 +224,7 @@
       "customTheme": "自定义主题",
       "offline": "离线使用",
       "privacy": "隐私保护",
-      "history": "版本记录与文档比较"
+      "history": "版本记录与文档对比"
     },
     "useCases": {
       "title": "谁在用 printmd？",
@@ -239,8 +249,8 @@
       "a4": "Chrome、Firefox、Safari、Edge 等所有现代浏览器都可以使用。",
       "q5": "我的数据存在哪里？",
       "a5": "所有数据都保存在浏览器的本地存储中，不会发送到服务器，数据始终属于你。",
-      "q6": "可以回到旧版本，或比较两个文档吗？",
-      "a6": "可以。把已保存的文档保留为版本后，可以在版本记录中查看旧版本，或从该版本继续编辑。在比较标签页中并排放置两个文档或同一文档的两个版本，改动的行和词会被突出显示，无需另外的 diff 工具就能看出差别。版本记录只保存在当前浏览器中。"
+      "q6": "可以回到旧版本，或对比两个文档吗？",
+      "a6": "可以。把已保存的文档保留为版本后，可以在版本记录中查看旧版本，或从该版本继续编辑。在比较标签页中并排放置两个文档或同一文档的两个版本，改动的行和词会被突出显示，无需另外的文本对比（diff）工具就能看出差别。版本记录只保存在当前浏览器中。"
     },
     "cta": {
       "title": "现在就开始编辑",

@@ -54,16 +54,8 @@ export default async function Home({
       price: '0',
       priceCurrency: 'USD',
     },
-    featureList: [
-      'Markdown to PDF conversion',
-      'Real-time preview',
-      '15 customizable presets',
-      'Custom styling',
-      'GitHub integration',
-      'Chrome extension',
-      'Document version history',
-      'Document comparison (diff) of two documents or two versions',
-    ],
+    // In the page's own language, like the description above.
+    featureList: dict.meta.featureList,
     softwareHelp: {
       '@type': 'CreativeWork',
       url: `https://printmd.app/${locale}/guide`,

@@ -21,8 +21,8 @@ export const CJK_KEYWORDS = {
     ja: ['markdown 印刷', 'マークダウン 印刷', 'md ファイル 印刷', 'markdown 印刷ツール', 'markdown オンライン 印刷', 'readme 印刷', 'print markdown'],
   },
   markdownEditor: {
-    zh: ['markdown编辑器', '在线markdown编辑器', '免费markdown编辑器', 'md编辑器', 'markdown实时预览', 'markdown预览', '网页markdown编辑器', 'markdown写作工具', 'markdown版本记录', 'markdown文档比较', 'markdown editor'],
-    ja: ['markdown エディタ', 'マークダウン エディタ', 'オンライン markdown エディタ', '無料 markdown エディタ', 'md エディタ', 'markdown リアルタイムプレビュー', 'markdown プレビュー', 'markdown バージョン履歴', 'markdown 文書比較', 'markdown editor'],
+    zh: ['markdown编辑器', '在线markdown编辑器', '免费markdown编辑器', 'md编辑器', 'markdown实时预览', 'markdown预览', '网页markdown编辑器', 'markdown写作工具', 'markdown版本记录', 'markdown文档对比', '文本对比', '文档对比', 'markdown对比', 'markdown editor'],
+    ja: ['markdown エディタ', 'マークダウン エディタ', 'オンライン markdown エディタ', '無料 markdown エディタ', 'md エディタ', 'markdown リアルタイムプレビュー', 'markdown プレビュー', 'markdown バージョン履歴', 'markdown 差分', 'テキスト比較', '差分チェック', 'markdown 文書比較', 'markdown editor'],
   },
   hwpViewer: {
     zh: ['hwp查看器', 'hwp文件打开', 'hwp在线查看', 'hwp转pdf', 'hwpx查看器', '韩文hwp文件', 'mac打开hwp', 'hwp viewer'],
