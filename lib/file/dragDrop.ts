@@ -1,4 +1,4 @@
-import { readFile, canOpenFile, UnsupportedFileError, type FileInfo } from './fileHandler';
+import { readFile, canOpenFile, isZipFile, UnsupportedFileError, type FileInfo } from './fileHandler';
 import { readDroppedFolders, type DroppedTree } from './folderImport';
 
 export interface DragDropOptions {
@@ -10,6 +10,8 @@ export interface DragDropOptions {
   onError?: (error: Error) => void;
   /** A drop of image files only; without this, they are refused like other unsupported files. */
   onImageDrop?: (files: File[]) => void;
+  /** A dropped .zip; without this, it is refused like other unsupported files. */
+  onZipDrop?: (file: File) => void;
   /** Override the no-activity timeout (ms). Defaults to 300ms. */
   idleTimeoutMs?: number;
 }
@@ -23,7 +25,7 @@ export interface DragDropOptions {
 const DEFAULT_IDLE_TIMEOUT_MS = 300;
 
 export function createDragDropHandler(options: DragDropOptions) {
-  const { onDragEnter, onDragLeave, onDrop, onFolderDrop, onError, onImageDrop } = options;
+  const { onDragEnter, onDragLeave, onDrop, onFolderDrop, onError, onImageDrop, onZipDrop } = options;
   const idleTimeoutMs = options.idleTimeoutMs ?? DEFAULT_IDLE_TIMEOUT_MS;
 
   let dragCounter = 0;
@@ -121,6 +123,11 @@ export function createDragDropHandler(options: DragDropOptions) {
     }
 
     const file = files[0];
+
+    if (onZipDrop && isZipFile(file)) {
+      onZipDrop(file);
+      return;
+    }
 
     if (!canOpenFile(file)) {
       onError?.(new UnsupportedFileError(file.name));

@@ -21,6 +21,9 @@ const MARKDOWN_EXTENSIONS = ['.md', '.markdown', '.mdown', '.mkd', '.mkdn', '.tx
 /** Every kind of file readFile opens, for a file input's `accept`. */
 export const OPENABLE_FILE_TYPES = [...MARKDOWN_EXTENSIONS, '.hwp', '.hwpx', '.json'].join(',');
 
+/** What the editor's file picker takes: openable files, plus zips of them (see zipImport). */
+export const IMPORTABLE_FILE_TYPES = `${OPENABLE_FILE_TYPES},.zip`;
+
 export class UnsupportedFileError extends Error {
   constructor(public readonly fileName: string) {
     super(`Unsupported file: ${fileName}`);
@@ -74,6 +77,11 @@ export async function readFile(file: File): Promise<FileInfo> {
 export function isMarkdownFile(file: File): boolean {
   const fileName = file.name.toLowerCase();
   return MARKDOWN_EXTENSIONS.some((ext) => fileName.endsWith(ext));
+}
+
+/** A zip of documents and images, imported like a folder. */
+export function isZipFile(file: File): boolean {
+  return file.name.toLowerCase().endsWith('.zip');
 }
 
 export function isHwpxFile(file: File): boolean {

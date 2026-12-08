@@ -7,7 +7,7 @@ import { useAppStrings } from '@/lib/i18n/appStrings';
 
 export function useDragDrop() {
   const [isDragging, setIsDragging] = useState(false);
-  const { openFileInfo, reportFileError, importFolders } = useFileOpener();
+  const { openFile, openFileInfo, reportFileError, importFolders } = useFileOpener();
   const imageSaveFailed = useAppStrings().toast.imageSaveFailed;
 
   const dragDropHandlers = useMemo(() => createDragDropHandler({
@@ -16,8 +16,9 @@ export function useDragDrop() {
     onDrop: openFileInfo,
     onFolderDrop: (tree) => void importFolders(tree),
     onError: reportFileError,
+    onZipDrop: (file) => void openFile(file),
     onImageDrop: (files) => void insertLocalImages(files, () => toast.error(imageSaveFailed)),
-  }), [openFileInfo, reportFileError, importFolders, imageSaveFailed]);
+  }), [openFile, openFileInfo, reportFileError, importFolders, imageSaveFailed]);
 
   useEffect(() => {
     const handleDragEnter = (e: DragEvent) => dragDropHandlers.handleDragEnter(e);

@@ -3,11 +3,13 @@ export {
   isMarkdownFile,
   isHwpxFile,
   isHwpFile,
+  isZipFile,
   isSupportedFile,
   isPrintmdFile,
   canOpenFile,
   fileTitle,
   OPENABLE_FILE_TYPES,
+  IMPORTABLE_FILE_TYPES,
   UnsupportedFileError,
   type FileInfo,
 } from './fileHandler';
@@ -15,9 +17,13 @@ export {
 export {
   readDroppedFolders,
   treeFromFileList,
+  treeFromPaths,
+  filesWithDirs,
+  imageFinder,
   importDroppedTree,
   type DroppedFolder,
   type DroppedTree,
+  type PathedFile,
   type FolderImportResult,
 } from './folderImport';
 

@@ -1,4 +1,5 @@
 import { fileTitle, isSupportedFile, type FileInfo } from './fileHandler';
+import { imageTypeOf, relinkImages } from '@/lib/images/relinkImages';
 
 /** A dropped folder, with the files and subfolders inside it. */
 export interface DroppedFolder {
@@ -103,16 +104,21 @@ function sortFolder(folder: { folders: DroppedFolder[]; files: File[] }): void {
   folder.folders.forEach(sortFolder);
 }
 
+/** A file and its path inside what was picked or unzipped, e.g. `docs/guide/setup.md`. */
+export interface PathedFile {
+  path: string;
+  file: File;
+}
+
 /**
- * Build the same tree a folder drop gives from the files of a folder picker
- * (`<input webkitdirectory>`), which lists every file flat with its path
- * relative to the picked folder in `webkitRelativePath`.
+ * Build the same tree a folder drop gives from files listed flat with their
+ * paths: a folder picker's files, or a zip's entries.
  */
-export function treeFromFileList(files: Iterable<File>): DroppedTree {
+export function treeFromPaths(entries: Iterable<PathedFile>): DroppedTree {
   const tree: DroppedTree = { folders: [], files: [], unreadable: 0 };
-  for (const file of files) {
-    const parts = (file.webkitRelativePath || file.name).split('/').filter(Boolean);
-    if (parts.some(isHidden)) continue;
+  for (const { path, file } of entries) {
+    const parts = path.split('/').filter(Boolean);
+    if (parts.length === 0 || parts.some(isHidden)) continue;
     let into: { folders: DroppedFolder[]; files: File[] } = tree;
     for (const name of parts.slice(0, -1)) {
       let folder = into.folders.find((f) => f.name === name);
@@ -126,6 +132,37 @@ export function treeFromFileList(files: Iterable<File>): DroppedTree {
   }
   sortFolder(tree);
   return tree;
+}
+
+/**
+ * The tree a folder picker (`<input webkitdirectory>`) gives: every file is
+ * listed flat with its path relative to the picked folder in `webkitRelativePath`.
+ */
+export function treeFromFileList(files: Iterable<File>): DroppedTree {
+  return treeFromPaths(Array.from(files, (file) => ({ path: file.webkitRelativePath || file.name, file })));
+}
+
+/** Every file in a tree with its folder path, e.g. `docs/guide` (`''` at the top). */
+export function filesWithDirs(tree: DroppedTree): { dir: string; file: File }[] {
+  const out: { dir: string; file: File }[] = tree.files.map((file) => ({ dir: '', file }));
+  const walk = (folder: DroppedFolder, dir: string) => {
+    for (const file of folder.files) out.push({ dir, file });
+    for (const sub of folder.folders) walk(sub, `${dir}/${sub.name}`);
+  };
+  for (const folder of tree.folders) walk(folder, folder.name);
+  return out;
+}
+
+/**
+ * Look up the tree's images by path. Matching ignores case, as Windows and
+ * macOS do, so `Images/Photo.PNG` still finds `images/photo.png`.
+ */
+export function imageFinder(tree: DroppedTree): (path: string) => File | undefined {
+  const images = new Map<string, File>();
+  for (const { dir, file } of filesWithDirs(tree)) {
+    if (imageTypeOf(file.name)) images.set((dir ? `${dir}/${file.name}` : file.name).toLowerCase(), file);
+  }
+  return (path) => images.get(path.toLowerCase());
 }
 
 export interface FolderImportTarget {
@@ -156,10 +193,14 @@ export async function importDroppedTree(
   tree: DroppedTree,
   target: FolderImportTarget,
   read: (file: File) => Promise<FileInfo>,
+  /** Stores an image so documents can show it; without this, image references are left as written. */
+  saveImage?: (file: File) => Promise<{ id: string }>,
 ): Promise<FolderImportResult> {
   const result: FolderImportResult = { folders: 0, documents: 0, failed: tree.unreadable, skipped: 0 };
+  const findImage = imageFinder(tree);
+  const savedImages = new Map<string, Promise<string | null>>();
 
-  const addFiles = async (files: File[], folderId: string) => {
+  const addFiles = async (files: File[], folderId: string, dir: string) => {
     for (const file of files) {
       if (!isSupportedFile(file)) {
         result.skipped++;
@@ -167,7 +208,10 @@ export async function importDroppedTree(
       }
       try {
         const info = await read(file);
-        target.saveDocument(fileTitle(file.name), info.content, folderId);
+        const content = saveImage
+          ? await relinkImages(info.content, dir, findImage, saveImage, savedImages)
+          : info.content;
+        target.saveDocument(fileTitle(file.name), content, folderId);
         result.documents++;
       } catch {
         result.failed++;
@@ -175,19 +219,19 @@ export async function importDroppedTree(
     }
   };
 
-  const addFolder = async (folder: DroppedFolder, parentId: string | null) => {
+  const addFolder = async (folder: DroppedFolder, parentId: string | null, dir: string) => {
     if (!hasDocuments(folder)) {
       result.skipped += countFiles(folder);
       return;
     }
     const id = target.createFolder(folder.name, parentId);
     result.folders++;
-    for (const sub of folder.folders) await addFolder(sub, id);
-    await addFiles(folder.files, id);
+    for (const sub of folder.folders) await addFolder(sub, id, `${dir}/${sub.name}`);
+    await addFiles(folder.files, id, dir);
   };
 
-  for (const folder of tree.folders) await addFolder(folder, null);
-  await addFiles(tree.files, 'root');
+  for (const folder of tree.folders) await addFolder(folder, null, folder.name);
+  await addFiles(tree.files, 'root', '');
   return result;
 }
 

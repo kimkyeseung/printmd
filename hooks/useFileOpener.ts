@@ -1,7 +1,12 @@
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 import { format, useAppStrings, type AppStrings } from '@/lib/i18n/appStrings';
-import { fileTitle, importDroppedTree, readFile, UnsupportedFileError, type DroppedTree, type FileInfo } from '@/lib/file';
+import {
+  fileTitle, filesWithDirs, imageFinder, importDroppedTree, isSupportedFile, isZipFile, readFile,
+  UnsupportedFileError, type DroppedTree, type FileInfo,
+} from '@/lib/file';
+import { saveLocalImage } from '@/lib/images/localImages';
+import { relinkImages } from '@/lib/images/relinkImages';
 import type { HwpErrorCode } from '@/lib/import';
 import { useDocumentsStore, useStyleStore, useTabsStore, useUIStore } from '@/stores';
 
@@ -51,17 +56,6 @@ export function useFileOpener() {
     toast.error(errorMessage(error, text));
   }, [text]);
 
-  /** Open a file in a new tab; resolves to whether it opened. */
-  const openFile = useCallback(async (file: File): Promise<boolean> => {
-    try {
-      openFileInfo(await readFile(file));
-      return true;
-    } catch (error) {
-      reportFileError(error instanceof Error ? error : new Error(String(error)));
-      return false;
-    }
-  }, [openFileInfo, reportFileError]);
-
   /**
    * Add dropped folders to the document sidebar with their structure, then
    * open the sidebar so the new folders can be seen.
@@ -69,7 +63,7 @@ export function useFileOpener() {
   const importFolders = useCallback(async (tree: Promise<DroppedTree>) => {
     try {
       const { createFolder, saveDocument } = useDocumentsStore.getState();
-      const result = await importDroppedTree(await tree, { createFolder, saveDocument }, readFile);
+      const result = await importDroppedTree(await tree, { createFolder, saveDocument }, readFile, saveLocalImage);
       if (result.documents === 0) {
         if (result.failed > 0) {
           toast.error(format(text.toast.folderImportFailedFiles, { count: String(result.failed) }));
@@ -92,6 +86,57 @@ export function useFileOpener() {
       toast.error(text.toast.folderReadFailed);
     }
   }, [text]);
+
+  /**
+   * Open a zip of documents. One document opens in a tab, like the zip the
+   * editor downloads for a document with images; more are added to the
+   * sidebar like a dropped folder. Images in the zip come along either way.
+   */
+  const openZip = useCallback(async (file: File): Promise<boolean> => {
+    let tree: DroppedTree;
+    try {
+      // Loaded on demand so the unzipper stays out of the editor's first load.
+      const { readZip } = await import('@/lib/file/zipImport');
+      tree = await readZip(file);
+    } catch (error) {
+      console.error('Zip open error:', error);
+      const tooLarge = error instanceof Error && error.name === 'ZipTooLargeError';
+      toast.error(tooLarge ? text.toast.zipTooLarge : text.toast.zipReadFailed);
+      return false;
+    }
+
+    const documents = filesWithDirs(tree).filter(({ file: f }) => isSupportedFile(f));
+    if (documents.length === 0) {
+      toast.error(text.toast.zipNoDocuments);
+      return false;
+    }
+    if (documents.length > 1) {
+      await importFolders(Promise.resolve(tree));
+      return true;
+    }
+    const [{ dir, file: document }] = documents;
+    try {
+      const info = await readFile(document);
+      const content = await relinkImages(info.content, dir, imageFinder(tree), saveLocalImage);
+      openFileInfo({ ...info, content });
+      return true;
+    } catch (error) {
+      reportFileError(error instanceof Error ? error : new Error(String(error)));
+      return false;
+    }
+  }, [importFolders, openFileInfo, reportFileError, text]);
+
+  /** Open a file in a new tab; resolves to whether it opened. */
+  const openFile = useCallback(async (file: File): Promise<boolean> => {
+    if (isZipFile(file)) return openZip(file);
+    try {
+      openFileInfo(await readFile(file));
+      return true;
+    } catch (error) {
+      reportFileError(error instanceof Error ? error : new Error(String(error)));
+      return false;
+    }
+  }, [openFileInfo, reportFileError, openZip]);
 
   return { openFile, openFileInfo, reportFileError, importFolders };
 }

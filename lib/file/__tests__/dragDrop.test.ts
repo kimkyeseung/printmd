@@ -125,3 +125,26 @@ describe('createDragDropHandler — drag state tracking', () => {
     expect(onDragLeave).not.toHaveBeenCalled();
   });
 });
+
+describe('createDragDropHandler — zip drops', () => {
+  const dropOf = (file: File) => {
+    const e = makeEvent();
+    (e.dataTransfer as unknown as { files: File[] }).files = [file];
+    return e;
+  };
+
+  it('hands a dropped zip to onZipDrop', async () => {
+    const onZipDrop = vi.fn();
+    const onError = vi.fn();
+    const zip = new File(['x'], 'docs.zip');
+    await createDragDropHandler({ onZipDrop, onError }).handleDrop(dropOf(zip));
+    expect(onZipDrop).toHaveBeenCalledWith(zip);
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it('refuses a zip when there is no onZipDrop', async () => {
+    const onError = vi.fn();
+    await createDragDropHandler({ onError }).handleDrop(dropOf(new File(['x'], 'docs.zip')));
+    expect(onError).toHaveBeenCalledWith(expect.objectContaining({ name: 'UnsupportedFileError' }));
+  });
+});

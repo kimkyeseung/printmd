@@ -200,3 +200,30 @@ describe('treeFromFileList', () => {
     expect(tree.folders.map(names)).toEqual([{ name: 'docs', files: ['a.md'], folders: [] }]);
   });
 });
+
+describe('importDroppedTree with images', () => {
+  it('points documents at the stored copies of images in the tree', async () => {
+    const docs: DroppedFolder = {
+      name: 'docs',
+      files: [file('intro.md', '![a](images/a.png)')],
+      folders: [
+        { name: 'images', files: [file('a.png', 'png')], folders: [] },
+        { name: 'guide', files: [file('setup.md', '![a](../images/a.png)')], folders: [] },
+      ],
+    };
+    const target = fakeTarget();
+    const id = 'c'.repeat(32);
+    let saved = 0;
+    await importDroppedTree({ folders: [docs], files: [], unreadable: 0 }, target, read, async () => {
+      saved++;
+      return { id };
+    });
+    expect(target.documents.map((d) => d.content)).toEqual([
+      `![a](printmd-image:${id})`,
+      `![a](printmd-image:${id})`,
+    ]);
+    expect(saved).toBe(1);
+    // The images-only folder is still left out of the sidebar.
+    expect(target.folders.map((f) => f.name)).toEqual(['docs', 'guide']);
+  });
+});

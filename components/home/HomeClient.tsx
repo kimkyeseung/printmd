@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState, useEffect, type ChangeEvent } f
 import { useShallow } from 'zustand/react/shallow';
 import { useStyleStore, useUIStore, usePrintStore, useHistoryStore, useTabsStore } from '@/stores';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
-import { OPENABLE_FILE_TYPES, treeFromFileList } from '@/lib/file';
+import { IMPORTABLE_FILE_TYPES, treeFromFileList } from '@/lib/file';
 import { startCompare, requestSaveAsVersion, dismissPrompt, confirmCheckout } from '@/lib/history/actions';
 import { toastUnchanged } from '@/components/history/toasts';
 import { VersionViewBanner } from '@/components/history/VersionViewBanner';
@@ -475,7 +475,7 @@ export default function HomeClient() {
       <input
         ref={fileInputRef}
         type="file"
-        accept={OPENABLE_FILE_TYPES}
+        accept={IMPORTABLE_FILE_TYPES}
         className="hidden"
         onChange={handleFileChange}
         aria-label={text.shell.chooseFile}
