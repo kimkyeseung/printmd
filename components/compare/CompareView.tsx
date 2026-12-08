@@ -11,7 +11,7 @@ import { useTabsStore } from '@/stores/tabsStore';
 import { useUIStore } from '@/stores/uiStore';
 import type { CompareMode, CompareOptions, CompareSource, CompareTabState } from '@/types/history';
 import { DiffStatsText } from '@/components/history/DiffStatsText';
-import { orderSides } from '@/lib/history/actions';
+import { closeCompare, orderSides } from '@/lib/history/actions';
 import { ComparePicker } from './ComparePicker';
 import { SplitDiffRows, UnifiedDiffRows, type DiffItem } from './DiffRows';
 import { SourcePicker } from './SourcePicker';
@@ -215,6 +215,18 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
     <div className="flex h-full w-full flex-col" data-testid="compare-view">
       <div className="flex flex-col gap-2 border-b border-[var(--ui-border)] px-3 py-2">
         <div className="flex flex-wrap items-center gap-2">
+          {/* The tab bar, with its close buttons, is there only on wide screens. */}
+          <button
+            type="button"
+            onClick={() => closeCompare(tabId)}
+            aria-label={c.close}
+            title={c.close}
+            className="-ml-1 rounded p-1 text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)] md:hidden"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
           <SourcePicker label={c.before} source={compare.left} onChange={(s) => setSide('left', s)} />
           <button
             type="button"

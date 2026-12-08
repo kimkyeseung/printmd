@@ -18,6 +18,9 @@ export interface FileInfo {
 
 const MARKDOWN_EXTENSIONS = ['.md', '.markdown', '.mdown', '.mkd', '.mkdn', '.txt'];
 
+/** Every kind of file readFile opens, for a file input's `accept`. */
+export const OPENABLE_FILE_TYPES = [...MARKDOWN_EXTENSIONS, '.hwp', '.hwpx', '.json'].join(',');
+
 export class UnsupportedFileError extends Error {
   constructor(public readonly fileName: string) {
     super(`Unsupported file: ${fileName}`);

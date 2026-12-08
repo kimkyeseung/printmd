@@ -9,11 +9,13 @@ import { resetHistoryDbForTests } from '../db';
 import { countVersions, getVersionContent, listVersions } from '../versions';
 import {
   afterSave,
+  closeCompare,
   confirmCheckout,
   createFirstVersion,
   deleteDocumentWithHistory,
   dismissPrompt,
   fillCompareSide,
+  fillCompareSideWithText,
   keepVersionFromPrompt,
   openCompare,
   orderSides,
@@ -324,5 +326,34 @@ describe('picking what to compare', () => {
     const id = openCompare(working, null);
     fillCompareSide(id, saved);
     expect(compareOf(id)).toMatchObject({ left: saved, right: working });
+  });
+
+  it('compares with pasted text in a tab of its own, keeping the comparison in front', async () => {
+    const { tabId } = await openDocument('one\n');
+    const id = startCompare();
+    expect(fillCompareSideWithText(id, { content: 'two\n', title: 'Pasted', unsaved: true })).toBe(true);
+
+    const { tabs, activeTabId } = useTabsStore.getState();
+    const pasted = tabs.find((t) => t.title === 'Pasted')!;
+    expect(pasted).toMatchObject({ content: 'two\n', isDirty: true, documentId: null });
+    expect(activeTabId).toBe(id);
+    expect(compareOf(id)).toMatchObject({ left: { tabId }, right: { kind: 'working', tabId: pasted.id } });
+
+    // Both sides are chosen: nothing more goes in, and no tab is added.
+    expect(fillCompareSideWithText(id, { content: 'three\n', title: 'More' })).toBe(false);
+    expect(useTabsStore.getState().tabs).toHaveLength(3);
+  });
+
+  it('goes back to the tab it started from when closed', async () => {
+    const { tabId } = await openDocument('one\n');
+    useTabsStore.getState().addTab({ content: 'other\n' });
+    useTabsStore.getState().setActiveTab(tabId);
+    const id = startCompare();
+
+    closeCompare(id);
+    const { tabs, activeTabId } = useTabsStore.getState();
+    expect(tabs.some((t) => t.compare)).toBe(false);
+    // Not the tab next to it, which is the other one.
+    expect(activeTabId).toBe(tabId);
   });
 });
