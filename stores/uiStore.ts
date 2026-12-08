@@ -41,9 +41,9 @@ export interface UIState {
   isOutlineCollapsed: boolean;
   /** Card offset from the preview's top-right corner, in px. */
   outlinePosition: { top: number; right: number };
-  /** The "Tools" link list in the expanded document sidebar. */
+  /** The "Tools" link list in the expanded document sidebar; folded until opened. */
   isSidebarToolsOpen: boolean;
-  /** The "Learn more" link list in the expanded document sidebar. */
+  /** The "Learn more" link list in the expanded document sidebar; folded until opened. */
   isSidebarLinksOpen: boolean;
   /** Version history panel, in the style panel's place; the two are never open together. */
   isHistoryPanelOpen: boolean;
@@ -96,8 +96,8 @@ const initialState: UIState = {
   isOutlineOpen: false,
   isOutlineCollapsed: false,
   outlinePosition: { top: 16, right: 24 },
-  isSidebarToolsOpen: true,
-  isSidebarLinksOpen: true,
+  isSidebarToolsOpen: false,
+  isSidebarLinksOpen: false,
   isHistoryPanelOpen: false,
   saveVersionPrompt: 'ask',
   compareDefaults: { mode: 'split', options: DEFAULT_COMPARE_OPTIONS },
