@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
 import {
+  closeCompare,
   currentSource,
   deleteDocumentWithHistory,
   fillCompareSide,
@@ -617,7 +618,7 @@ export function DocumentSidebar() {
               <CompareIcon className="h-3.5 w-3.5 shrink-0 text-blue-500" />
               <span className="min-w-0 flex-1">{historyText.compare.sidebarPick}</span>
               <button
-                onClick={() => removeTab(pickingCompareId)}
+                onClick={() => closeCompare(pickingCompareId)}
                 className="shrink-0 rounded px-1.5 py-0.5 text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
               >
                 {historyText.compare.cancel}

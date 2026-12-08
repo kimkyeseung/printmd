@@ -27,8 +27,8 @@ export async function generateMetadata({
     title: `${t.title} - ${t.subtitle}`,
     description: t.hero.description,
     keywords: locale === 'zh' ? CJK_KEYWORDS.markdownEditor.zh : locale === 'ja' ? CJK_KEYWORDS.markdownEditor.ja : locale === 'ko'
-      ? ['마크다운 편집기', '마크다운 에디터', 'markdown editor', '온라인 마크다운 편집기', '무료 마크다운 편집기', '웹 마크다운 편집기', '마크다운 편집', '마크다운 작성', '마크다운 편집 도구', '마크다운 뷰어', '마크다운 미리보기', '마크다운 실시간 편집', '마크다운 라이브 프리뷰', 'md 편집기', 'md 에디터', '마크다운 버전 기록', '마크다운 문서 비교']
-      : ['markdown editor', 'online markdown editor', 'md editor', 'free markdown editor', 'markdown editing', 'edit markdown online', 'web markdown editor', 'markdown editor online free', 'markdown live preview', 'markdown writing tool', 'markdown viewer', 'markdown preview editor', 'best free markdown editor', 'browser markdown editor', 'markdown editor no signup', 'markdown version history', 'compare markdown files'],
+      ? ['마크다운 편집기', '마크다운 에디터', 'markdown editor', '온라인 마크다운 편집기', '무료 마크다운 편집기', '웹 마크다운 편집기', '마크다운 편집', '마크다운 작성', '마크다운 편집 도구', '마크다운 뷰어', '마크다운 미리보기', '마크다운 실시간 편집', '마크다운 라이브 프리뷰', 'md 편집기', 'md 에디터', '마크다운 버전 기록', '마크다운 문서 비교', '텍스트 비교', '두 문서 비교', '마크다운 diff']
+      : ['markdown editor', 'online markdown editor', 'md editor', 'free markdown editor', 'markdown editing', 'edit markdown online', 'web markdown editor', 'markdown editor online free', 'markdown live preview', 'markdown writing tool', 'markdown viewer', 'markdown preview editor', 'best free markdown editor', 'browser markdown editor', 'markdown editor no signup', 'markdown version history', 'compare markdown files', 'markdown diff', 'compare text', 'compare two documents'],
   });
 }
 

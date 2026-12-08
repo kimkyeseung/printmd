@@ -28,7 +28,7 @@ This article provides an honest comparison to help you choose the right tool for
 | Visual formatting        | Minimal in source                 | Full WYSIWYG                     |
 | Templates and styles     | Via CSS or conversion tools       | Built-in templates and themes    |
 | Table of contents        | Manual or tool-generated          | Automatic                        |
-| Track changes            | Via Git or diff tools             | Built-in                         |
+| Track changes            | Git, diff tools, or [printmd's built-in diff](https://printmd.app/en/markdown-editor) | Built-in |
 | Export options            | HTML, PDF, DOCX, EPUB, etc.      | PDF, HTML, plain text, etc.      |
 | Math equations            | LaTeX syntax                      | Built-in equation editor         |
 | Offline access           | Always (plain text)               | Always (desktop app)             |

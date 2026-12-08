@@ -12,7 +12,17 @@
   "meta": {
     "title": "printmd - Markdown to PDF",
     "description": "Edit, convert, and print Markdown in one place. Free online markdown editor with live preview, themes, and instant PDF export.",
-    "keywords": "markdown to pdf,md to pdf,markdown converter,markdown pdf converter,convert markdown to pdf,free markdown to pdf converter,online markdown to pdf converter,markdown to pdf no signup,print markdown,markdown print to pdf,markdown editor,online markdown editor,markdown preview,markdown WYSIWYG editor,markdown inline editing,readme to pdf,github readme to pdf,markdown pdf theme,markdown pdf template,custom markdown pdf style,meta prompt,meta prompt to pdf,prompt markdown to pdf,prompter,SKILL.md viewer,yaml front matter preview,markdown syntax highlighting,markdown code theme,markdown math to pdf,mermaid markdown to pdf,markdown footnotes,markdown table of contents,github alerts markdown,markdown version history,compare markdown files"
+    "keywords": "markdown to pdf,md to pdf,markdown converter,markdown pdf converter,convert markdown to pdf,free markdown to pdf converter,online markdown to pdf converter,markdown to pdf no signup,print markdown,markdown print to pdf,markdown editor,online markdown editor,markdown preview,markdown WYSIWYG editor,markdown inline editing,readme to pdf,github readme to pdf,markdown pdf theme,markdown pdf template,custom markdown pdf style,meta prompt,meta prompt to pdf,prompt markdown to pdf,prompter,SKILL.md viewer,yaml front matter preview,markdown syntax highlighting,markdown code theme,markdown math to pdf,mermaid markdown to pdf,markdown footnotes,markdown table of contents,github alerts markdown,markdown version history,compare markdown files",
+    "featureList": [
+      "Markdown to PDF conversion",
+      "Real-time preview",
+      "15 customizable presets",
+      "Custom styling",
+      "GitHub integration",
+      "Chrome extension",
+      "Document version history",
+      "Document comparison (diff) of two documents or two versions"
+    ]
   },
   "common": {
     "startFree": "Start for Free",
@@ -189,7 +199,7 @@
       "history": "Version history",
       "historyDesc": "Keep the moments that matter as versions and continue from any earlier one",
       "diff": "Compare documents",
-      "diffDesc": "Two documents or two versions side by side, with changed words highlighted"
+      "diffDesc": "A built-in diff: two documents or two versions side by side, with changed lines and words highlighted"
     },
     "shortcuts": {
       "title": "Keyboard Shortcuts",
@@ -240,7 +250,7 @@
       "q5": "Where is my data stored?",
       "a5": "All data is stored in your browser's local storage. Nothing is sent to a server, keeping your data private.",
       "q6": "Can I go back to an earlier version or compare two documents?",
-      "a6": "Yes. Keep a saved document as versions, then open an earlier version from the version history or continue writing from it. Put two documents, or two versions of one, side by side in a comparison tab and the changed lines and words are highlighted, so you can see what changed without a separate diff tool. Version history is stored only in this browser."
+      "a6": "Yes. Keep a saved document as versions, then open an earlier version from the version history or continue writing from it. Put two documents, or two versions of one, side by side in a comparison tab and the changed lines and words are highlighted, so you can see what changed without a separate diff checker. Version history is stored only in this browser."
     },
     "cta": {
       "title": "Start Editing Now",

@@ -434,6 +434,39 @@ export function startCompare(): string {
   return openCompare(anchor, null);
 }
 
+/**
+ * Compare with text from outside the documents, a file or pasted text: it
+ * opens in a tab of its own, behind the comparison, and goes on the empty
+ * side. Returns false when no side is waiting.
+ */
+export function fillCompareSideWithText(
+  compareTabId: string,
+  text: { content: string; title: string; unsaved?: boolean },
+): boolean {
+  const tabs = useTabsStore.getState();
+  if (!isPickingSide(tabs.tabs.find((t) => t.id === compareTabId)?.compare)) return false;
+  const tabId = tabs.addTab(text);
+  // addTab brings the new tab to the front; the comparison stays there.
+  tabs.setActiveTab(compareTabId);
+  return fillCompareSide(compareTabId, workingSource(tabId));
+}
+
+/**
+ * Close a comparison and go back to a tab it compared, the left one first
+ * (where it started from), rather than whichever tab is next to it: on narrow
+ * screens there's no tab bar to go anywhere else.
+ */
+export function closeCompare(tabId: string): void {
+  const tabs = useTabsStore.getState();
+  const compare = tabs.tabs.find((t) => t.id === tabId)?.compare;
+  if (!compare) return;
+  const back = [compare.left, compare.right].find(
+    (source) => source?.kind === 'working' && tabs.tabs.some((t) => t.id === source.tabId),
+  );
+  tabs.removeTab(tabId);
+  if (back?.kind === 'working') tabs.setActiveTab(back.tabId);
+}
+
 /** Compare a version (before) with the document now (after). */
 export function compareWithCurrent(documentId: string, versionId: string): string {
   return openCompare({ kind: 'version', documentId, versionId }, currentSource(documentId));

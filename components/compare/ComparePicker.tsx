@@ -13,6 +13,7 @@ import { useHistoryStore } from '@/stores/historyStore';
 import { useTabsStore } from '@/stores/tabsStore';
 import { useUIStore } from '@/stores/uiStore';
 import type { CompareSource, CompareTabState } from '@/types/history';
+import { OutsideSources } from './OutsideSources';
 import { useSourceName } from './useCompareTitle';
 
 interface Choice {
@@ -132,6 +133,8 @@ export function ComparePicker({ tabId, compare }: { tabId: string; compare: Comp
     { title: c.openTabs, choices: openChoices.filter(matches) },
     { title: c.savedDocuments, choices: savedChoices.filter(matches) },
   ].filter((s) => s.choices.length > 0);
+  // Nothing open or saved to choose from: only a file or pasted text is left.
+  const nothingToPick = sections.length === 0 && !needle;
 
   const pick = (source: CompareSource) => fillCompareSide(tabId, source);
   const clearAnchor = () =>
@@ -156,9 +159,15 @@ export function ComparePicker({ tabId, compare }: { tabId: string; compare: Comp
         </div>
       )}
       <p className="mt-2 text-sm text-[var(--ui-text-muted)]">
-        {anchor ? c.pickOtherHint : c.pickTwoHint}
-        {/* The sidebar is there only on wide screens, and only when open. */}
-        {isSidebarOpen && <span className="hidden md:inline"> {c.sidebarHint}</span>}
+        {nothingToPick ? (
+          c.noDocuments
+        ) : (
+          <>
+            {anchor ? c.pickOtherHint : c.pickTwoHint}
+            {/* The sidebar is there only on wide screens, and only when open. */}
+            {isSidebarOpen && <span className="hidden md:inline"> {c.sidebarHint}</span>}
+          </>
+        )}
       </p>
 
       {showSearch && (
@@ -178,8 +187,8 @@ export function ComparePicker({ tabId, compare }: { tabId: string; compare: Comp
         />
       )}
 
-      {sections.length === 0 ? (
-        <p className="mt-8 text-center text-sm text-[var(--ui-text-muted)]">{needle ? c.noMatches : c.noDocuments}</p>
+      {sections.length === 0 && needle ? (
+        <p className="mt-8 text-center text-sm text-[var(--ui-text-muted)]">{c.noMatches}</p>
       ) : (
         sections.map((section) => (
           <section key={section.title} className="mt-6">
@@ -211,6 +220,8 @@ export function ComparePicker({ tabId, compare }: { tabId: string; compare: Comp
           </section>
         ))
       )}
+
+      <OutsideSources tabId={tabId} />
     </div>
   );
 }

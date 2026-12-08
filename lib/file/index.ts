@@ -7,6 +7,7 @@ export {
   isPrintmdFile,
   canOpenFile,
   fileTitle,
+  OPENABLE_FILE_TYPES,
   UnsupportedFileError,
   type FileInfo,
 } from './fileHandler';

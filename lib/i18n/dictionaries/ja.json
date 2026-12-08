@@ -12,7 +12,17 @@
   "meta": {
     "title": "printmd - Markdown を PDF に",
     "description": "Markdown の編集・変換・印刷をひとつの場所で。リアルタイムプレビューとテーマを備え、すぐに PDF に書き出せる無料のオンライン Markdown エディタです。",
-    "keywords": "markdown pdf 変換,md pdf 変換,markdown 変換,markdown pdf 変換 オンライン,markdown pdf 無料,markdown pdf 登録不要,markdown 印刷,markdown エディタ,オンライン markdown エディタ,markdown プレビュー,markdown WYSIWYG,readme pdf,github readme pdf,markdown pdf テーマ,markdown pdf テンプレート,markdown pdf スタイル,markdown シンタックスハイライト,yaml front matter プレビュー,markdown to pdf,markdown 数式 pdf,mermaid pdf 変換,markdown 脚注,markdown 目次,markdown バージョン履歴,markdown 文書 比較"
+    "keywords": "markdown pdf 変換,md pdf 変換,markdown 変換,markdown pdf 変換 オンライン,markdown pdf 無料,markdown pdf 登録不要,markdown 印刷,markdown エディタ,オンライン markdown エディタ,markdown プレビュー,markdown WYSIWYG,readme pdf,github readme pdf,markdown pdf テーマ,markdown pdf テンプレート,markdown pdf スタイル,markdown シンタックスハイライト,yaml front matter プレビュー,markdown to pdf,markdown 数式 pdf,mermaid pdf 変換,markdown 脚注,markdown 目次,markdown バージョン履歴,markdown 差分,markdown 文書比較",
+    "featureList": [
+      "Markdown の PDF 変換",
+      "リアルタイムプレビュー",
+      "15 種類のプリセット",
+      "スタイルのカスタマイズ",
+      "GitHub 連携",
+      "Chrome 拡張機能",
+      "文書のバージョン履歴",
+      "2つの文書や2つのバージョンの差分比較（diff）"
+    ]
   },
   "common": {
     "startFree": "無料ではじめる",
@@ -169,7 +179,7 @@
     "hero": {
       "title1": "Markdown エディタ",
       "title2": "リアルタイムプレビュー",
-      "description": "ブラウザですぐに使えます。シンタックスハイライト、テーマ、バージョン履歴と文書の比較、PDF 出力も搭載。",
+      "description": "ブラウザですぐに使えます。シンタックスハイライト、テーマ、バージョン履歴と差分比較、PDF 出力も搭載。",
       "cta": "エディタを開く"
     },
     "features": {
@@ -188,8 +198,8 @@
       "dragDropDesc": "ファイルをドロップするだけですぐ開けます",
       "history": "バージョン履歴",
       "historyDesc": "大事な時点をバージョンとして残し、いつでも以前のバージョンから続けて書ける",
-      "diff": "文書の比較",
-      "diffDesc": "2つの文書や2つのバージョンを並べて、変わった単語まで強調"
+      "diff": "文書の差分比較",
+      "diffDesc": "2つの文書や2つのバージョンを並べて差分を表示。変わった行と単語まで強調"
     },
     "shortcuts": {
       "title": "キーボードショートカット",
@@ -214,7 +224,7 @@
       "customTheme": "カスタムテーマ",
       "offline": "オフライン利用",
       "privacy": "プライバシー",
-      "history": "バージョン履歴・文書の比較"
+      "history": "バージョン履歴・差分比較"
     },
     "useCases": {
       "title": "printmd はこんな方に",
@@ -239,8 +249,8 @@
       "a4": "Chrome、Firefox、Safari、Edge など、最新のブラウザならどれでも使えます。",
       "q5": "データはどこに保存されますか？",
       "a5": "データはすべてブラウザのローカルストレージに保存されます。サーバーには何も送信されないので、データはあなたの手元に残ります。",
-      "q6": "以前のバージョンに戻ったり、2つの文書を比較したりできますか？",
-      "a6": "はい。保存した文書をバージョンとして残しておけば、バージョン履歴から以前のバージョンを見返したり、そこから続けて書いたりできます。2つの文書、または1つの文書の2つのバージョンを比較タブで並べると、変わった行と単語が強調されるので、別の diff ツールを使わなくても違いをすぐに確認できます。バージョン履歴はこのブラウザの中にだけ保存されます。"
+      "q6": "以前のバージョンに戻ったり、2つの文書の差分を確認したりできますか？",
+      "a6": "はい。保存した文書をバージョンとして残しておけば、バージョン履歴から以前のバージョンを見返したり、そこから続けて書いたりできます。2つの文書、または1つの文書の2つのバージョンを比較タブで並べると、変わった行と単語が強調されるので、別の差分ツール（diff）を使わなくても違いをすぐに確認できます。バージョン履歴はこのブラウザの中にだけ保存されます。"
     },
     "cta": {
       "title": "今すぐ編集をはじめる",
