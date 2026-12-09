@@ -48,16 +48,16 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-09',
     title: {
-      ko: 'VS Code 확장, 크롬 확장 프로그램의 Notion 작업 공간 지원, GitHub README 열기 수정',
-      en: 'A VS Code extension, Notion workspace pages in the Chrome extension, and a GitHub README fix',
-      zh: 'VS Code 扩展、Chrome 扩展支持 Notion 工作区页面，并修复 GitHub README 打开问题',
-      ja: 'VS Code 拡張機能、Chrome 拡張機能の Notion ワークスペース対応、GitHub README を開く問題の修正',
+      ko: 'VS Code 확장·Claude Code 플러그인 추가, 크롬 확장 프로그램의 Notion 작업 공간 지원',
+      en: 'A VS Code extension and a Claude Code plugin, plus Notion workspace pages in the Chrome extension',
+      zh: '新增 VS Code 扩展和 Claude Code 插件，Chrome 扩展支持 Notion 工作区页面',
+      ja: 'VS Code 拡張機能と Claude Code プラグインを追加、Chrome 拡張機能が Notion ワークスペースに対応',
     },
     summary: {
-      ko: 'VS Code에서 쓰던 마크다운을 버튼 하나로 printmd에서 열 수 있고, 크롬 확장 프로그램은 이제 Notion 작업 공간 페이지에서도 제목·목록·할 일·표·코드를 마크다운 서식 그대로 가져옵니다. 편집기나 Notion에서 쓴 README, 회의록, 기획서를 따로 옮기지 않고 스타일을 입혀 PDF로 만들 수 있습니다. GitHub 저장소 첫 화면에서 README가 열리지 않던 문제도 고쳤습니다.',
-      en: 'Markdown you write in VS Code now opens in printmd with one button, and the Chrome extension brings Notion workspace pages in with their headings, lists, to-dos, tables and code intact. READMEs, meeting notes and plans written in your editor or in Notion can be styled and saved as PDFs without copying them over. Opening a README from a GitHub repository\'s front page works again too.',
-      zh: '在 VS Code 中编写的 Markdown 只需一个按钮即可在 printmd 中打开；Chrome 扩展现在也能把 Notion 工作区页面连同标题、列表、待办、表格和代码一起带入。在编辑器或 Notion 中写的 README、会议记录和策划文档，无需另行复制即可设置样式并保存为 PDF。同时修复了在 GitHub 仓库首页无法打开 README 的问题。',
-      ja: 'VS Code で書いた Markdown をボタン1つで printmd で開けるようになり、Chrome 拡張機能は Notion ワークスペースのページも見出し・リスト・ToDo・表・コードの書式のまま取り込めます。エディターや Notion で書いた README、議事録、企画書を移し替えずに、スタイルを整えて PDF にできます。GitHub リポジトリのトップページで README が開かなかった問題も修正しました。',
+      ko: 'VS Code에서 쓰던 마크다운은 버튼 하나로, Claude Code에서는 /printmd 명령이나 "PDF로 만들어줘" 한마디로 printmd에서 열 수 있습니다. 크롬 확장 프로그램은 이제 Notion 작업 공간 페이지도 제목·목록·할 일·표·코드 서식 그대로 가져옵니다. 편집기나 Notion에서 쓴 README, 회의록, 기획서를 따로 옮기지 않고 스타일을 입혀 PDF로 만들 수 있습니다. GitHub 저장소 첫 화면에서 README가 열리지 않던 문제도 고쳤습니다.',
+      en: 'Markdown you write in VS Code opens in printmd with one button, and in Claude Code with the /printmd command or by asking for a PDF. The Chrome extension now brings Notion workspace pages in with their headings, lists, to-dos, tables and code intact. READMEs, meeting notes and plans written in your editor or in Notion can be styled and saved as PDFs without copying them over. Opening a README from a GitHub repository\'s front page works again too.',
+      zh: '在 VS Code 中编写的 Markdown 只需一个按钮即可在 printmd 中打开；在 Claude Code 中可以用 /printmd 命令，或直接让 Claude“做成 PDF”。Chrome 扩展现在也能把 Notion 工作区页面连同标题、列表、待办、表格和代码一起带入。在编辑器或 Notion 中写的 README、会议记录和策划文档，无需另行复制即可设置样式并保存为 PDF。同时修复了在 GitHub 仓库首页无法打开 README 的问题。',
+      ja: 'VS Code で書いた Markdown はボタン1つで、Claude Code では /printmd コマンドや「PDF にして」と頼むだけで printmd で開けます。Chrome 拡張機能は Notion ワークスペースのページも見出し・リスト・ToDo・表・コードの書式のまま取り込めるようになりました。エディターや Notion で書いた README、議事録、企画書を移し替えずに、スタイルを整えて PDF にできます。GitHub リポジトリのトップページで README が開かなかった問題も修正しました。',
     },
     changes: [
       c(
@@ -66,6 +66,13 @@ export const CHANGELOG: ChangelogEntry[] = [
         'VS Code extension: with a Markdown file open, use the "Open in printmd" button above the editor, the Explorer right-click menu or the Command Palette to open the document in a new printmd tab. Unsaved changes come along; a document too large for a link is copied to the clipboard so you can paste it into printmd.',
         'VS Code 扩展：打开 Markdown 文件后，通过编辑器上方的“Open in printmd”按钮、资源管理器右键菜单或命令面板，即可在 printmd 的新标签页中打开文档。未保存的内容也会一并带过去；太大而无法放进链接的文档会复制到剪贴板，可粘贴到 printmd 中。',
         'VS Code 拡張機能：Markdown ファイルを開いた状態で、エディター上部の「Open in printmd」ボタン、エクスプローラーの右クリックメニュー、コマンドパレットから文書を printmd の新しいタブで開けます。未保存の内容もそのまま渡され、リンクに収まらない大きな文書はクリップボードにコピーされるので printmd に貼り付けられます。',
+      ),
+      c(
+        'new',
+        'Claude Code 플러그인: /printmd 파일.md로 마크다운 파일을 printmd 새 탭에서 엽니다. "이 문서 PDF로 만들어줘"라고 부탁하면 Claude가 문서를 준비해 printmd를 엽니다. 링크에 담기에 너무 큰 문서는 클립보드에 복사합니다. /plugin marketplace add kimkyeseung/printmd로 설치합니다.',
+        'Claude Code plugin: /printmd notes.md opens a Markdown file in a new printmd tab. Ask "make a PDF of this document" and Claude prepares the file and opens printmd. A document too large for a link is copied to the clipboard. Install it with /plugin marketplace add kimkyeseung/printmd.',
+        'Claude Code 插件：使用 /printmd notes.md 即可在 printmd 的新标签页中打开 Markdown 文件。让 Claude“把这个文档做成 PDF”，它会准备好文档并打开 printmd。太大而无法放进链接的文档会复制到剪贴板。通过 /plugin marketplace add kimkyeseung/printmd 安装。',
+        'Claude Code プラグイン：/printmd notes.md で Markdown ファイルを printmd の新しいタブで開けます。「この文書を PDF にして」と頼めば、Claude が文書を用意して printmd を開きます。リンクに収まらない大きな文書はクリップボードにコピーされます。/plugin marketplace add kimkyeseung/printmd でインストールします。',
       ),
       c(
         'improved',

@@ -1,0 +1,13 @@
+{
+  "name": "printmd",
+  "version": "0.1.0",
+  "description": "Open a Markdown file in printmd (printmd.app) to style it and export a PDF.",
+  "author": {
+    "name": "kimkyeseung",
+    "url": "https://github.com/kimkyeseung"
+  },
+  "homepage": "https://printmd.app",
+  "repository": "https://github.com/kimkyeseung/printmd",
+  "license": "MIT",
+  "keywords": ["markdown", "pdf", "print", "printmd"]
+}
