@@ -1,0 +1,8 @@
+{
+  "Could not read the file: {0}": "파일을 읽지 못했습니다: {0}",
+  "Open a Markdown file first.": "먼저 마크다운 파일을 여세요.",
+  "This document is empty.": "문서가 비어 있습니다.",
+  "The document is too large for a link, so it was copied to the clipboard. Paste it into printmd.": "문서가 커서 클립보드에 복사했습니다. printmd에 붙여넣으세요.",
+  "Don't show again": "다시 보지 않기",
+  "Images stored as local files are not sent to printmd. Use image URLs, or add the images in printmd.": "로컬 파일로 된 이미지는 printmd로 전달되지 않습니다. 이미지 URL을 쓰거나 printmd에서 이미지를 추가하세요."
+}

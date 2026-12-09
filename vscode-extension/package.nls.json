@@ -1,0 +1,6 @@
+{
+  "displayName": "printmd — Markdown to PDF",
+  "description": "Open the Markdown file you are editing in printmd to style it and export a PDF.",
+  "command.openInPrintmd": "Open in printmd",
+  "config.url": "Address of the printmd app that documents open in. Change it to `http://localhost:3000` to use a local development server."
+}

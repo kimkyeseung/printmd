@@ -1,0 +1,6 @@
+{
+  "displayName": "printmd — 마크다운을 PDF로",
+  "description": "편집 중인 마크다운 파일을 printmd에서 열어 스타일을 입히고 PDF로 내보냅니다.",
+  "command.openInPrintmd": "printmd에서 열기",
+  "config.url": "문서를 열 printmd 앱 주소입니다. 로컬 개발 서버를 쓰려면 `http://localhost:3000`으로 바꾸세요."
+}
