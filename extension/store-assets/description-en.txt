@@ -1,40 +1,48 @@
 printmd - Markdown to PDF
 
-The official browser extension for https://printmd.app — open markdown files directly in printmd's editor for styling and PDF export. Works on GitHub, GitLab, Bitbucket, npm, PyPI, and Notion.
+Open a GitHub README, a Notion page or an npm package's docs in printmd with one click, style it the way you like, and save it as a clean PDF.
+
+The official extension for https://printmd.app. Free, no sign-up.
+
+🆕 NEW IN 1.4.0
+• Notion workspace pages: the button now appears on Notion pages you're signed in to. Headings, bulleted and numbered lists, to-dos with their checked state, quotes, code, tables, bold, italics and links come in as Markdown.
+• Fixed READMEs not opening from a GitHub repository's front page when its default branch isn't main.
 
 🚀 HOW IT WORKS
-1. Visit a markdown file, README, or documentation page
-2. Click the "Open in printmd" button (or right-click → "Edit in printmd")
-3. The file opens in printmd.app where you can choose themes and customize styles
-4. Export to PDF or print directly
-
-✨ FEATURES
-• One-click button on markdown files, READMEs, and package pages
-• Right-click context menu on all supported sites
-• Keyboard shortcut (Ctrl+Shift+P / Cmd+Shift+P)
-• 5 beautiful preset themes (Default, Dark, Document, Blog, Minimal)
-• Custom styling: fonts, colors, margins, line-height
-• Print-optimized output with page breaks
-• No account required - works instantly
-
-🔒 PRIVACY FIRST
-• No data sent to external servers
-• All processing happens in your browser
-• We don't track your browsing history
-• Minimal permissions required
+1. Open a Markdown file, a README, a Notion page or another supported page.
+2. Click "Open in printmd". You can also right-click → "Edit in printmd" or press Ctrl+Shift+P (Cmd+Shift+P on Mac).
+3. printmd.app opens in a new tab with your document. Pick a preset and fine-tune fonts, colors and margins.
+4. Save as PDF or print.
 
 📄 SUPPORTED SITES
-• GitHub - markdown files, READMEs, Issues, Pull Requests, Gists
-• GitLab - markdown files, READMEs, Issues, Merge Requests
-• Bitbucket - markdown files, READMEs, Pull Requests
-• npm - package README pages
-• PyPI - project description pages
-• Notion - public pages
+• GitHub - Markdown files, READMEs, Issues, Pull Requests, Gists
+• GitLab - Markdown files, READMEs, Issues, Merge Requests
+• Bitbucket - Markdown files, READMEs, Pull Requests
+• npm - package READMEs
+• PyPI - project descriptions
+• Notion - workspace pages and published (notion.site) pages
 
-💡 PERFECT FOR
-• Developers exporting documentation
-• Job seekers printing markdown resumes
-• Students converting notes to PDF
-• Anyone who needs beautiful markdown output
+✨ WHAT YOU CAN DO IN PRINTMD
+• Switch between 15 style presets in one click
+• Adjust fonts, colors, margins and line height to make your own style
+• Edit with a live preview
+• Syntax-highlighted code blocks, tables, checklists, math and Mermaid diagrams
+• Print-ready output with page breaks, and PDF export
 
-🌐 You can also use https://printmd.app directly — drag and drop any markdown file, no extension needed.
+🔒 PRIVACY
+• The extension only reads the document on the page where you click the button and hands it to a printmd.app tab.
+• Documents are processed in your browser and are not stored in an account or on our servers.
+• No browsing history is tracked or collected.
+• Permissions are limited to reading documents on the supported sites.
+
+💡 GREAT FOR
+• Developers sharing READMEs and technical docs as PDFs
+• Turning meeting notes and plans kept in Notion into polished PDFs
+• Printing a resume written in Markdown
+• Students tidying up lecture notes as PDFs
+
+⚠️ GOOD TO KNOW
+• Images on private Notion pages need a Notion sign-in, so they may not show in printmd.
+• Content inside collapsed Notion toggles is included only if you expand them before clicking.
+
+🌐 No extension? Use https://printmd.app directly: drag in a Markdown file or paste your text.

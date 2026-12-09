@@ -8,7 +8,7 @@ import { createGitLabDetector } from './gitlab';
 import { createBitbucketDetector } from './bitbucket';
 import { createNpmDetector } from './npm';
 import { createPyPIDetector } from './pypi';
-import { createNotionDetector } from './notion';
+import { createNotionDetector, isNotionHost } from './notion';
 
 export function getSiteDetector(): SiteDetector | null {
   const hostname = window.location.hostname;
@@ -33,7 +33,7 @@ export function getSiteDetector(): SiteDetector | null {
     return createPyPIDetector();
   }
 
-  if (hostname === 'notion.so' || hostname.endsWith('.notion.site')) {
+  if (isNotionHost(hostname)) {
     return createNotionDetector();
   }
 

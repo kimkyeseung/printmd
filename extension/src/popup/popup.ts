@@ -131,7 +131,8 @@ async function updateRecentFiles(): Promise<void> {
         .replace('https://bitbucket.org/', '')
         .replace('https://www.npmjs.com/', 'npm:')
         .replace('https://pypi.org/', 'pypi:')
-        .replace('https://notion.so/', 'notion:');
+        .replace(/^https:\/\/(www\.)?notion\.so\//, 'notion:')
+        .replace('https://app.notion.com/', 'notion:');
       return `
         <li data-url="${encodeURIComponent(file.url)}">
           <div class="recent-item-content">

@@ -15,6 +15,8 @@ const SUPPORTED_SITE_PATTERNS = [
   '*://www.npmjs.com/package/*',
   '*://pypi.org/project/*',
   '*://notion.so/*',
+  '*://www.notion.so/*',
+  '*://app.notion.com/*',
   '*://*.notion.site/*',
 ];
 

@@ -1,71 +1,66 @@
 /**
- * Notion public page detector
+ * Notion page detector: workspace pages (app.notion.com, www.notion.so) and
+ * published ones (*.notion.site).
  */
 
 import type { PageInfo, SiteDetector } from '../types';
 import { titleHeading } from '../../utils/handoff';
+import { notionContentToHtml } from './notion-html';
 
-function isPublicPage(): boolean {
-  return !!document.querySelector('.notion-page-content') ||
-    !!document.querySelector('[class*="notion-page"]') ||
-    !!document.querySelector('.super-content');
+const CONTENT = '.notion-page-content';
+
+/** Hosts this detector serves; keep in step with manifest.json. */
+export function isNotionHost(hostname: string): boolean {
+  return (
+    hostname === 'notion.so' ||
+    hostname === 'www.notion.so' ||
+    hostname === 'app.notion.com' ||
+    hostname.endsWith('.notion.site')
+  );
 }
 
+/**
+ * The page title is the <h1> outside the page body; the sidebar's page list
+ * comes first in the DOM, so skip it.
+ */
 function getPageTitle(): string | null {
-  const titleEl = document.querySelector<HTMLElement>('.notion-page__title') ||
-    document.querySelector<HTMLElement>('[data-content-editable-leaf="true"]') ||
-    document.querySelector<HTMLElement>('h1');
-  return titleEl?.textContent?.trim() || document.title || null;
-}
-
-function extractPageContent(): string | null {
-  const contentEl = document.querySelector<HTMLElement>('.notion-page-content') ||
-    document.querySelector<HTMLElement>('[class*="notion-page"]') ||
-    document.querySelector<HTMLElement>('.super-content') ||
-    document.querySelector<HTMLElement>('article');
-
-  if (!contentEl) return null;
-
-  const content = titleHeading(getPageTitle() ?? '') + contentEl.innerHTML;
-  return content || null;
+  const heading = Array.from(document.querySelectorAll('h1')).find(
+    (h1) => !h1.closest(`${CONTENT}, .notion-sidebar`)
+  );
+  const title = heading?.textContent?.trim();
+  if (title) return title;
+  return document.title.replace(/\s*\|\s*Notion\s*$/, '').trim() || null;
 }
 
 export function createNotionDetector(): SiteDetector {
   return {
     detectPage(): PageInfo {
       const url = window.location.href;
+      const content = document.querySelector(CONTENT);
+      const body = content ? notionContentToHtml(content) : '';
+      const title = getPageTitle();
 
-      if (isPublicPage()) {
-        const htmlContent = extractPageContent();
-        if (htmlContent) {
-          return {
-            type: 'document',
-            site: 'notion',
-            url,
-            rawUrl: null,
-            fileName: getPageTitle(),
-            htmlContent,
-          };
-        }
+      if (!body && !title) {
+        return { type: 'none', site: 'notion', url, rawUrl: null, fileName: null };
       }
-
-      return { type: 'none', site: 'notion', url, rawUrl: null, fileName: null };
+      return {
+        type: 'document',
+        site: 'notion',
+        url,
+        rawUrl: null,
+        fileName: title,
+        htmlContent: titleHeading(title ?? '') + body,
+      };
     },
 
+    // Notion re-renders its own UI constantly and would drop a button placed
+    // inside it, so the button floats over the page instead.
     findButtonInsertionPoint(): Element | null {
-      const titleBlock = document.querySelector('.notion-page__title')?.parentElement ||
-        document.querySelector('[class*="notion-page"] h1')?.parentElement;
-      if (titleBlock) return titleBlock;
-
-      const superHeader = document.querySelector('.super-navbar') ||
-        document.querySelector('header');
-      if (superHeader) return superHeader;
-
-      return null;
+      return document.querySelector(CONTENT) ? document.body : null;
     },
 
     getSignificantSelectors(): string[] {
-      return ['.notion-page-content', '[class*="notion-page"]', '.super-content', 'article'];
+      return [CONTENT];
     },
   };
 }

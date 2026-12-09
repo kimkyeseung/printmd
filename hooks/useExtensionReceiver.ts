@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 import { useEditorStore, useTabsStore } from '@/stores';
 import { decodeDocumentFromUrl } from '@/lib/share/documentUrl';
 import { decodeContentParam } from '@/lib/share/contentParam';
+import { useAppStrings } from '@/lib/i18n/appStrings';
 
 /**
  * Content handed over by the extension. Its marker script posts this from
@@ -29,6 +31,10 @@ const handledHandoffs = new Set<string>();
 export function useExtensionReceiver() {
   const setSourceUrl = useEditorStore((state) => state.setSourceUrl);
   const addTab = useTabsStore((state) => state.addTab);
+  // Read through a ref so a language switch doesn't re-run the effect (and refetch).
+  const text = useAppStrings();
+  const textRef = useRef(text);
+  textRef.current = text;
 
   useEffect(() => {
     // "Try it in the editor" example (?content=): open it in a new tab. The URL
@@ -66,6 +72,12 @@ export function useExtensionReceiver() {
       }
 
       if (srcUrl) {
+        // Whatever goes wrong, drop ?src= and say so: otherwise the editor just
+        // opens as usual and the reader can't tell their file never arrived.
+        const fail = () => {
+          window.history.replaceState({}, '', window.location.pathname);
+          toast.error(textRef.current.toast.sourceLoadFailed);
+        };
         try {
           const decodedUrl = decodeURIComponent(srcUrl);
 
@@ -75,10 +87,12 @@ export function useExtensionReceiver() {
             const url = new URL(decodedUrl);
             if (!ALLOWED_HOSTS.includes(url.hostname)) {
               console.warn('Blocked fetch from untrusted host:', url.hostname);
+              fail();
               return;
             }
           } catch {
             console.warn('Invalid URL:', decodedUrl);
+            fail();
             return;
           }
 
@@ -106,6 +120,7 @@ export function useExtensionReceiver() {
           window.history.replaceState({}, '', cleanUrl);
         } catch (error) {
           console.error('Failed to load content from URL:', error);
+          fail();
         }
       }
     };
