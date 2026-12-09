@@ -29,7 +29,8 @@ function init(): void {
   // Find insertion point and inject button
   const container = detector.findButtonInsertionPoint();
   if (container && !isButtonInjected()) {
-    injectButton(container, pageInfo);
+    const current = detector;
+    injectButton(container, pageInfo, () => current.detectPage());
   }
 }
 

@@ -29,7 +29,7 @@ The official browser extension for https://printmd.app — open markdown files d
 • Bitbucket - markdown files, READMEs, Pull Requests
 • npm - package README pages
 • PyPI - project description pages
-• Notion - public pages
+• Notion - workspace and published pages (headings, lists, to-dos, tables, code)
 
 💡 PERFECT FOR
 • Developers exporting documentation

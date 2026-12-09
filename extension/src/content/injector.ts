@@ -12,7 +12,7 @@ const BUTTON_ID = 'printmd-open-button';
 /**
  * Create the "Open in printmd" button element
  */
-function createButton(pageInfo: PageInfo): HTMLButtonElement {
+function createButton(initialInfo: PageInfo, refresh?: () => PageInfo): HTMLButtonElement {
   const button = document.createElement('button');
   button.id = BUTTON_ID;
   button.className = 'printmd-button';
@@ -36,6 +36,10 @@ function createButton(pageInfo: PageInfo): HTMLButtonElement {
 
     button.disabled = true;
     button.classList.add('loading');
+
+    // Read the page again now: on single-page sites (Notion) the reader may
+    // have edited or moved to another page since the button was added.
+    const pageInfo = refresh?.() ?? initialInfo;
 
     try {
       // Add to recent files
@@ -80,14 +84,19 @@ function createButton(pageInfo: PageInfo): HTMLButtonElement {
 /**
  * Inject the button into the page
  */
-export function injectButton(container: Element, pageInfo: PageInfo): void {
+export function injectButton(container: Element, pageInfo: PageInfo, refresh?: () => PageInfo): void {
   // Remove existing button if any
   removeButton();
 
-  const button = createButton(pageInfo);
+  const button = createButton(pageInfo, refresh);
   const wrapper = document.createElement('div');
 
-  if (pageInfo.type === 'readme' || pageInfo.type === 'package-readme' || pageInfo.type === 'document') {
+  if (container === document.body) {
+    // Sites whose own UI can't hold it get a floating button.
+    wrapper.className = 'printmd-button-wrapper floating';
+    wrapper.appendChild(button);
+    container.appendChild(wrapper);
+  } else if (pageInfo.type === 'readme' || pageInfo.type === 'package-readme' || pageInfo.type === 'document') {
     wrapper.className = 'printmd-button-wrapper readme';
     wrapper.appendChild(button);
     container.appendChild(wrapper);

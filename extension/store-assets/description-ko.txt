@@ -29,7 +29,7 @@ https://printmd.app 의 공식 브라우저 확장 프로그램 — 마크다운
 • Bitbucket - 마크다운 파일, README, Pull Request
 • npm - 패키지 README 페이지
 • PyPI - 프로젝트 설명 페이지
-• Notion - 퍼블릭 페이지
+• Notion - 작업 공간 페이지와 게시된 페이지 (제목, 목록, 할 일, 표, 코드)
 
 💡 이런 분들께 추천
 • 문서를 PDF로 내보내야 하는 개발자

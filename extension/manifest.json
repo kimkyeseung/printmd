@@ -24,6 +24,8 @@
     "https://www.npmjs.com/*",
     "https://pypi.org/*",
     "https://notion.so/*",
+    "https://www.notion.so/*",
+    "https://app.notion.com/*",
     "https://*.notion.site/*"
   ],
   "content_scripts": [
@@ -36,6 +38,8 @@
         "https://www.npmjs.com/*",
         "https://pypi.org/*",
         "https://notion.so/*",
+        "https://www.notion.so/*",
+        "https://app.notion.com/*",
         "https://*.notion.site/*"
       ],
       "js": ["src/content/index.ts"],
