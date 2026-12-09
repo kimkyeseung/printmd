@@ -1,48 +1,29 @@
 printmd - Markdown to PDF
 
-Open a GitHub README, a Notion page or an npm package's docs in printmd with one click, style it the way you like, and save it as a clean PDF.
+Open a Markdown document you're reading on the web in printmd with one click, style it the way you like, and save it as a clean PDF.
 
-The official extension for https://printmd.app. Free, no sign-up.
+This is the official extension for https://printmd.app. It's free and needs no sign-up.
 
 🆕 NEW IN 1.4.0
-• Notion workspace pages: the button now appears on Notion pages you're signed in to. Headings, bulleted and numbered lists, to-dos with their checked state, quotes, code, tables, bold, italics and links come in as Markdown.
-• Fixed READMEs not opening from a GitHub repository's front page when its default branch isn't main.
+• The button now also appears on Notion pages in your own workspace, and headings, lists, to-dos, tables and code keep their formatting.
+• Fixed a README sometimes not opening from a GitHub repository's front page.
 
 🚀 HOW IT WORKS
-1. Open a Markdown file, a README, a Notion page or another supported page.
-2. Click "Open in printmd". You can also right-click → "Edit in printmd" or press Ctrl+Shift+P (Cmd+Shift+P on Mac).
-3. printmd.app opens in a new tab with your document. Pick a preset and fine-tune fonts, colors and margins.
-4. Save as PDF or print.
+1. Open a page that shows a Markdown document, such as a README.
+2. Click the "Open in printmd" button. You can also right-click and choose "Edit in printmd", or press Ctrl+Shift+P (Cmd+Shift+P on Mac).
+3. printmd opens in a new tab with the document. Pick a style and adjust fonts, colors and margins.
+4. Save it as a PDF or print it.
 
-📄 SUPPORTED SITES
-• GitHub - Markdown files, READMEs, Issues, Pull Requests, Gists
-• GitLab - Markdown files, READMEs, Issues, Merge Requests
-• Bitbucket - Markdown files, READMEs, Pull Requests
-• npm - package READMEs
-• PyPI - project descriptions
-• Notion - workspace pages and published (notion.site) pages
+📄 WHERE IT WORKS
+The button appears on Markdown files and READMEs on GitHub, GitLab and Bitbucket, on package pages on npm and PyPI, and on Notion pages. On GitHub it also works with issues, pull requests and gists.
 
-✨ WHAT YOU CAN DO IN PRINTMD
-• Switch between 15 style presets in one click
-• Adjust fonts, colors, margins and line height to make your own style
-• Edit with a live preview
-• Syntax-highlighted code blocks, tables, checklists, math and Mermaid diagrams
-• Print-ready output with page breaks, and PDF export
+✨ IN PRINTMD
+Choose from 15 ready-made styles or make your own, edit with a live preview, and get print-ready pages with proper page breaks. Code, tables, checklists, math and diagrams are supported.
 
 🔒 PRIVACY
-• The extension only reads the document on the page where you click the button and hands it to a printmd.app tab.
-• Documents are processed in your browser and are not stored in an account or on our servers.
-• No browsing history is tracked or collected.
-• Permissions are limited to reading documents on the supported sites.
-
-💡 GREAT FOR
-• Developers sharing READMEs and technical docs as PDFs
-• Turning meeting notes and plans kept in Notion into polished PDFs
-• Printing a resume written in Markdown
-• Students tidying up lecture notes as PDFs
+The extension reads only the document on the page where you click the button and passes it to a printmd tab. Your document is handled in your browser and isn't stored in an account. The extension doesn't track your browsing.
 
 ⚠️ GOOD TO KNOW
-• Images on private Notion pages need a Notion sign-in, so they may not show in printmd.
-• Content inside collapsed Notion toggles is included only if you expand them before clicking.
+Images on private Notion pages need a Notion sign-in, so they may not appear in printmd. Content inside a collapsed Notion toggle is included only if you expand it first.
 
-🌐 No extension? Use https://printmd.app directly: drag in a Markdown file or paste your text.
+You can also use https://printmd.app without the extension: drag in a Markdown file or paste your text.
