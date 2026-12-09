@@ -1,0 +1,19 @@
+{
+  "name": "printmd",
+  "owner": {
+    "name": "kimkyeseung",
+    "url": "https://github.com/kimkyeseung"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for printmd — style Markdown and export it as PDF."
+  },
+  "plugins": [
+    {
+      "name": "printmd",
+      "source": "./claude-plugin",
+      "description": "Open a Markdown file in printmd (printmd.app) to style it and export a PDF.",
+      "category": "productivity",
+      "homepage": "https://printmd.app"
+    }
+  ]
+}

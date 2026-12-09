@@ -28,6 +28,7 @@ printmd is a free web tool that lets you write or paste Markdown, apply custom s
 - **Slide Mode** — Present Markdown as slides
 - **i18n** — English and Korean
 - **Chrome Extension** — Send any GitHub README, Notion, or Confluence page to printmd for styled printing
+- **Claude Code Plugin** — `/printmd notes.md` opens a Markdown file in printmd from Claude Code ([claude-plugin/](claude-plugin/README.md))
 
 ## Tech Stack
 
@@ -106,6 +107,7 @@ lib/
   share/              # URL-based style/document sharing
 stores/               # Zustand stores
 extension/            # Chrome extension source
+claude-plugin/        # Claude Code plugin (marketplace: .claude-plugin/)
 ```
 
 ## Privacy
