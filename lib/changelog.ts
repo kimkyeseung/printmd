@@ -46,6 +46,44 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-09',
+    title: {
+      ko: '크롬 확장 프로그램으로 Notion 작업 공간 페이지 열기, GitHub README 열기 수정',
+      en: 'Open Notion workspace pages with the Chrome extension, and a GitHub README fix',
+      zh: 'Chrome 扩展可打开 Notion 工作区页面，并修复 GitHub README 打开问题',
+      ja: 'Chrome 拡張機能で Notion ワークスペースのページを開く、GitHub README を開く問題の修正',
+    },
+    summary: {
+      ko: '크롬 확장 프로그램의 "Open in printmd" 버튼이 이제 Notion 작업 공간 페이지에서도 나타나고, 제목·목록·할 일·표·코드를 마크다운 서식 그대로 printmd로 가져옵니다. Notion에 정리한 회의록이나 기획 문서를 스타일을 입혀 PDF로 만들고 싶을 때 쓰면 좋습니다. GitHub 저장소 첫 화면에서 README가 열리지 않던 문제도 고쳤습니다.',
+      en: 'The Chrome extension\'s "Open in printmd" button now shows up on Notion workspace pages and brings headings, lists, to-dos, tables and code into printmd as Markdown. Use it to turn meeting notes or plans you keep in Notion into styled PDFs. Opening a README from a GitHub repository\'s front page works again too.',
+      zh: 'Chrome 扩展的“Open in printmd”按钮现在也会出现在 Notion 工作区页面上，并将标题、列表、待办、表格和代码以 Markdown 格式带入 printmd。适合把在 Notion 中整理的会议记录或策划文档做成带样式的 PDF。同时修复了在 GitHub 仓库首页无法打开 README 的问题。',
+      ja: 'Chrome 拡張機能の「Open in printmd」ボタンが Notion ワークスペースのページにも表示され、見出し・リスト・ToDo・表・コードを Markdown の書式のまま printmd に取り込みます。Notion でまとめた議事録や企画書をスタイル付きの PDF にしたいときに便利です。GitHub リポジトリのトップページで README が開かなかった問題も修正しました。',
+    },
+    changes: [
+      c(
+        'improved',
+        'Notion 작업 공간에서 열기: 크롬 확장 프로그램이 로그인한 Notion 작업 공간 페이지에서도 동작합니다. 제목, 글머리·번호 목록, 체크 상태가 있는 할 일, 인용, 코드, 표, 굵게·기울임·링크가 마크다운으로 들어오고, 버튼은 화면 오른쪽 아래에 표시됩니다.',
+        'Open from your Notion workspace: the Chrome extension now works on Notion workspace pages you are signed in to. Headings, bulleted and numbered lists, to-dos with their checked state, quotes, code, tables, bold, italics and links come in as Markdown. The button sits at the bottom right of the page.',
+        '从 Notion 工作区打开：Chrome 扩展现在也能在已登录的 Notion 工作区页面上使用。标题、项目符号和编号列表、带勾选状态的待办、引用、代码、表格以及粗体、斜体和链接都会转换为 Markdown。按钮显示在页面右下角。',
+        'Notion ワークスペースから開く：Chrome 拡張機能が、ログインしている Notion ワークスペースのページでも使えるようになりました。見出し、箇条書き・番号付きリスト、チェック状態付きの ToDo、引用、コード、表、太字・斜体・リンクが Markdown として取り込まれます。ボタンはページの右下に表示されます。',
+      ),
+      c(
+        'improved',
+        '링크로 연 파일을 불러오지 못하면, 편집기만 열리고 끝나는 대신 파일을 열지 못했다는 안내가 나옵니다.',
+        'If a file opened from a link can\'t be loaded, printmd now tells you so instead of just opening the editor.',
+        '通过链接打开的文件无法加载时，printmd 会给出提示，而不是只打开编辑器。',
+        'リンクから開いたファイルを読み込めなかったとき、エディターが開くだけでなく、開けなかったことをお知らせします。',
+      ),
+      c(
+        'fixed',
+        'GitHub 저장소 첫 화면에서 "Open in printmd"를 눌러도 README가 열리지 않고 printmd만 열리던 문제를 고쳤습니다(기본 브랜치가 main이 아닌 저장소).',
+        'Fixed "Open in printmd" on a GitHub repository\'s front page opening printmd without the README, for repositories whose default branch isn\'t main.',
+        '修复了在 GitHub 仓库首页点击“Open in printmd”时只打开 printmd、却没有打开 README 的问题（默认分支不是 main 的仓库）。',
+        'GitHub リポジトリのトップページで「Open in printmd」を押しても README が開かず printmd だけが開いていた問題を修正しました（デフォルトブランチが main ではないリポジトリ）。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-08',
     title: {
       ko: 'zip 파일 열기, 열기 메뉴에서 폴더째 가져오기, 가져온 문서의 이미지 유지',
