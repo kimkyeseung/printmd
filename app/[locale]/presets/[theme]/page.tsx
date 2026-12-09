@@ -553,23 +553,29 @@ export default async function ThemePage({
   const prevTheme = themeIndex > 0 ? presetKeys[themeIndex - 1] : null;
   const nextTheme = themeIndex < presetKeys.length - 1 ? presetKeys[themeIndex + 1] : null;
 
-  const productJsonLd = {
+  // A free theme is not something we sell, so it is described as a
+  // CreativeWork rather than a Product with an Offer: Product + Offer makes
+  // Google validate the page as a merchant listing (image, shipping and
+  // return policy), which does not apply here.
+  const themeJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'CreativeWork',
     name: `printmd ${themeName} Theme`,
     description: longDesc,
     url: `https://printmd.app/${locale}/presets/${theme}`,
-    brand: {
-      '@type': 'Brand',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    genre: 'Markdown PDF Theme',
+    creator: {
+      '@type': 'Organization',
       name: 'printmd',
+      url: 'https://printmd.app',
     },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
+    isPartOf: {
+      '@type': 'WebApplication',
+      name: 'printmd',
+      url: 'https://printmd.app',
     },
-    category: 'Markdown PDF Theme',
   };
 
   const breadcrumbJsonLd = {
@@ -601,7 +607,7 @@ export default async function ThemePage({
     <div className="h-screen overflow-y-auto bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([productJsonLd, breadcrumbJsonLd]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([themeJsonLd, breadcrumbJsonLd]) }}
       />
 
       <header className="border-b border-gray-200 px-4 py-6 sm:px-6 lg:px-8">
