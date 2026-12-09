@@ -48,16 +48,16 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-09',
     title: {
-      ko: 'VS Code 확장: 편집 중인 마크다운을 printmd에서 바로 열기',
-      en: 'VS Code extension: open the Markdown you are editing in printmd',
-      zh: 'VS Code 扩展：在 printmd 中直接打开正在编辑的 Markdown',
-      ja: 'VS Code 拡張機能：編集中の Markdown を printmd ですぐに開く',
+      ko: 'VS Code 확장·Claude Code 플러그인: 편집 중인 마크다운을 printmd에서 바로 열기',
+      en: 'VS Code extension and Claude Code plugin: open the Markdown you are working on in printmd',
+      zh: 'VS Code 扩展与 Claude Code 插件：在 printmd 中直接打开正在编辑的 Markdown',
+      ja: 'VS Code 拡張機能・Claude Code プラグイン：作業中の Markdown を printmd ですぐに開く',
     },
     summary: {
-      ko: 'VS Code에서 README나 문서를 쓰다가 버튼 하나로 printmd에서 열어 스타일을 입히고 PDF로 내보낼 수 있습니다. 파일을 저장하거나 내려받아 다시 올릴 필요가 없습니다. 지금은 VS Code 마켓플레이스에 올리지 않아 .vsix 파일로 직접 설치해야 합니다.',
-      en: 'Writing a README or other docs in VS Code? One button opens it in printmd, ready to style and export as a PDF, with no saving and re-uploading. It is not on the VS Code Marketplace yet, so for now it is installed from a .vsix file.',
-      zh: '在 VS Code 中编写 README 或其他文档时，只需一个按钮即可在 printmd 中打开，设置样式并导出为 PDF，无需保存后再上传。目前尚未上架 VS Code 应用市场，需要通过 .vsix 文件手动安装。',
-      ja: 'VS Code で README などの文書を書いているとき、ボタン1つで printmd で開いてスタイルを整え、PDF に書き出せます。保存してアップロードし直す必要はありません。現在は VS Code Marketplace に公開していないため、.vsix ファイルから手動でインストールします。',
+      ko: 'VS Code에서 README나 문서를 쓰다가 버튼 하나로 printmd에서 열어 스타일을 입히고 PDF로 내보낼 수 있습니다. 파일을 저장하거나 내려받아 다시 올릴 필요가 없습니다. 지금은 VS Code 마켓플레이스에 올리지 않아 .vsix 파일로 직접 설치해야 합니다. Claude Code에서 문서를 쓰고 있다면 플러그인을 설치해 /printmd 명령이나 "PDF로 만들어줘" 한마디로 printmd를 열 수 있습니다.',
+      en: 'Writing a README or other docs in VS Code? One button opens it in printmd, ready to style and export as a PDF, with no saving and re-uploading. It is not on the VS Code Marketplace yet, so for now it is installed from a .vsix file. Writing docs with Claude Code? Install the plugin and open printmd with the /printmd command, or just ask Claude to make a PDF.',
+      zh: '在 VS Code 中编写 README 或其他文档时，只需一个按钮即可在 printmd 中打开，设置样式并导出为 PDF，无需保存后再上传。目前尚未上架 VS Code 应用市场，需要通过 .vsix 文件手动安装。如果你在 Claude Code 中写文档，安装插件后可以用 /printmd 命令，或直接让 Claude“做成 PDF”来打开 printmd。',
+      ja: 'VS Code で README などの文書を書いているとき、ボタン1つで printmd で開いてスタイルを整え、PDF に書き出せます。保存してアップロードし直す必要はありません。現在は VS Code Marketplace に公開していないため、.vsix ファイルから手動でインストールします。Claude Code で文書を書いているなら、プラグインを入れて /printmd コマンド、または「PDF にして」と頼むだけで printmd を開けます。',
     },
     changes: [
       c(
@@ -66,6 +66,13 @@ export const CHANGELOG: ChangelogEntry[] = [
         'VS Code extension: with a Markdown file open, use the "Open in printmd" button above the editor, the Explorer right-click menu or the Command Palette to open the document in a new printmd tab. Unsaved changes come along; a document too large for a link is copied to the clipboard so you can paste it into printmd.',
         'VS Code 扩展：打开 Markdown 文件后，通过编辑器上方的“Open in printmd”按钮、资源管理器右键菜单或命令面板，即可在 printmd 的新标签页中打开文档。未保存的内容也会一并带过去；太大而无法放进链接的文档会复制到剪贴板，可粘贴到 printmd 中。',
         'VS Code 拡張機能：Markdown ファイルを開いた状態で、エディター上部の「Open in printmd」ボタン、エクスプローラーの右クリックメニュー、コマンドパレットから文書を printmd の新しいタブで開けます。未保存の内容もそのまま渡され、リンクに収まらない大きな文書はクリップボードにコピーされるので printmd に貼り付けられます。',
+      ),
+      c(
+        'new',
+        'Claude Code 플러그인: /printmd 파일.md로 마크다운 파일을 printmd 새 탭에서 엽니다. "이 문서 PDF로 만들어줘"라고 부탁하면 Claude가 문서를 준비해 printmd를 엽니다. 링크에 담기에 너무 큰 문서는 클립보드에 복사합니다. /plugin marketplace add kimkyeseung/printmd로 설치합니다.',
+        'Claude Code plugin: /printmd notes.md opens a Markdown file in a new printmd tab. Ask "make a PDF of this document" and Claude prepares the file and opens printmd. A document too large for a link is copied to the clipboard. Install it with /plugin marketplace add kimkyeseung/printmd.',
+        'Claude Code 插件：使用 /printmd notes.md 即可在 printmd 的新标签页中打开 Markdown 文件。让 Claude“把这个文档做成 PDF”，它会准备好文档并打开 printmd。太大而无法放进链接的文档会复制到剪贴板。通过 /plugin marketplace add kimkyeseung/printmd 安装。',
+        'Claude Code プラグイン：/printmd notes.md で Markdown ファイルを printmd の新しいタブで開けます。「この文書を PDF にして」と頼めば、Claude が文書を用意して printmd を開きます。リンクに収まらない大きな文書はクリップボードにコピーされます。/plugin marketplace add kimkyeseung/printmd でインストールします。',
       ),
     ],
   },
