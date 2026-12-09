@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { locales, type Locale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { getAllPosts } from '@/lib/blog';
+import { rssUrl } from '@/lib/blog/rss';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
 import { AdBanner } from '@/components/adsense/AdBanner';
 import { SiteFooter } from '@/components/layout';
@@ -31,6 +32,7 @@ export async function generateMetadata({
     path: '/blog',
     title: t.title,
     description: t.description,
+    rssFeed: { url: rssUrl(locale), title: `${t.title} | printmd` },
   });
 }
 

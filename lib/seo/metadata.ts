@@ -44,6 +44,8 @@ interface PageMetadataOptions {
     publishedTime?: string;
     tags?: string[];
   };
+  /** RSS feed to announce in <head> with <link rel="alternate">. */
+  rssFeed?: { url: string; title: string };
 }
 
 export function localeUrl(locale: Locale, path: string): string {
@@ -67,6 +69,7 @@ export function buildPageMetadata({
   absoluteTitle = false,
   image = DEFAULT_SOCIAL_IMAGE,
   article,
+  rssFeed,
 }: PageMetadataOptions): Metadata {
   const url = localeUrl(locale, path);
   const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
@@ -94,6 +97,9 @@ export function buildPageMetadata({
     alternates: {
       canonical: url,
       languages,
+      ...(rssFeed && {
+        types: { 'application/rss+xml': [{ url: rssFeed.url, title: rssFeed.title }] },
+      }),
     },
     openGraph: article
       ? { ...openGraphBase, type: 'article', ...article }

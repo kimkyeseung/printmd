@@ -5,6 +5,7 @@ import { localeTags, locales, type Locale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { getPostBySlug, getPostSlugs, extractHeadings, headingSlug } from '@/lib/blog';
 import { BlogLayout } from '@/components/blog/BlogLayout';
+import { rssUrl } from '@/lib/blog/rss';
 
 function isValidLocale(locale: string): locale is Locale {
   return locales.includes(locale as Locale);
@@ -31,6 +32,7 @@ export async function generateMetadata({
 
   const post = getPostBySlug(slug, locale);
   if (!post) return {};
+  const blogTitle = (await getDictionary(locale)).blog.title;
 
   return buildPageMetadata({
     locale,
@@ -48,6 +50,7 @@ export async function generateMetadata({
       publishedTime: post.date,
       tags: post.tags,
     },
+    rssFeed: { url: rssUrl(locale), title: `${blogTitle} | printmd` },
   });
 }
 
