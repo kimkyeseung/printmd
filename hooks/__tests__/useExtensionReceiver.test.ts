@@ -4,6 +4,9 @@ import { useExtensionReceiver } from '../useExtensionReceiver';
 import { useTabsStore } from '@/stores';
 import { encodeDocumentToUrl } from '@/lib/share/documentUrl';
 import { encodeContentParam } from '@/lib/share/contentParam';
+import { toast } from 'sonner';
+
+vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 
 function post(data: unknown, init: { origin?: string; source?: MessageEventSource | null } = {}) {
   window.dispatchEvent(
@@ -25,6 +28,7 @@ describe('useExtensionReceiver', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.mocked(toast.error).mockClear();
   });
 
   it('opens a shared ?doc= link as an unsaved tab and clears the URL', async () => {
@@ -119,5 +123,37 @@ describe('useExtensionReceiver', () => {
     await waitFor(() => expect(tabs()).toHaveLength(1));
     expect(tabs()[0].content).toBe('# Legacy **md**');
     expect(tabs()[0].title).toBe('From Extension');
+  });
+
+  it('opens a ?src= raw GitHub file in a tab and clears the URL', async () => {
+    window.history.replaceState({}, '', `/ko?src=${encodeURIComponent('https://raw.githubusercontent.com/o/r/HEAD/README.md')}`);
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('# Readme'));
+    renderHook(() => useExtensionReceiver());
+
+    await waitFor(() => expect(tabs()).toHaveLength(1));
+    expect(tabs()[0].content).toBe('# Readme');
+    expect(window.location.search).toBe('');
+  });
+
+  it('says so and clears the URL when a ?src= file cannot be loaded', async () => {
+    window.history.replaceState({}, '', `/ko?src=${encodeURIComponent('https://raw.githubusercontent.com/o/r/main/README.md')}`);
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('404: Not Found', { status: 404 }));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderHook(() => useExtensionReceiver());
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    expect(tabs()).toHaveLength(0);
+    expect(window.location.search).toBe('');
+  });
+
+  it('says so when ?src= points at a host it does not fetch from', async () => {
+    window.history.replaceState({}, '', `/ko?src=${encodeURIComponent('https://example.com/a.md')}`);
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    renderHook(() => useExtensionReceiver());
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(window.location.search).toBe('');
   });
 });

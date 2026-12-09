@@ -66,61 +66,29 @@ function getRawUrl(): string | null {
 }
 
 /**
- * Detect the default branch of the repository
- */
-function detectDefaultBranch(): string {
-  // Method 1: Meta tag (most reliable when available)
-  const defaultBranchMeta = document.querySelector('meta[name="default-branch"]');
-  if (defaultBranchMeta) {
-    const content = defaultBranchMeta.getAttribute('content');
-    if (content) return content;
-  }
-
-  // Method 2: data-default-branch attribute on repo-root element
-  const repoRoot = document.querySelector('[data-default-branch]');
-  if (repoRoot) {
-    const branch = repoRoot.getAttribute('data-default-branch');
-    if (branch) return branch;
-  }
-
-  // Method 3: Branch switcher button text
-  const branchButton = document.querySelector('[data-hotkey="w"]');
-  if (branchButton) {
-    const buttonText = branchButton.textContent?.trim();
-    const branchMatch = buttonText?.match(/^(\S+)/);
-    if (branchMatch?.[1]) return branchMatch[1];
-  }
-
-  // Method 4: Look for branch name in the URL (tree view)
-  const url = window.location.href;
-  const treeMatch = url.match(/github\.com\/[^/]+\/[^/]+\/tree\/([^/]+)/);
-  if (treeMatch) return treeMatch[1];
-
-  // Method 5: Check the ref selector in new GitHub UI
-  const refSelector = document.querySelector<HTMLElement>('#branch-picker-repos-header-ref-selector');
-  if (refSelector) {
-    const selectedText = refSelector.textContent?.trim();
-    if (selectedText) return selectedText;
-  }
-
-  // Default fallback
-  return 'main';
-}
-
-/**
  * Get raw URL for README
+ *
+ * The repo page links to the README it shows (`/owner/repo/blob/<branch>/README.md`),
+ * which gives both the real branch and the real file name (readme.md, README.markdown…).
+ * Without that link, fall back to `HEAD`, which raw.githubusercontent.com resolves
+ * to the default branch: guessing `main` breaks repos whose default is anything else.
  */
 function getReadmeRawUrl(): string | null {
-  const url = window.location.href;
-
-  // Extract owner/repo from URL
-  const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
+  const match = window.location.href.match(/github\.com\/([^/]+)\/([^/?#]+)/);
   if (!match) return null;
-
   const [, owner, repo] = match;
-  const branch = detectDefaultBranch();
 
-  return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/README.md`;
+  const prefix = `/${owner}/${repo}/blob/`.toLowerCase();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href*="/blob/"]')) {
+    const path = new URL(link.href, window.location.origin).pathname;
+    if (!path.toLowerCase().startsWith(prefix)) continue;
+    const rest = path.slice(prefix.length); // <branch>/README.md
+    if (/^[^/]+\/readme(\.(md|markdown|mdown|mkd|mkdn))?$/i.test(rest)) {
+      return `https://raw.githubusercontent.com/${owner}/${repo}/${rest}`;
+    }
+  }
+
+  return `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/README.md`;
 }
 
 /**
