@@ -27,6 +27,12 @@ export interface PrintSettings {
 export interface PrintState {
   settings: PrintSettings;
   isPreviewOpen: boolean;
+  /**
+   * A print straight to the browser's dialog, without the preview: 0 when
+   * none is pending, otherwise a fresh number per request so a second click
+   * starts over.
+   */
+  directPrintRequest: number;
 }
 
 export interface PrintActions {
@@ -36,6 +42,8 @@ export interface PrintActions {
   updateFooter: (footer: Partial<HeaderFooterConfig>) => void;
   openPreview: () => void;
   closePreview: () => void;
+  printDirectly: () => void;
+  finishDirectPrint: () => void;
 }
 
 export type PrintStore = PrintState & PrintActions;

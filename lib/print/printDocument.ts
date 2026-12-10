@@ -22,17 +22,14 @@ import type {
 } from '@/types/style';
 import type { PrintSettings } from '@/types/print';
 
-/** Space (mm) reserved inside the top/bottom margin for header/footer text. */
-export const HEADER_FOOTER_HEIGHT_MM = 5;
+/**
+ * Space (mm) the header or footer takes from the page inside the margins:
+ * its line of text and a gap of about 3.5mm between it and the body text.
+ */
+export const HEADER_FOOTER_HEIGHT_MM = 8;
 
 /** Header/footer text size, in points. */
 export const HEADER_FOOTER_FONT_SIZE_PT = 9;
-
-/** Distance (mm) from the top margin to the header text's vertical centre. */
-export const HEADER_BASELINE_OFFSET_MM = 3;
-
-/** Distance (mm) above the bottom margin of the footer text's vertical centre. */
-export const FOOTER_BASELINE_OFFSET_MM = 1;
 
 /**
  * Line-box height (mm) of a rendered header/footer line.
@@ -40,6 +37,15 @@ export const FOOTER_BASELINE_OFFSET_MM = 1;
  */
 export const HEADER_FOOTER_LINE_HEIGHT_MM =
   (HEADER_FOOTER_FONT_SIZE_PT * 1.4 * 25.4) / 72;
+
+/**
+ * Distance (mm) from the top margin to the header text's vertical centre:
+ * the header line sits right at the margin, the gap below it.
+ */
+export const HEADER_BASELINE_OFFSET_MM = HEADER_FOOTER_LINE_HEIGHT_MM / 2;
+
+/** Distance (mm) above the bottom margin of the footer text's vertical centre. */
+export const FOOTER_BASELINE_OFFSET_MM = HEADER_FOOTER_LINE_HEIGHT_MM / 2;
 
 /** The element both paths measure and render: a block child of `<body>`. */
 export const PRINT_ROOT_CLASS = 'print-root';
@@ -248,6 +254,91 @@ export function toMonochrome(styles: ElementStyles): ElementStyles {
   }
 
   return result;
+}
+
+/**
+ * Scale tables wider than the page down to the page's width.
+ *
+ * A table whose columns can't wrap any narrower — long paths, inline code,
+ * URLs — grows past the right margin, and on paper that part is cut off.
+ * `zoom` shrinks the whole table, text, padding and borders alike, and unlike
+ * a transform it changes the layout size too, so page breaks are measured on
+ * the table as printed.
+ */
+export function fitWideTables(root: HTMLElement): void {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+
+  const box = root.getBoundingClientRect();
+  const right = box.left + root.clientLeft + root.clientWidth - parseFloat(view.getComputedStyle(root).paddingRight || '0');
+
+  root.querySelectorAll<HTMLTableElement>('table').forEach((table) => {
+    // A nested table shrinks with its outer one.
+    if (table.parentElement?.closest('table')) return;
+    // Zooming can re-wrap the cells, so settle over a few passes.
+    for (let pass = 0; pass < 3; pass++) {
+      const rect = table.getBoundingClientRect();
+      const room = right - rect.left;
+      if (rect.width === 0 || room <= 0 || rect.width <= room + 1) return;
+      const zoom = parseFloat(table.style.zoom) || 1;
+      table.style.zoom = String((zoom * room) / rect.width);
+    }
+  });
+}
+
+/** Below this share of its size code is too small to read; past it, long lines wrap instead. */
+const MIN_CODE_SCALE = 0.5;
+
+/**
+ * Shrink code blocks whose longest line is wider than the page.
+ *
+ * On screen a code block scrolls sideways; on paper whatever runs past the
+ * right edge would be cut off. Scale the block's font — and with it the
+ * padding, which is in em — until its longest line fits. A line so long the
+ * code would end up below half size wraps instead, at half size.
+ */
+export function fitWideCode(root: HTMLElement): void {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+
+  root.querySelectorAll<HTMLElement>('pre').forEach((pre) => {
+    const fits = () => pre.clientWidth === 0 || pre.scrollWidth <= pre.clientWidth + 1;
+    if (fits()) return;
+    const minSize = parseFloat(view.getComputedStyle(pre).fontSize) * MIN_CODE_SCALE;
+    // Shrinking can shift the line widths a little, so settle over a few passes.
+    for (let pass = 0; pass < 3 && !fits(); pass++) {
+      const size = (parseFloat(view.getComputedStyle(pre).fontSize) * pre.clientWidth) / pre.scrollWidth;
+      if (size < minSize) {
+        pre.style.fontSize = `${minSize}px`;
+        pre.style.whiteSpace = 'pre-wrap';
+        pre.style.overflowWrap = 'anywhere';
+        return;
+      }
+      pre.style.fontSize = `${size}px`;
+    }
+  });
+}
+
+/**
+ * Shrink display formulas that are still wider than the page.
+ *
+ * Long formulas wrap at their operators (lib/markdown/mathWrap.ts), but a
+ * single term wider than the page — a big fraction or matrix — can't. On
+ * screen it scrolls; on paper the overflow would simply be cut off, so scale
+ * its font down until it fits.
+ */
+export function fitWideMath(root: HTMLElement): void {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+
+  root.querySelectorAll<HTMLElement>('.math-block, .math-display').forEach((el) => {
+    // Shrinking can re-wrap the pieces, so settle over a few passes.
+    for (let pass = 0; pass < 3; pass++) {
+      if (el.clientWidth === 0 || el.scrollWidth <= el.clientWidth + 1) return;
+      const fontSize = parseFloat(view.getComputedStyle(el).fontSize);
+      el.style.fontSize = `${(fontSize * el.clientWidth) / el.scrollWidth}px`;
+    }
+  });
 }
 
 /**

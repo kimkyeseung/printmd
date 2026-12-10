@@ -67,6 +67,7 @@ tmp/
 docs/*
 # …except guides the repo itself relies on (AGENTS.md links here)
 !docs/changelog-guide.md
+!docs/print-audit.md
 
 # PDCA status (optional - uncomment if you want to track)
 # .pdca-status.json

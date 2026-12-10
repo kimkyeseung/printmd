@@ -684,6 +684,232 @@ async function capture1206(browser, locale) {
   await context.close();
 }
 
+const SALES = {
+  ko: {
+    title: '3분기 지점별 매출',
+    intro: '지점별 월 매출(단위: 만 원)과 담당자 의견을 정리했습니다. 표가 길어 여러 쪽에 걸쳐 인쇄됩니다.',
+    head: '| 월 | 지점 | 매출 | 담당자 의견 |',
+    months: ['7', '8', '9'],
+    branches: ['강남', '판교', '신촌', '잠실', '분당', '일산', '수원', '인천', '대전', '대구', '부산', '광주'],
+    notes: [
+      '신규 고객 유입이 늘어 목표를 넘겼습니다.',
+      '전월과 비슷합니다.',
+      '리뉴얼 공사로 2주간 쉬었습니다.',
+      '온라인 주문 비중이 커졌습니다.',
+    ],
+  },
+  en: {
+    title: 'Q3 sales by branch',
+    intro: 'Monthly sales for each branch in thousands of dollars, with notes from the branch managers. The table runs over several pages.',
+    head: '| Month | Branch | Sales | Manager notes |',
+    months: ['Jul', 'Aug', 'Sep'],
+    branches: ['Seattle', 'Portland', 'Denver', 'Austin', 'Chicago', 'Boston', 'Atlanta', 'Miami', 'Dallas', 'Phoenix', 'San Diego', 'Detroit'],
+    notes: [
+      'New customers pushed it past target.',
+      'Flat on last month.',
+      'Closed for two weeks for a store refit, so sales dipped. Expected to recover from October.',
+      'Online orders took a bigger share.',
+    ],
+  },
+};
+
+function salesText(locale) {
+  const S = SALES[locale];
+  const rows = [];
+  S.months.forEach((month, m) =>
+    S.branches.forEach((branch, b) => {
+      const i = m * S.branches.length + b;
+      rows.push(`| ${month} | ${branch} | ${(3000 + ((i * 373) % 2000)).toLocaleString('en-US')} | ${S.notes[i % S.notes.length]} |`);
+    }),
+  );
+  return [`# ${S.title}`, '', S.intro, '', S.head, '|---|---|---:|---|', ...rows, ''].join('\n');
+}
+
+const REPORT_1210 = {
+  ko: {
+    overview: [
+      '이 보고서는 세 가지 입력 변수로 불량 여부를 예측하는 모델의 실험 결과를 정리합니다.',
+      '데이터는 지난 6개월 동안 생산 라인 세 곳에서 모은 1만 2천 건입니다. 측정값이 비어 있는 120건은 제외했습니다.',
+      '학습과 검증은 8:2로 나눴고, 같은 실험을 다섯 번 반복해 평균을 냈습니다.',
+      '기존 규칙 기반 판정과 비교해 정확도와 재현율이 얼마나 달라지는지 봅니다.',
+      '모델의 형태와 결과는 아래 2장과 3장에 있습니다.',
+    ],
+    model: '## 2. 모델',
+    modelIntro: '예측값은 변수와 그 상호작용 항의 다항식으로 구합니다.',
+    results: '## 3. 결과',
+    head: '| 조건 | 정확도 | 재현율 |',
+    rows: ['| 규칙 기반 | 0.82 | 0.61 |', '| 1차 항만 | 0.88 | 0.74 |', '| 상호작용 포함 | 0.93 | 0.86 |'],
+    conclusion: '상호작용 항을 넣으면 재현율이 0.74에서 0.86으로 올라, 놓치는 불량이 크게 줄어듭니다.',
+    next: [
+      '## 4. 다음 단계',
+      '다음 달에는 생산 라인 두 곳의 데이터를 더해 같은 실험을 반복합니다.',
+      '규칙 기반 판정과 함께 2주 동안 시범 운영한 뒤 전환 여부를 정합니다.',
+    ],
+    target: '재현율이',
+  },
+  en: {
+    overview: [
+      'This report sums up experiments with a model that predicts defects from three input variables.',
+      'The data is 12,000 records from three production lines over the last six months. The 120 records with missing measurements were left out.',
+      'Training and validation were split 80/20, and each experiment was run five times and averaged.',
+      'We compare accuracy and recall against the existing rule-based check.',
+      'The model and the results are in sections 2 and 3 below.',
+    ],
+    model: '## 2. Model',
+    modelIntro: 'The prediction is a polynomial in the variables and their interaction terms.',
+    results: '## 3. Results',
+    head: '| Setup | Accuracy | Recall |',
+    rows: ['| Rule-based | 0.82 | 0.61 |', '| Linear terms only | 0.88 | 0.74 |', '| With interactions | 0.93 | 0.86 |'],
+    conclusion: 'Adding the interaction terms lifts recall from 0.74 to 0.86, so far fewer defects slip through.',
+    next: [
+      '## 4. Next steps',
+      'Next month we repeat the experiment with data from two more production lines.',
+      'The model will run alongside the rule-based check for two weeks before we decide whether to switch.',
+    ],
+    target: 'recall',
+  },
+};
+
+function report1210Text(locale) {
+  const R = REPORT_1210[locale];
+  return [
+    locale === 'ko' ? '# 불량 예측 실험 보고서' : '# Defect prediction report',
+    '',
+    locale === 'ko' ? '## 1. 개요' : '## 1. Overview',
+    '',
+    ...R.overview.flatMap((p) => [p, '']),
+    R.model,
+    '',
+    R.modelIntro,
+    '',
+    '$$',
+    '\\hat{y} = \\beta_0 + \\beta_1 x_1 + \\beta_2 x_2 + \\beta_3 x_3 + \\beta_4 x_1 x_2 + \\beta_5 x_1 x_3 + \\beta_6 x_2 x_3 + \\beta_7 x_1^2 + \\beta_8 x_2^2 + \\beta_9 x_3^2 + \\varepsilon',
+    '$$',
+    '',
+    R.results,
+    '',
+    R.head,
+    '|---|---:|---:|',
+    ...R.rows,
+    '',
+    R.conclusion,
+    '',
+    ...R.next.flatMap((p) => [p, '']),
+  ].join('\n');
+}
+
+const PDF_LABELS = {
+  ko: { exportPdf: 'PDF 저장' },
+  en: { exportPdf: 'Export PDF' },
+};
+
+// 2026-12-10: PDF pages that break between table rows and repeat the header,
+// and double-clicking the preview to jump to the source in the editor (with a
+// long formula wrapping in the preview).
+async function capture1210(browser, locale) {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 820 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('printmd-extension-banner-dismissed', '1');
+    localStorage.setItem('printmd-ui', JSON.stringify({ state: { viewMode: 'split' }, version: 0 }));
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'networkidle' });
+  await page.addStyleTag({
+    content: 'div:has(> [class*="728px"]),aside[class*="160px"],nextjs-portal,[data-sonner-toaster]{display:none!important}',
+  });
+
+  const setDocument = async (text) => {
+    await page.locator('.cm-content').click();
+    await page.keyboard.press('ControlOrMeta+a');
+    await page.evaluate((t) => document.execCommand('insertText', false, t), text);
+  };
+
+  // 1. The PDF preview where the table runs from page 1 onto page 2.
+  await setDocument(salesText(locale));
+  await page.getByRole('button', { name: PDF_LABELS[locale].exportPdf, exact: true }).click();
+  await page.waitForFunction(() => {
+    const frame = document.querySelector('.paged-preview iframe');
+    return frame && frame.style.opacity === '1' && frame.contentDocument?.querySelectorAll('.print-page').length > 1;
+  });
+  // Bring the boundary between pages 1 and 2 to the middle of the preview,
+  // and crop from the top of a row on page 1 to the bottom of a row on page
+  // 2: a crop through a row would look like the very cut this fixes.
+  const crop = await page.evaluate(() => {
+    const frame = document.querySelector('.paged-preview iframe');
+    const scroller = frame.closest('.overflow-auto');
+    const scale = frame.getBoundingClientRect().height / frame.offsetHeight;
+    const sheets = frame.contentDocument.querySelectorAll('.print-page');
+    const pageTop = () => frame.getBoundingClientRect().top + sheets[1].offsetTop * scale;
+    scroller.scrollTop += pageTop() - scroller.getBoundingClientRect().top - scroller.clientHeight / 2;
+    // Rows shown on a sheet, in page coordinates.
+    const rows = (sheet) => {
+      const slice = sheet.querySelector('.print-page-content > .print-slice:last-child');
+      const s = slice.getBoundingClientRect();
+      return [...slice.querySelectorAll('tbody tr')]
+        .map((tr) => tr.getBoundingClientRect())
+        .filter((r) => r.bottom > s.top + 1 && r.top < s.bottom - 1);
+    };
+    const box = frame.getBoundingClientRect();
+    const y = (inner) => box.top + inner * scale;
+    // Only rows fully inside the scroller, which sits under the modal's header.
+    const view = scroller.getBoundingClientRect();
+    const before = rows(sheets[0]).slice(-4).find((r) => y(r.top) >= view.top + 4);
+    const after = rows(sheets[1]).slice(0, 3).filter((r) => y(r.bottom) <= view.bottom - 4).at(-1);
+    return { x: box.x, width: box.width, top: y(before.top), bottom: y(after.bottom) };
+  });
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(300);
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-pdf-table-pages.png`),
+    clip: { x: crop.x - 24, y: crop.top - 1, width: crop.width + 48, height: crop.bottom - crop.top + 2 },
+  });
+  await page.locator('.print-preview-modal').getByRole('button').first().click();
+  await page.locator('.paged-preview').waitFor({ state: 'detached' });
+
+  // 2. Double-click a word in the preview: the editor jumps to it, selects it
+  //    and flashes its line.
+  await setDocument(report1210Text(locale));
+  await page.locator('.cm-scroller').evaluate((el) => el.scrollTo(0, 0));
+  const target = REPORT_1210[locale].target;
+  const point = await page.evaluate((word) => {
+    const article = document.querySelector('.preview-container .preview-content');
+    // Start the view at section 2's heading just under the sticky width
+    // ruler; the text above it is then fully hidden, not cut in half.
+    const heading = [...article.querySelectorAll('h2')][1];
+    const container = article.closest('.preview-container');
+    const ruler = [...container.querySelectorAll('*')].find((el) => /^\d+px$/.test(el.textContent.trim()) && el.children.length === 0);
+    const rulerBottom = ruler ? ruler.getBoundingClientRect().bottom : container.getBoundingClientRect().top;
+    container.scrollTop += heading.getBoundingClientRect().top - rulerBottom - 24;
+    // The conclusion: the last paragraph with the word (the overview has it too).
+    const paragraph = [...article.querySelectorAll('p')].filter((p) => p.textContent.includes(word)).at(-1);
+    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const at = node.nodeValue.indexOf(word);
+      if (at === -1) continue;
+      const range = document.createRange();
+      range.setStart(node, at);
+      range.setEnd(node, at + Math.min(word.length, 3));
+      const r = range.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+    return null;
+  }, target);
+  await page.mouse.dblclick(point.x, point.y);
+  await page.mouse.move(point.x + 60, point.y + 40);
+  await page.waitForTimeout(150);
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-jump-to-source.png`),
+    clip: await clipOf(page, ['main'], 0),
+  });
+
+  await context.close();
+}
+
 const SCENES = {
   '2026-11-20': capture20,
   '2026-11-23': capture23,
@@ -691,6 +917,7 @@ const SCENES = {
   '2026-12-02': capture1202,
   '2026-12-04': capture1204,
   '2026-12-06': capture1206,
+  '2026-12-10': capture1210,
 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);

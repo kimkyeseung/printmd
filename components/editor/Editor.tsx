@@ -6,12 +6,14 @@ import { indentUnit } from '@codemirror/language';
 import { EditorView, keymap, lineNumbers, highlightActiveLineGutter, highlightSpecialChars, drawSelection, highlightActiveLine, placeholder } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
+import { search, searchKeymap } from '@codemirror/search';
 import { syntaxHighlighting, indentOnInput, bracketMatching } from '@codemirror/language';
 import { markdownHighlightStyle } from './markdownHighlight';
 import type { EditorProps } from '@/types/editor';
 import { useAppStrings } from '@/lib/i18n/appStrings';
 import { toast } from 'sonner';
-import { registerEditorInserter } from '@/lib/editor/editorBridge';
+import { registerEditorInserter, registerEditorRevealer } from '@/lib/editor/editorBridge';
+import { jumpFlashEffect, jumpFlashField, JUMP_FLASH_MS } from './jumpFlash';
 import { insertLocalImages, isImageFile } from '@/lib/images/insertImages';
 
 export interface EditorRef {
@@ -27,6 +29,7 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
   // The view is created once; the locale can't change without a remount.
   const placeholderRef = useRef(t.editor.placeholder);
   const labelRef = useRef(t.editor.label);
+  const searchPhrasesRef = useRef(t.editor.search);
   const imageErrorRef = useRef(t.toast.imageSaveFailed);
   useEffect(() => {
     imageErrorRef.current = t.toast.imageSaveFailed;
@@ -126,7 +129,13 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
         syntaxHighlighting(markdownHighlightStyle),
         // GFM, like the preview: strikethrough, tables, task lists.
         markdown({ base: markdownLanguage }),
+        // Ctrl/⌘+F searches the whole document: the browser's own find can't,
+        // since the editor only renders the lines in view.
+        search({ top: true }),
+        EditorState.phrases.of(searchPhrasesRef.current),
+        jumpFlashField,
         keymap.of([
+          ...searchKeymap,
           ...defaultKeymap,
           ...historyKeymap,
           indentWithTab,
@@ -174,6 +183,58 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
           '&.cm-focused .cm-selectionBackground, ::selection': {
             backgroundColor: 'rgba(0, 102, 204, 0.2)',
           },
+          // Search panel, in the app's colors rather than CodeMirror's grey.
+          '.cm-panels': {
+            backgroundColor: 'var(--ui-bg-secondary)',
+            color: 'var(--foreground)',
+          },
+          '.cm-panels.cm-panels-top': {
+            borderBottom: '1px solid var(--ui-border)',
+          },
+          '.cm-panel.cm-search': {
+            padding: '6px 32px 6px 12px',
+            fontSize: '13px',
+          },
+          '.cm-panel.cm-search label': {
+            fontSize: '13px',
+          },
+          '.cm-textfield': {
+            backgroundColor: 'var(--background)',
+            color: 'var(--foreground)',
+            border: '1px solid var(--ui-border)',
+            borderRadius: '4px',
+            padding: '3px 6px',
+            fontSize: '13px',
+          },
+          '.cm-textfield:focus': {
+            outline: '2px solid rgba(0, 102, 204, 0.5)',
+            outlineOffset: '-1px',
+          },
+          '.cm-button': {
+            backgroundImage: 'none',
+            backgroundColor: 'var(--background)',
+            color: 'var(--foreground)',
+            border: '1px solid var(--ui-border)',
+            borderRadius: '4px',
+            padding: '3px 8px',
+            fontSize: '13px',
+          },
+          '.cm-button:hover': {
+            backgroundColor: 'var(--ui-bg-hover)',
+          },
+          '.cm-panel.cm-search [name=close]': {
+            color: 'var(--ui-text-muted)',
+            fontSize: '18px',
+            top: '4px',
+            right: '8px',
+          },
+          '.cm-searchMatch': {
+            backgroundColor: 'rgba(255, 196, 0, 0.3)',
+            outline: '1px solid rgba(255, 160, 0, 0.6)',
+          },
+          '.cm-searchMatch.cm-searchMatch-selected': {
+            backgroundColor: 'rgba(255, 140, 0, 0.5)',
+          },
         }),
       ],
     });
@@ -201,8 +262,30 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
       view.focus();
     });
 
+    // Double-clicking the preview lands here: select the spot, bring it to
+    // the middle of the editor and flash its line.
+    let flashTimer: ReturnType<typeof setTimeout> | undefined;
+    const unregisterRevealer = registerEditorRevealer(({ line, column, length }) => {
+      const doc = view.state.doc;
+      const target = doc.line(Math.min(Math.max(line + 1, 1), doc.lines));
+      const from = Math.min(target.from + column, target.to);
+      const to = Math.min(from + length, target.to);
+      view.dispatch({
+        selection: { anchor: from, head: to },
+        effects: [
+          EditorView.scrollIntoView(from, { y: 'center' }),
+          jumpFlashEffect.of(target.from),
+        ],
+      });
+      view.focus();
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => view.dispatch({ effects: jumpFlashEffect.of(null) }), JUMP_FLASH_MS);
+    });
+
     return () => {
+      clearTimeout(flashTimer);
       unregister();
+      unregisterRevealer();
       view.destroy();
       viewRef.current = null;
     };
