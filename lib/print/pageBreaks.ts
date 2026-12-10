@@ -156,6 +156,51 @@ export function headerForPage(
   return headers.find((h) => pageTop >= h.bodyTop && pageTop < h.bottom - 1) ?? null;
 }
 
+/** The line between two rows of a table, where a page may end. */
+export interface RowEdge {
+  /** Where the next row starts (px from the container top). */
+  y: number;
+  /** Width of the border drawn on the line; part of it lies below `y`. */
+  border: number;
+}
+
+/**
+ * Find the lines between table rows. With collapsed borders the line between
+ * two rows straddles the boundary, so a page cut exactly there drops the lower
+ * half of it and the table looks torn off rather than closed. Tables with
+ * separate borders keep each row's border inside the row and need nothing.
+ */
+export function findRowEdges(container: HTMLElement): RowEdge[] {
+  const contentEl = container.querySelector('.preview-content');
+  const view = container.ownerDocument.defaultView;
+  if (!contentEl || !view) return [];
+
+  const containerTop = container.getBoundingClientRect().top;
+  const edges: RowEdge[] = [];
+
+  contentEl.querySelectorAll('table').forEach((table) => {
+    if (view.getComputedStyle(table).borderCollapse !== 'collapse') return;
+    Array.from(table.rows).slice(1).forEach((row) => {
+      const border = Math.max(
+        0,
+        ...Array.from(row.cells).map((cell) => parseFloat(view.getComputedStyle(cell).borderTopWidth) || 0),
+      );
+      if (border > 0) edges.push({ y: row.getBoundingClientRect().top - containerTop, border });
+    });
+  });
+
+  return edges;
+}
+
+/**
+ * How far past a break at `y` a page should reach to show the whole line
+ * that closes the table there: the border's width when `y` is a line between
+ * rows, otherwise 0.
+ */
+export function closingBorderAt(y: number, edges: RowEdge[]): number {
+  return edges.find((edge) => Math.abs(edge.y - y) < 0.5)?.border ?? 0;
+}
+
 /**
  * Compute page-break Y positions that avoid splitting keep-together zones.
  *

@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildPrintDocument,
+  fitWideCode,
+  fitWideTables,
   getPrintGeometry,
   resolvePrintColors,
   toMonochrome,
@@ -231,5 +233,99 @@ describe('buildPrintDocument', () => {
 
   it('escapes what cleanTitle leaves behind', () => {
     expect(titleOf('Q1 & Q2')).toBe('Q1 &amp; Q2');
+  });
+});
+
+describe('fitWideTables', () => {
+  /**
+   * jsdom does no layout: the root is 600px wide, and each table is as wide
+   * as its columns need (`natural`) times its zoom, starting `left` px in.
+   */
+  function setup(tables: { natural: number; left?: number }[]) {
+    const root = document.createElement('div');
+    root.innerHTML = tables.map(() => '<table><tr><td>x</td></tr></table>').join('');
+    Object.defineProperty(root, 'clientWidth', { value: 600 });
+    root.getBoundingClientRect = () => ({ left: 0, right: 600, width: 600, top: 0, bottom: 0, height: 0 }) as DOMRect;
+    root.querySelectorAll('table').forEach((table, i) => {
+      const { natural, left = 0 } = tables[i];
+      table.getBoundingClientRect = () => {
+        const width = natural * (parseFloat(table.style.zoom) || 1);
+        return { left, right: left + width, width, top: 0, bottom: 0, height: 0 } as DOMRect;
+      };
+    });
+    document.body.appendChild(root);
+    return root;
+  }
+
+  it('zooms a table wider than the page down to the page width', () => {
+    const root = setup([{ natural: 800 }]);
+    fitWideTables(root);
+    const table = root.querySelector('table')!;
+    expect(parseFloat(table.style.zoom)).toBeCloseTo(0.75);
+    expect(table.getBoundingClientRect().width).toBeCloseTo(600);
+    root.remove();
+  });
+
+  it('fits an indented table into the room left of the margin', () => {
+    const root = setup([{ natural: 600, left: 40 }]);
+    fitWideTables(root);
+    expect(root.querySelector('table')!.getBoundingClientRect().right).toBeCloseTo(600);
+    root.remove();
+  });
+
+  it('leaves tables that already fit alone', () => {
+    const root = setup([{ natural: 600 }, { natural: 300 }]);
+    fitWideTables(root);
+    root.querySelectorAll('table').forEach((table) => expect(table.style.zoom).toBe(''));
+    root.remove();
+  });
+});
+
+describe('fitWideCode', () => {
+  /**
+   * jsdom does no layout: each code block is 600px wide, and its longest line
+   * (padding included) is `natural` px at 16px, scaling with the font size.
+   */
+  function setup(blocks: { natural: number }[]) {
+    const root = document.createElement('div');
+    root.innerHTML = blocks.map(() => '<pre style="font-size: 16px"><code>x</code></pre>').join('');
+    root.querySelectorAll('pre').forEach((pre, i) => {
+      Object.defineProperty(pre, 'clientWidth', { value: 600 });
+      Object.defineProperty(pre, 'scrollWidth', {
+        get: () => {
+          if (pre.style.whiteSpace === 'pre-wrap') return 600;
+          return Math.max(600, (blocks[i].natural * parseFloat(pre.style.fontSize)) / 16);
+        },
+      });
+    });
+    document.body.appendChild(root);
+    return root;
+  }
+
+  it('shrinks a block whose longest line is wider than the page until it fits', () => {
+    const root = setup([{ natural: 800 }]);
+    fitWideCode(root);
+    const pre = root.querySelector('pre')!;
+    expect(parseFloat(pre.style.fontSize)).toBeCloseTo(12);
+    expect(pre.scrollWidth).toBeLessThanOrEqual(601);
+    expect(pre.style.whiteSpace).toBe('');
+    root.remove();
+  });
+
+  it('leaves blocks that already fit alone', () => {
+    const root = setup([{ natural: 600 }, { natural: 200 }]);
+    fitWideCode(root);
+    root.querySelectorAll('pre').forEach((pre) => expect(pre.style.fontSize).toBe('16px'));
+    root.remove();
+  });
+
+  it('wraps at half size rather than shrinking a very long line further', () => {
+    const root = setup([{ natural: 2000 }]);
+    fitWideCode(root);
+    const pre = root.querySelector('pre')!;
+    expect(pre.style.fontSize).toBe('8px');
+    expect(pre.style.whiteSpace).toBe('pre-wrap');
+    expect(pre.style.overflowWrap).toBe('anywhere');
+    root.remove();
   });
 });

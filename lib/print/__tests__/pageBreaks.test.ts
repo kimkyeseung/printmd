@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
+  closingBorderAt,
   computePageBreaks,
+  findRowEdges,
   headerForPage,
   ZONE_PRIORITY,
   type KeepTogetherZone,
@@ -138,5 +140,63 @@ describe('headerForPage', () => {
     expect(headerForPage(1999.5, [header])).toBeNull();
     expect(headerForPage(2000, [header])).toBeNull();
     expect(headerForPage(0, [{ ...header, top: -40, bodyTop: 0 }])).toBeNull();
+  });
+});
+
+/** Give an element a fixed vertical box, as jsdom does no layout. */
+function placeAt(el: Element, top: number, height: number) {
+  el.getBoundingClientRect = () =>
+    ({ top, bottom: top + height, height, left: 0, right: 600, width: 600, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+}
+
+function tableDocument(borderCollapse: string) {
+  const container = document.createElement('div');
+  container.innerHTML = `<div class="preview-content"><table style="border-collapse: ${borderCollapse}">
+    <thead><tr><th style="border: 1px solid">h</th></tr></thead>
+    <tbody>
+      <tr><td style="border: 1px solid">a</td></tr>
+      <tr><td style="border: 2px solid">b</td></tr>
+    </tbody></table></div>`;
+  document.body.appendChild(container);
+  placeAt(container, 100, 500);
+  const rows = container.querySelectorAll('tr');
+  placeAt(rows[0], 100, 40);
+  placeAt(rows[1], 140, 40);
+  placeAt(rows[2], 180, 40);
+  return container;
+}
+
+describe('findRowEdges', () => {
+  it('finds the line above every row but the first, with its border width', () => {
+    const container = tableDocument('collapse');
+    expect(findRowEdges(container)).toEqual([
+      { y: 40, border: 1 },
+      { y: 80, border: 2 },
+    ]);
+    container.remove();
+  });
+
+  it('finds none in tables with separate borders, whose rows hold their own', () => {
+    const container = tableDocument('separate');
+    expect(findRowEdges(container)).toEqual([]);
+    container.remove();
+  });
+});
+
+describe('closingBorderAt', () => {
+  const edges = [
+    { y: 40, border: 1 },
+    { y: 80, border: 0.8 },
+  ];
+
+  it('reaches over the line when a page ends between rows', () => {
+    expect(closingBorderAt(40, edges)).toBe(1);
+    expect(closingBorderAt(80.2, edges)).toBe(0.8);
+  });
+
+  it('adds nothing when a page ends anywhere else', () => {
+    expect(closingBorderAt(60, edges)).toBe(0);
+    expect(closingBorderAt(41, edges)).toBe(0);
+    expect(closingBorderAt(40, [])).toBe(0);
   });
 });

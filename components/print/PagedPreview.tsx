@@ -10,14 +10,19 @@ import { mmToPx } from '@/lib/print/paperSizes';
 import {
   findKeepTogetherZones,
   findRepeatableHeaders,
+  findRowEdges,
   computePageBreaks,
+  closingBorderAt,
   headerForPage,
   type RepeatableHeader,
+  type RowEdge,
 } from '@/lib/print/pageBreaks';
 import { extractTitle, resolveTemplate } from '@/lib/print/headerFooter';
 import {
   buildPrintDocument,
+  fitWideCode,
   fitWideMath,
+  fitWideTables,
   getPrintGeometry,
   resolvePrintColors,
   waitForPrintDocument,
@@ -159,7 +164,10 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
 
       const { geometry: geo } = plan;
 
-      // Paper has no scrollbar: shrink formulas too wide to wrap so they fit.
+      // Paper has no scrollbar: shrink code, tables and formulas too wide to
+      // wrap so they fit across the page.
+      fitWideCode(root);
+      fitWideTables(root);
       fitWideMath(root);
 
       const contentHeightPx = root.scrollHeight;
@@ -167,7 +175,7 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
       const headers = findRepeatableHeaders(root, geo.pageContentHeightPx * 0.25);
       const breaks = computePageBreaks(contentHeightPx, geo.pageContentHeightPx, zones, headers);
 
-      renderPages(doc, root, breaks, headers, plan);
+      renderPages(doc, root, breaks, headers, findRowEdges(root), plan);
       if (cancelled) return;
 
       frame.style.height = `${
@@ -316,6 +324,7 @@ function renderPages(
   root: HTMLElement,
   breaks: number[],
   headers: RepeatableHeader[],
+  rowEdges: RowEdge[],
   ctx: RenderPagesContext
 ): void {
   const { geometry, settings, docTitle, headerFooterColor } = ctx;
@@ -359,7 +368,10 @@ function renderPages(
 
     const room = geometry.pageContentHeightPx - (tableHeader?.height ?? 0);
     const next = breaks[page + 1];
-    viewport.appendChild(sliceAt(pageTop, next === undefined ? room : Math.min(room, next - pageTop)));
+    // A page ending between table rows reaches down over the line between
+    // them, so the table is closed off at the foot of the page.
+    const height = next === undefined ? room : Math.min(room, next - pageTop + closingBorderAt(next, rowEdges));
+    viewport.appendChild(sliceAt(pageTop, height));
     sheet.appendChild(viewport);
 
     if (settings.footer.enabled) {
