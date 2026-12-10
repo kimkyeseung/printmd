@@ -111,14 +111,14 @@ export const Header = memo(function Header({
 
   return (
     <header
-      className="flex h-11 min-w-0 items-center justify-between border-b border-[var(--ui-border)] px-1.5 sm:px-4"
+      className="flex h-11 min-w-0 items-center justify-between border-b border-[var(--ui-border)] px-1 sm:px-4"
       role="banner"
     >
       {/* Logo */}
       <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1.5">
           <Image src="/icon.svg" alt={t.logoAlt} width={24} height={24} className="rounded" />
-          <span className="hidden text-base font-semibold sm:inline sm:text-lg">printmd</span>
+          <span className="hidden text-lg font-semibold md:inline">printmd</span>
         </div>
 
         {/* View mode toggle */}
@@ -129,7 +129,7 @@ export const Header = memo(function Header({
         >
           <button
             onClick={() => onViewModeChange('editor')}
-            className={`rounded px-1.5 py-1 text-xs sm:px-2 ${
+            className={`rounded px-1.5 py-1 text-xs sm:whitespace-nowrap sm:px-2 ${
               viewMode === 'editor'
                 ? 'bg-[var(--ui-bg-hover)]'
                 : 'hover:bg-[var(--ui-bg-hover)]'
@@ -144,7 +144,7 @@ export const Header = memo(function Header({
           </button>
           <button
             onClick={() => onViewModeChange('split')}
-            className={`hidden md:block rounded px-1.5 py-1 text-xs sm:px-2 ${
+            className={`hidden md:block rounded px-1.5 py-1 text-xs sm:whitespace-nowrap sm:px-2 ${
               viewMode === 'split'
                 ? 'bg-[var(--ui-bg-hover)]'
                 : 'hover:bg-[var(--ui-bg-hover)]'
@@ -158,7 +158,7 @@ export const Header = memo(function Header({
           </button>
           <button
             onClick={() => onViewModeChange('preview')}
-            className={`rounded px-1.5 py-1 text-xs sm:px-2 ${
+            className={`rounded px-1.5 py-1 text-xs sm:whitespace-nowrap sm:px-2 ${
               viewMode === 'preview'
                 ? 'bg-[var(--ui-bg-hover)]'
                 : 'hover:bg-[var(--ui-bg-hover)]'
@@ -175,9 +175,13 @@ export const Header = memo(function Header({
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-0.5 sm:gap-1">
-        {/* Keyboard shortcuts help */}
-        <div className="relative hidden sm:block">
+      {/* Phones: the icon buttons sit flush with a little less padding, and
+          the divider and slide mode give up their room, so the bar fits in
+          360px. */}
+      <div className="flex items-center sm:gap-1">
+        {/* Keyboard shortcuts help: for keyboards, so it gives up its room
+            first on narrow screens. */}
+        <div className="relative hidden lg:block">
           <button
             onClick={() => setShowShortcuts(!showShortcuts)}
             onBlur={() => setTimeout(() => setShowShortcuts(false), 200)}
@@ -217,16 +221,17 @@ export const Header = memo(function Header({
           <button
             onClick={() => setShowOpen(!showOpen)}
             onBlur={() => setTimeout(() => setShowOpen(false), 200)}
-            className="rounded px-2 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-3 sm:text-sm flex items-center gap-1"
+            className="flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-2 sm:text-sm xl:px-3"
             aria-label={t.openOptions}
+            title={t.openOptions}
             aria-expanded={showOpen}
             aria-haspopup="true"
           >
-            <span className="hidden sm:inline">{t.open}</span>
-            <svg className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <span className="hidden xl:inline">{t.open}</span>
+            <svg className="h-4 w-4 xl:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
             </svg>
-            <svg className="h-3 w-3 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-3 w-3 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -297,16 +302,17 @@ export const Header = memo(function Header({
           <button
             onClick={() => setShowSave(!showSave)}
             onBlur={() => setTimeout(() => setShowSave(false), 200)}
-            className="rounded px-2 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-3 sm:text-sm flex items-center gap-1"
+            className="flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-2 sm:text-sm xl:px-3"
             aria-label={t.saveOptions}
+            title={t.saveOptions}
             aria-expanded={showSave}
             aria-haspopup="true"
           >
-            <span className="hidden sm:inline">{t.save}</span>
-            <svg className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <span className="hidden xl:inline">{t.save}</span>
+            <svg className="h-4 w-4 xl:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3h11l3 3v13a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM8 3v5h7V3M8 21v-7h8v7" />
             </svg>
-            <svg className="h-3 w-3 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-3 w-3 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -371,7 +377,7 @@ export const Header = memo(function Header({
         {onHistoryClick && (
           <button
             onClick={onHistoryClick}
-            className={`rounded px-2 py-1.5 hover:bg-[var(--ui-bg-hover)] ${
+            className={`rounded px-1.5 py-1.5 hover:bg-[var(--ui-bg-hover)] sm:px-2 ${
               isHistoryPanelOpen ? 'bg-[var(--ui-bg-hover)] text-[var(--foreground)]' : 'text-[var(--ui-text-muted)] hover:text-[var(--foreground)]'
             }`}
             aria-label={historyText.history.title}
@@ -389,16 +395,17 @@ export const Header = memo(function Header({
           <button
             onClick={() => setShowDownload(!showDownload)}
             onBlur={() => setTimeout(() => setShowDownload(false), 200)}
-            className="rounded px-2 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-3 sm:text-sm flex items-center gap-1"
+            className="flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-2 sm:text-sm xl:px-3"
             aria-label={t.downloadOptions}
+            title={t.downloadOptions}
             aria-expanded={showDownload}
             aria-haspopup="true"
           >
-            <span className="hidden sm:inline">{t.download}</span>
-            <svg className="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <span className="hidden xl:inline">{t.download}</span>
+            <svg className="h-4 w-4 xl:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
-            <svg className="h-3 w-3 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-3 w-3 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -440,30 +447,31 @@ export const Header = memo(function Header({
         {/* Share button */}
         <button
           onClick={onShareClick}
-          className="rounded px-2 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-3 sm:text-sm flex items-center gap-1"
+          className="flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-2 sm:text-sm xl:px-3"
           aria-label={t.shareDocument}
           title={t.shareDocument}
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
-          <span className="hidden sm:inline">{t.share}</span>
+          <span className="hidden xl:inline">{t.share}</span>
         </button>
 
-        <div className="mx-0.5 h-5 w-px bg-[var(--ui-border)] sm:mx-1" aria-hidden="true" />
+        <div className="mx-1 hidden h-5 w-px bg-[var(--ui-border)] sm:block" aria-hidden="true" />
 
         {/* Theme dropdown (app UI theme) */}
         <div className="relative">
           <button
             onClick={() => setShowTheme(!showTheme)}
             onBlur={() => setTimeout(() => setShowTheme(false), 200)}
-            className="rounded px-2 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-3 sm:text-sm flex items-center gap-1"
+            className="flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-2 sm:text-sm xl:px-3"
             aria-label={t.theme}
+            title={t.theme}
             aria-expanded={showTheme}
             aria-haspopup="true"
           >
             {isHydrated ? <ThemeIcon theme={resolvedTheme} /> : null}
-            <svg className="h-3 w-3 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-3 w-3 hidden xl:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -525,7 +533,7 @@ export const Header = memo(function Header({
         {isHydrated && hasSlides && (
           <button
             onClick={onSlideMode}
-            className="rounded px-2 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-3 sm:text-sm flex items-center gap-1"
+            className="hidden items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)] sm:px-2 sm:text-sm sm:flex xl:px-3"
             aria-label={t.presentationMode}
             title={t.presentationMode}
           >
@@ -533,14 +541,14 @@ export const Header = memo(function Header({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5l7 5-7 5V5z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h18v14H3z" />
             </svg>
-            <span className="hidden sm:inline">{t.slides}</span>
+            <span className="hidden xl:inline">{t.slides}</span>
           </button>
         )}
 
-        {/* Style: secondary. Export is the one primary action in the bar. */}
+        {/* Style: secondary. Print is the one primary action in the bar. */}
         <button
           onClick={onStylePanelToggle}
-          className={`ml-0.5 flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-medium sm:px-3 sm:text-sm ${
+          className={`ml-0.5 flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-1.5 text-xs font-medium sm:text-sm lg:px-3 ${
             isStylePanelOpen
               ? 'border-[var(--printmd-link-color,#2563eb)] bg-[var(--ui-bg-hover)]'
               : 'border-[var(--ui-border)] hover:bg-[var(--ui-bg-hover)]'
@@ -552,24 +560,13 @@ export const Header = memo(function Header({
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
           </svg>
-          <span className="hidden sm:inline">{t.style}</span>
+          <span className="hidden lg:inline">{t.style}</span>
         </button>
-        <button
-          onClick={onDirectPrintClick}
-          className="ml-0.5 hidden items-center gap-1.5 rounded-lg border border-[var(--ui-border)] px-2 py-1.5 text-sm font-medium hover:bg-[var(--ui-bg-hover)] lg:flex xl:px-3"
-          aria-label={t.print}
-          title={t.printNow}
-        >
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-          {/* The bar is full at narrower widths: icon only below xl, and not
-              shown below lg, where Export PDF still prints from the preview. */}
-          <span className="hidden xl:inline">{t.print}</span>
-        </button>
+        {/* Export PDF: secondary next to Print. Below lg it is the only way to
+            print, so it keeps the primary look there. */}
         <button
           onClick={onPrintClick}
-          className="ml-1 flex items-center gap-1.5 rounded-lg bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-700 sm:px-3 sm:text-sm"
+          className="ml-0.5 flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent bg-blue-600 px-2 py-1.5 text-xs font-medium text-white hover:bg-blue-700 sm:px-3 sm:text-sm lg:border-[var(--ui-border)] lg:bg-transparent lg:text-inherit lg:hover:bg-[var(--ui-bg-hover)]"
           // The visible label is the accessible name, so voice control users
           // can say what they see; the tooltip carries the longer description.
           aria-label={t.exportPdf}
@@ -579,6 +576,20 @@ export const Header = memo(function Header({
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
           <span className="hidden sm:inline">{t.exportPdf}</span>
+        </button>
+        {/* Print: the primary action, last in the bar. */}
+        <button
+          onClick={onDirectPrintClick}
+          className="ml-1 hidden items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-2 py-1.5 text-sm font-medium text-white hover:bg-blue-700 lg:flex xl:px-3"
+          aria-label={t.print}
+          title={t.printNow}
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          {/* The bar is full at narrower widths: icon only below xl, and not
+              shown below lg, where Export PDF still prints from the preview. */}
+          <span className="hidden xl:inline">{t.print}</span>
         </button>
       </div>
     </header>
