@@ -54,10 +54,10 @@ export const CHANGELOG: ChangelogEntry[] = [
       ja: 'PDF で表がページの境目で切れないように、長い数式の折り返し、ダブルクリックで原文へ',
     },
     summary: {
-      ko: 'PDF로 저장할 때 쪽 경계에 걸린 표 행이 반으로 잘리지 않고 다음 쪽으로 넘어가며, 다음 쪽 맨 위에는 표의 머리글 행이 다시 나옵니다. 긴 수식은 가로 스크롤 대신 연산자 위치에서 줄을 바꿉니다. 미리보기에서 고칠 곳을 더블클릭하면 편집기가 그 부분의 마크다운으로 이동하고, 편집기에서는 Ctrl/⌘ + F로 문서 안을 찾고 바꿀 수 있어 긴 문서에서도 고칠 곳을 바로 찾을 수 있습니다.',
-      en: "When you save a PDF, a table row that falls on a page boundary moves to the next page whole instead of being cut in half, and the table's header row appears again at the top of that page. Long formulas wrap at operators instead of scrolling sideways. Double-click a spot in the preview and the editor jumps to its Markdown, and Ctrl/⌘ + F finds and replaces text in the editor, so the line to fix in a long document is quick to reach.",
-      zh: '保存 PDF 时，落在分页处的表格行不再被截成两半，而是整行移到下一页，下一页顶部还会再次显示表头行。长公式会在运算符处换行，不再出现横向滚动。在预览中双击要修改的地方，编辑器就会跳到对应的 Markdown；在编辑器中按 Ctrl/⌘ + F 可以查找和替换，长文档也能马上找到要改的地方。',
-      ja: 'PDF に保存するとき、ページの境目にかかった表の行は半分に切れずに次のページへ送られ、次のページの先頭には表の見出し行がもう一度表示されます。長い数式は横スクロールではなく演算子の位置で折り返します。プレビューで直したいところをダブルクリックするとエディターがその部分の Markdown へ移動し、エディターでは Ctrl/⌘ + F で検索・置換できるので、長い文書でも直す場所がすぐに見つかります。',
+      ko: 'PDF로 저장할 때 쪽 경계에 걸린 표 행이 반으로 잘리지 않고 다음 쪽으로 넘어가며, 다음 쪽 맨 위에는 표의 머리글 행이 다시 나옵니다. 종이보다 넓은 표와 코드 블록은 종이 폭에 맞게 줄이고, 긴 수식은 가로 스크롤 대신 연산자 위치에서 줄을 바꿉니다. 미리보기에서 고칠 곳을 더블클릭하면 편집기가 그 부분의 마크다운으로 이동하고, 편집기에서는 Ctrl/⌘ + F로 문서 안을 찾고 바꿀 수 있습니다. 상단의 인쇄 버튼을 누르면 미리보기 창 없이 바로 인쇄합니다.',
+      en: "When you save a PDF, a table row that falls on a page boundary moves to the next page whole instead of being cut in half, and the table's header row appears again at the top of that page. Tables and code blocks wider than the paper are scaled down to fit it, and long formulas wrap at operators instead of scrolling sideways. Double-click a spot in the preview and the editor jumps to its Markdown, and Ctrl/⌘ + F finds and replaces text in the editor. The Print button at the top prints right away, without the preview.",
+      zh: '保存 PDF 时，落在分页处的表格行不再被截成两半，而是整行移到下一页，下一页顶部还会再次显示表头行。比纸张更宽的表格和代码块会缩小到纸张宽度，长公式会在运算符处换行，不再横向滚动。在预览中双击要修改的地方，编辑器就会跳到对应的 Markdown；在编辑器中按 Ctrl/⌘ + F 可以查找和替换。点击顶部的“打印”按钮，无需打开预览即可直接打印。',
+      ja: 'PDF に保存するとき、ページの境目にかかった表の行は半分に切れずに次のページへ送られ、次のページの先頭には表の見出し行がもう一度表示されます。用紙より幅の広い表やコードブロックは用紙の幅に合わせて縮小し、長い数式は横スクロールではなく演算子の位置で折り返します。プレビューで直したいところをダブルクリックするとエディターがその部分の Markdown へ移動し、エディターでは Ctrl/⌘ + F で検索・置換できます。上部の「印刷」ボタンを押せば、プレビューを開かずにすぐ印刷できます。',
     },
     images: [
       {
@@ -78,12 +78,12 @@ export const CHANGELOG: ChangelogEntry[] = [
       },
       {
         name: 'pdf-table-pages',
-        size: { ko: [1226, 830], en: [1226, 842] },
+        size: { ko: [1226, 770], en: [1226, 818] },
         alt: {
-          ko: 'PDF 저장 미리보기에서 1쪽과 2쪽의 경계: 1쪽은 "8 / 분당" 행까지 온전히 끝나고 그 아래에 쪽 번호 1 / 2가 있으며, 2쪽은 머리말(3분기 지점별 매출, 날짜) 아래에 "월 · 지점 · 매출 · 담당자 의견" 머리글 행이 다시 나온 뒤 "8 / 일산" 행부터 이어짐',
-          en: 'The boundary between pages 1 and 2 in the Export PDF preview: page 1 ends after the whole "Aug / Denver" row, whose note runs onto two lines, above the page number 1 / 3. Page 2 starts with the page header (Q3 sales by branch and the date), then the "Month · Branch · Sales · Manager notes" header row again, then continues from the "Aug / Austin" row',
-          zh: '“导出 PDF”预览中第 1 页与第 2 页的交界：第 1 页在完整的“Aug / Denver”行（备注占两行）之后结束，下方是页码 1 / 3；第 2 页在页眉（Q3 sales by branch 和日期）下方再次显示“Month · Branch · Sales · Manager notes”表头行，然后从“Aug / Austin”行继续',
-          ja: '「PDF出力」プレビューの1ページ目と2ページ目の境目：1ページ目はメモが2行にわたる「Aug / Denver」の行まで欠けずに終わり、その下にページ番号 1 / 3 があります。2ページ目はヘッダー（Q3 sales by branch と日付）の下に「Month · Branch · Sales · Manager notes」の見出し行がもう一度表示され、「Aug / Austin」の行から続きます',
+          ko: 'PDF 저장 미리보기에서 1쪽과 2쪽의 경계: 1쪽은 "8 / 일산" 행까지 온전히 끝나고 그 아래에 표의 아래 테두리가 그어져 있으며, 2쪽은 맨 위에 "월 · 지점 · 매출 · 담당자 의견" 머리글 행이 다시 나온 뒤 "8 / 수원" 행부터 이어짐',
+          en: 'The boundary between pages 1 and 2 in the Export PDF preview: page 1 ends after the whole "Aug / Austin" row, with the table\'s bottom border drawn under it. Page 2 starts with the "Month · Branch · Sales · Manager notes" header row again, then continues from the "Aug / Chicago" row',
+          zh: '“导出 PDF”预览中第 1 页与第 2 页的交界：第 1 页在完整的“Aug / Austin”行之后结束，下方画有表格的下边框；第 2 页顶部再次显示“Month · Branch · Sales · Manager notes”表头行，然后从“Aug / Chicago”行继续',
+          ja: '「PDF出力」プレビューの1ページ目と2ページ目の境目：1ページ目は「Aug / Austin」の行まで欠けずに終わり、その下に表の下の罫線が引かれています。2ページ目は先頭に「Month · Branch · Sales · Manager notes」の見出し行がもう一度表示され、「Aug / Chicago」の行から続きます',
         },
         caption: {
           ko: 'PDF로 저장할 때 표 행이 쪽 경계에서 잘리지 않고, 다음 쪽 맨 위에 머리글 행이 다시 나옵니다.',
@@ -100,6 +100,13 @@ export const CHANGELOG: ChangelogEntry[] = [
         'Jump to source: double-click the preview and the editor moves to that spot in the Markdown, selects the word you double-clicked and briefly highlights the line, inside code blocks too. With the view set to Preview, double-clicking still edits the block in place.',
         '双击定位源码：在预览中双击，编辑器会跳到对应的 Markdown 位置，选中双击的词并短暂突出显示该行，代码块中也一样。视图设为“预览”时，双击仍会在原处编辑该段落。',
         'ダブルクリックで原文へ：プレビューをダブルクリックすると、エディターがその部分の Markdown へ移動し、ダブルクリックした語を選択してその行を短く強調します。コードブロックの中でも同じです。表示を「プレビュー」にしているときは、これまでどおりその場で編集できます。',
+      ),
+      c(
+        'new',
+        '바로 인쇄: 상단 "PDF 저장" 옆의 "인쇄" 버튼을 누르면 미리보기 창 없이 지금 용지·여백·머리글·바닥글 설정 그대로 인쇄 창이 열립니다. 창이 좁을 때는 버튼이 보이지 않으니 "PDF 저장"에서 인쇄하세요.',
+        'Print right away: the Print button next to Export PDF opens the print dialog without the preview, using your current paper, margin, header and footer settings. In a narrow window the button is hidden; print from Export PDF there.',
+        '直接打印：点击顶部“导出 PDF”旁的“打印”按钮，无需打开预览，即可按当前的纸张、页边距、页眉和页脚设置打开打印对话框。窗口较窄时不显示该按钮，请通过“导出 PDF”打印。',
+        'すぐに印刷：上部の「PDF出力」の横にある「印刷」ボタンを押すと、プレビューを開かずに、今の用紙・余白・ヘッダー・フッターの設定のまま印刷ダイアログが開きます。ウィンドウが狭いときはボタンが表示されないので、「PDF出力」から印刷してください。',
       ),
       c(
         'new',
@@ -128,6 +135,13 @@ export const CHANGELOG: ChangelogEntry[] = [
         'Fixed table rows being cut in half at page boundaries when saving a PDF. Lines of text, images and formulas also move to the next page instead of being cut.',
         '修复了保存 PDF 时表格行在分页处被截成两半的问题。文字行、图片和公式也不会在分页处被截断，而是移到下一页。',
         'PDF に保存するとき、ページの境目にかかった表の行が半分に切れていた問題を修正しました。文字の行、画像、数式も境目で切れずに次のページへ送られます。',
+      ),
+      c(
+        'fixed',
+        'PDF로 저장할 때 종이보다 넓은 표와 코드 블록의 오른쪽이 잘리던 문제를 고쳤습니다. 이제 종이 폭에 맞게 줄이고, 아주 긴 코드 줄은 절반 크기에서 줄을 바꿉니다. 다음 쪽으로 이어지는 표는 쪽 끝에 아래 테두리까지 그려 보여 줍니다.',
+        'Fixed tables and code blocks wider than the paper being cut off on the right in a saved PDF. They are now scaled down to the paper width, and a very long line of code wraps at half size. A table that continues on the next page shows its bottom border at the foot of the page.',
+        '修复了保存 PDF 时比纸张更宽的表格和代码块右侧被截断的问题。现在它们会缩小到纸张宽度，特别长的代码行会在缩小到一半时换行。延续到下一页的表格会在页面底部画出下边框。',
+        'PDF に保存するとき、用紙より幅の広い表やコードブロックの右側が切れていた問題を修正しました。今は用紙の幅に合わせて縮小し、とても長いコードの行は半分の大きさで折り返します。次のページに続く表は、ページの下端に下の罫線まで表示します。',
       ),
     ],
   },
