@@ -22,17 +22,14 @@ import type {
 } from '@/types/style';
 import type { PrintSettings } from '@/types/print';
 
-/** Space (mm) reserved inside the top/bottom margin for header/footer text. */
-export const HEADER_FOOTER_HEIGHT_MM = 5;
+/**
+ * Space (mm) the header or footer takes from the page inside the margins:
+ * its line of text and a gap of about 3.5mm between it and the body text.
+ */
+export const HEADER_FOOTER_HEIGHT_MM = 8;
 
 /** Header/footer text size, in points. */
 export const HEADER_FOOTER_FONT_SIZE_PT = 9;
-
-/** Distance (mm) from the top margin to the header text's vertical centre. */
-export const HEADER_BASELINE_OFFSET_MM = 3;
-
-/** Distance (mm) above the bottom margin of the footer text's vertical centre. */
-export const FOOTER_BASELINE_OFFSET_MM = 1;
 
 /**
  * Line-box height (mm) of a rendered header/footer line.
@@ -40,6 +37,15 @@ export const FOOTER_BASELINE_OFFSET_MM = 1;
  */
 export const HEADER_FOOTER_LINE_HEIGHT_MM =
   (HEADER_FOOTER_FONT_SIZE_PT * 1.4 * 25.4) / 72;
+
+/**
+ * Distance (mm) from the top margin to the header text's vertical centre:
+ * the header line sits right at the margin, the gap below it.
+ */
+export const HEADER_BASELINE_OFFSET_MM = HEADER_FOOTER_LINE_HEIGHT_MM / 2;
+
+/** Distance (mm) above the bottom margin of the footer text's vertical centre. */
+export const FOOTER_BASELINE_OFFSET_MM = HEADER_FOOTER_LINE_HEIGHT_MM / 2;
 
 /** The element both paths measure and render: a block child of `<body>`. */
 export const PRINT_ROOT_CLASS = 'print-root';

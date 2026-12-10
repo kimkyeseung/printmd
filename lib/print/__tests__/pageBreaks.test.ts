@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   closingBorderAt,
   computePageBreaks,
+  findForcedBreaks,
   findRowEdges,
   headerForPage,
   ZONE_PRIORITY,
@@ -120,6 +121,67 @@ describe('computePageBreaks', () => {
     expect(computePageBreaks(2500, 1000, zones)).toEqual([0, 1000, 2000]);
   });
 
+  it('moves a picture that fits on a page to the next one, however far', () => {
+    const zones: KeepTogetherZone[] = [{ top: 600, bottom: 1300, priority: ZONE_PRIORITY.atomic }];
+    expect(computePageBreaks(2500, 1000, zones)[1]).toBe(600);
+  });
+
+  it('takes the heading above a picture along with it', () => {
+    const zones: KeepTogetherZone[] = [
+      { top: 500, bottom: 1300, priority: ZONE_PRIORITY.heading },
+      { top: 500, bottom: 540, priority: ZONE_PRIORITY.line },
+      { top: 560, bottom: 1300, priority: ZONE_PRIORITY.atomic },
+    ];
+    expect(computePageBreaks(2500, 1000, zones)[1]).toBe(500);
+  });
+
+  it('leaves a heading with a picture behind when both cannot fit on one page', () => {
+    const zones: KeepTogetherZone[] = [
+      { top: 100, bottom: 1150, priority: ZONE_PRIORITY.heading },
+      { top: 200, bottom: 1150, priority: ZONE_PRIORITY.atomic },
+    ];
+    expect(computePageBreaks(2500, 1000, zones)[1]).toBe(200);
+  });
+
+  it('keeps a heading with its first line even past the usual limit', () => {
+    // The heading's own keep-with-next zone gives up, the firmer one holds.
+    const zones: KeepTogetherZone[] = [
+      { top: 700, bottom: 1020, priority: ZONE_PRIORITY.heading },
+      { top: 990, bottom: 1020, priority: ZONE_PRIORITY.line },
+    ];
+    expect(computePageBreaks(2500, 1000, zones)[1]).toBe(700);
+  });
+
+  it('starts a page at its first line rather than on the margin above it', () => {
+    const zones: KeepTogetherZone[] = [
+      { top: 960, bottom: 990, priority: ZONE_PRIORITY.line },
+      { top: 1020, bottom: 1050, priority: ZONE_PRIORITY.line },
+    ];
+    expect(computePageBreaks(2500, 1000, zones)[1]).toBe(1020);
+  });
+
+  it('fits a picture on the next page when the break falls just above it', () => {
+    // Starting the next page at 1000 would leave the 990px picture 10px short.
+    const zones: KeepTogetherZone[] = [{ top: 1010, bottom: 2000, priority: ZONE_PRIORITY.atomic }];
+    expect(computePageBreaks(3000, 1000, zones)).toEqual([0, 1010, 2010]);
+  });
+
+  it('keeps a long blank stretch at the top of a page', () => {
+    const zones: KeepTogetherZone[] = [{ top: 1500, bottom: 1530, priority: ZONE_PRIORITY.line }];
+    expect(computePageBreaks(2500, 1000, zones)[1]).toBe(1000);
+  });
+
+  it('starts a new page at each page break marker', () => {
+    expect(computePageBreaks(2500, 1000, [], [], [600])).toEqual([0, 600, 1600]);
+    expect(computePageBreaks(500, 1000, [], [], [300])).toEqual([0, 300]);
+    expect(computePageBreaks(2500, 1000, [], [], [300, 700])).toEqual([0, 300, 700, 1700]);
+  });
+
+  it('adds no blank page for a marker where a page already starts or at the end', () => {
+    expect(computePageBreaks(2500, 1000, [], [], [0, 1000])).toEqual([0, 1000, 2000]);
+    expect(computePageBreaks(500, 1000, [], [], [500])).toEqual([0]);
+  });
+
   it('leaves room for a repeated table header on continuation pages', () => {
     const header: RepeatableHeader = { top: 500, height: 40, bodyTop: 540, bottom: 2600 };
     // Page 2 starts inside the table, so it holds 960px of rows after the header.
@@ -179,6 +241,22 @@ describe('findRowEdges', () => {
   it('finds none in tables with separate borders, whose rows hold their own', () => {
     const container = tableDocument('separate');
     expect(findRowEdges(container)).toEqual([]);
+    container.remove();
+  });
+});
+
+describe('findForcedBreaks', () => {
+  it('breaks at the top of whatever follows each marker', () => {
+    const container = document.createElement('div');
+    container.innerHTML = `<div class="preview-content">
+      <p>a</p><div class="page-break"></div><h2>b</h2>
+      <blockquote><p>c</p><div class="page-break"></div></blockquote><p>d</p>
+      <p>e</p><div class="page-break"></div></div>`;
+    document.body.appendChild(container);
+    placeAt(container, 100, 900);
+    placeAt(container.querySelector('h2')!, 300, 40);
+    placeAt(container.querySelectorAll('p')[2], 600, 40);
+    expect(findForcedBreaks(container)).toEqual([200, 500]);
     container.remove();
   });
 });

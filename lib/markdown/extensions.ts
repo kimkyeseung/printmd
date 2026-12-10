@@ -10,6 +10,9 @@
  *                        exactly like GitHub's > [!TIP] alerts
  *   :::details Summary   collapsible block (VitePress)
  *   [TOC] / [[toc]]      table of contents (Typora, markdown-it-toc)
+ *   page breaks          <div style="page-break-after: always"></div>,
+ *                        <!-- pagebreak -->, \newpage (Pandoc): a line of its own
+ *                        that starts a new page in the PDF
  *   heading ids          `## Install` gets id="install" as on GitHub, so
  *                        [link](#install) jumps to it
  *
@@ -350,12 +353,54 @@ function headingPlugin(md: MarkdownIt) {
   });
 }
 
+// --- Page breaks --------------------------------------------------------------
+
+/** The element a page break marker becomes; the PDF starts a new page after it. */
+export const PAGE_BREAK_CLASS = 'page-break';
+
+/**
+ * Page break markers in the forms other tools print: an element whose inline
+ * style breaks the page (most Markdown-to-PDF tools), a `<!-- pagebreak -->`
+ * comment, or Pandoc's `\newpage` / `\pagebreak`. Inline styles are stripped
+ * by the sanitizer, so each becomes a plain marker the paginator looks for.
+ */
+const PAGE_BREAK_HTML_RE =
+  /^\s*<(div|p|span|hr|br)\b[^>]*\bstyle\s*=\s*(["'])[^"']*\b(?:page-break-(?:before|after)\s*:\s*always|break-(?:before|after)\s*:\s*page)\b[^"']*\2[^>]*>\s*(?:<\/\1>\s*)?$/i;
+const PAGE_BREAK_COMMENT_RE = /^\s*<!--\s*(?:page[\s-]?break|new[\s-]?page)\s*-->\s*$/i;
+const PAGE_BREAK_TEX_RE = /^\\(?:newpage|pagebreak|clearpage)$/;
+
+function pageBreakPlugin(md: MarkdownIt) {
+  md.core.ruler.push('page_breaks', (state: StateCore) => {
+    const { tokens } = state;
+    const marker = (source: Token) => {
+      const token = new state.Token('html_block', '', 0);
+      token.content = `<div class="${PAGE_BREAK_CLASS}"${lineAttrs(source)}></div>\n`;
+      token.map = source.map;
+      return token;
+    };
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i];
+      if (token.type === 'html_block') {
+        if (PAGE_BREAK_HTML_RE.test(token.content) || PAGE_BREAK_COMMENT_RE.test(token.content)) {
+          tokens[i] = marker(token);
+        }
+      } else if (token.type === 'paragraph_open') {
+        const inline = tokens[i + 1];
+        if (inline?.type === 'inline' && PAGE_BREAK_TEX_RE.test(inline.content.trim())) {
+          tokens.splice(i, 3, marker(token));
+        }
+      }
+    }
+  });
+}
+
 export function extensionsPlugin(md: MarkdownIt) {
   md.inline.ruler.after('emphasis', 'sub', scriptRule('~', 'sub'));
   md.inline.ruler.after('emphasis', 'sup', scriptRule('^', 'sup'));
   md.use(mathPlugin);
   md.use(containerPlugin);
   md.use(headingPlugin);
+  md.use(pageBreakPlugin);
 }
 
 /** Register after the line-annotation plugin; see fencePlugin. */

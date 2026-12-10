@@ -137,6 +137,42 @@ describe('mermaid', () => {
   });
 });
 
+describe('page breaks', () => {
+  const marker = /<div class="page-break"[^>]*><\/div>/g;
+  const breaks = (md: string) => render(md).match(marker)?.length ?? 0;
+
+  it('turns the usual page break markers into one marker each', () => {
+    for (const line of [
+      '<div style="page-break-after: always"></div>',
+      "<div style='page-break-after:always;'></div>",
+      '<div style="page-break-before: always"></div>',
+      '<div style="break-after: page"></div>',
+      '<p style="page-break-after: always">',
+      '<hr style="page-break-after: always">',
+      '<!-- pagebreak -->',
+      '<!-- page-break -->',
+      '<!-- PAGE BREAK -->',
+      '<!-- newpage -->',
+      '\\newpage',
+      '\\pagebreak',
+    ]) {
+      expect(breaks(`before\n\n${line}\n\nafter`), line).toBe(1);
+    }
+  });
+
+  it('keeps the text on both sides', () => {
+    const html = render('before\n\n<!-- pagebreak -->\n\nafter');
+    expect(html).toMatch(/<p[^>]*>before<\/p>\s*<div class="page-break"[^>]*><\/div>\s*<p[^>]*>after<\/p>/);
+  });
+
+  it('leaves other HTML, comments and text alone', () => {
+    expect(breaks('<div style="color: red">x</div>')).toBe(0);
+    expect(breaks('<!-- a note about page breaks -->')).toBe(0);
+    expect(breaks('Use \\newpage to break the page.')).toBe(0);
+    expect(breaks('```\n\\newpage\n<!-- pagebreak -->\n```')).toBe(0);
+  });
+});
+
 describe('sanitizer', () => {
   it('keeps <kbd>, <details>, and ordered list starts', () => {
     const html = render('<kbd>Ctrl</kbd>\n\n<details><summary>s</summary>x</details>\n\n3. three');

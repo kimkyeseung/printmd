@@ -75,8 +75,8 @@ describe('getPrintGeometry', () => {
 
   it('reserves space for an enabled header and footer', () => {
     const geometry = getPrintGeometry(settings);
-    // 297 - 20 - 20 - 5 - 5
-    expect(geometry.pageContentHeightMm).toBe(247);
+    // 297 - 20 - 20 - 8 - 8
+    expect(geometry.pageContentHeightMm).toBe(241);
     expect(geometry.contentTopMm).toBe(20 + HEADER_FOOTER_HEIGHT_MM);
   });
 

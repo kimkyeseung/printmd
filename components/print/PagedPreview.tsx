@@ -8,6 +8,7 @@ import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { useStyleStore } from '@/stores';
 import { mmToPx } from '@/lib/print/paperSizes';
 import {
+  findForcedBreaks,
   findKeepTogetherZones,
   findRepeatableHeaders,
   findRowEdges,
@@ -18,6 +19,7 @@ import {
   type RowEdge,
 } from '@/lib/print/pageBreaks';
 import { extractTitle, resolveTemplate } from '@/lib/print/headerFooter';
+import { anchorOnPage, blocksInRange, SLICE_OVERDRAW_PX, type BlockExtent } from '@/lib/print/pageSlices';
 import {
   buildPrintDocument,
   fitWideCode,
@@ -182,7 +184,13 @@ export function PagedPreview({ markdown, styles, settings, ref, onRendered }: Pa
       const contentHeightPx = root.scrollHeight;
       const zones = findKeepTogetherZones(root, geo.pageContentHeightPx * 0.4);
       const headers = findRepeatableHeaders(root, geo.pageContentHeightPx * 0.25);
-      const breaks = computePageBreaks(contentHeightPx, geo.pageContentHeightPx, zones, headers);
+      const breaks = computePageBreaks(
+        contentHeightPx,
+        geo.pageContentHeightPx,
+        zones,
+        headers,
+        findForcedBreaks(root),
+      );
 
       renderPages(doc, root, breaks, headers, findRowEdges(root), plan);
       if (cancelled) return;
@@ -276,6 +284,12 @@ function buildPagedCss(geometry: ReturnType<typeof getPrintGeometry>, background
   position: relative;
   overflow: hidden;
 }
+/* A picture taller than a page would be cut across sheets: fit it on one. */
+.${PRINT_ROOT_CLASS} img,
+.${PRINT_ROOT_CLASS} .mermaid-diagram svg {
+  max-height: ${Math.floor(geometry.pageContentHeightPx) - 1}px;
+  object-fit: contain;
+}
 .print-hf {
   position: absolute;
   height: ${mmToPx(HEADER_FOOTER_LINE_HEIGHT_MM)}px;
@@ -323,11 +337,16 @@ interface RenderPagesContext {
  * Turn the measured document into sheets.
  *
  * Each sheet shows the slice of the measured root between its break and the
- * next one, through a window onto a shifted clone. The window ends at the next
+ * next one, through a window onto a shifted copy. The window ends at the next
  * break, not at the full page height: a break moved up to keep a row or line
  * whole would otherwise leave that row's top half at the foot of this page as
  * well as whole on the next. A page that continues a table first shows a
  * second window onto that table's header row.
+ *
+ * A window's copy holds only the top-level blocks that reach into it, so a
+ * long document isn't copied whole onto every page. Each id is kept on one
+ * copy only, the one on the page where its element starts, so in-document
+ * links and footnotes land on that page in the PDF.
  */
 function renderPages(
   doc: Document,
@@ -339,18 +358,64 @@ function renderPages(
 ): void {
   const { geometry, settings, docTitle, headerFooterColor } = ctx;
   const date = new Date().toLocaleDateString();
+  const rootTop = root.getBoundingClientRect().top;
+
+  // The document's top-level blocks, and where each sits.
+  const content = root.querySelector<HTMLElement>('.preview-content');
+  const blockEls = content ? Array.from(content.children) : [];
+  const blocks: BlockExtent[] = blockEls.map((el) => {
+    const rect = el.getBoundingClientRect();
+    return { top: rect.top - rootTop, bottom: rect.bottom - rootTop };
+  });
+  // Blocks can be copied apart only when nothing else sits between them:
+  // stray text would join them into one anonymous block.
+  const prunable =
+    content !== null &&
+    Array.from(content.childNodes).every(
+      (node) => node.nodeType !== Node.TEXT_NODE || !/\S/.test(node.nodeValue ?? ''),
+    );
+
+  // Where each link target starts. Ids inside diagrams stay on every copy:
+  // a diagram's own styles and arrowheads refer to them.
+  const anchorTops = new Map<string, number>();
+  root.querySelectorAll('[id]').forEach((el) => {
+    if (el.namespaceURI !== HTML_NS || anchorTops.has(el.id)) return;
+    anchorTops.set(el.id, el.getBoundingClientRect().top - rootTop);
+  });
+
+  interface Slice {
+    pane: HTMLElement;
+    offset: number;
+    copy: HTMLElement;
+    /** Index of the first block copied, when only some are. */
+    first: number | null;
+    /** The page the window's anchors belong to, or null to drop them all. */
+    anchors: { top: number; bottom: number } | null;
+  }
+  const slices: Slice[] = [];
+
+  const sliceAt = (offset: number, height: number, anchors: Slice['anchors']) => {
+    const pane = doc.createElement('div');
+    pane.className = 'print-slice';
+    pane.style.height = `${height}px`;
+    const range = prunable
+      ? blocksInRange(blocks, offset - SLICE_OVERDRAW_PX, offset + height + SLICE_OVERDRAW_PX)
+      : null;
+    let copy: HTMLElement;
+    if (content && range) {
+      copy = root.cloneNode(false) as HTMLElement;
+      const contentCopy = content.cloneNode(false);
+      for (let i = range[0]; i <= range[1]; i++) contentCopy.appendChild(blockEls[i].cloneNode(true));
+      copy.appendChild(contentCopy);
+    } else {
+      copy = root.cloneNode(true) as HTMLElement;
+    }
+    pane.appendChild(copy);
+    slices.push({ pane, offset, copy, first: range ? range[0] : null, anchors });
+    return pane;
+  };
 
   const pages = doc.createElement('div');
-
-  const sliceAt = (offset: number, height: number) => {
-    const slice = doc.createElement('div');
-    slice.className = 'print-slice';
-    slice.style.height = `${height}px`;
-    const clone = root.cloneNode(true) as HTMLElement;
-    clone.style.transform = `translateY(-${offset}px)`;
-    slice.appendChild(clone);
-    return slice;
-  };
 
   for (let page = 0; page < breaks.length; page++) {
     const sheet = doc.createElement('div');
@@ -374,14 +439,17 @@ function renderPages(
 
     const pageTop = breaks[page];
     const tableHeader = headerForPage(pageTop, headers);
-    if (tableHeader) viewport.appendChild(sliceAt(tableHeader.top, tableHeader.height));
+    if (tableHeader) viewport.appendChild(sliceAt(tableHeader.top, tableHeader.height, null));
 
     const room = geometry.pageContentHeightPx - (tableHeader?.height ?? 0);
     const next = breaks[page + 1];
     // A page ending between table rows reaches down over the line between
-    // them, so the table is closed off at the foot of the page.
-    const height = next === undefined ? room : Math.min(room, next - pageTop + closingBorderAt(next, rowEdges));
-    viewport.appendChild(sliceAt(pageTop, height));
+    // them, so the table is closed off at the foot of the page. Any other
+    // page stops half a pixel short of the next one, so drawn to the
+    // screen's pixels it can't show a sliver of the box that starts there.
+    const border = next === undefined ? 0 : closingBorderAt(next, rowEdges);
+    const height = next === undefined ? room : Math.min(room, next - pageTop + (border > 0 ? border : -0.5));
+    viewport.appendChild(sliceAt(pageTop, height, { top: pageTop, bottom: next ?? Infinity }));
     sheet.appendChild(viewport);
 
     if (settings.footer.enabled) {
@@ -398,11 +466,56 @@ function renderPages(
     pages.appendChild(sheet);
   }
 
-  // Hide the measured root rather than removing it — the clones were taken
-  // from it, and keeping it makes the measurement re-runnable.
-  root.style.display = 'none';
   doc.body.appendChild(pages);
+
+  // Line each copy up with the document. A copy that starts at a later block
+  // sits higher by however far that block was from the top; measure it,
+  // reading every copy before moving any so the layout is computed once.
+  const shifts = slices.map(({ copy, first }) => {
+    if (first === null) return 0;
+    const copyTop = copy.getBoundingClientRect().top;
+    const copied = Array.from(copy.querySelector('.preview-content')?.children ?? []);
+    const shift = blocks[first].top - (copied[0].getBoundingClientRect().top - copyTop);
+    // Every block must sit where it did: if anything moved, copy it all.
+    const same = copied.every((el, i) => {
+      const rect = el.getBoundingClientRect();
+      const block = blocks[first + i];
+      return (
+        Math.abs(rect.top - copyTop + shift - block.top) < 1 &&
+        Math.abs(rect.height - (block.bottom - block.top)) < 1
+      );
+    });
+    return same ? shift : null;
+  });
+
+  slices.forEach((slice, i) => {
+    let shift = shifts[i];
+    if (shift === null) {
+      const whole = root.cloneNode(true) as HTMLElement;
+      slice.pane.replaceChild(whole, slice.copy);
+      slice.copy = whole;
+      shift = 0;
+    }
+    slice.copy.style.transform = `translateY(${shift - slice.offset}px)`;
+
+    slice.copy.querySelectorAll('[id]').forEach((el) => {
+      if (el.namespaceURI !== HTML_NS) return;
+      const top = anchorTops.get(el.id);
+      if (!slice.anchors || top === undefined || !anchorOnPage(top, slice.anchors.top, slice.anchors.bottom)) {
+        el.removeAttribute('id');
+      }
+    });
+  });
+
+  // Hide the measured root rather than removing it — the copies were taken
+  // from it, and keeping it makes the measurement re-runnable. Its ids go:
+  // even hidden they would come first, and links and diagram arrowheads
+  // would point into it and land on nothing.
+  root.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  root.style.display = 'none';
 }
+
+const HTML_NS = 'http://www.w3.org/1999/xhtml';
 
 function appendHeaderFooter(
   doc: Document,

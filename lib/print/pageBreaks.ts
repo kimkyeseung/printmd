@@ -6,7 +6,8 @@
  * so nothing is sliced through the middle: lines of text, table rows, images
  * and formulas stay whole, a table header stays with its first row and a
  * heading with what follows it. A table that runs onto the next page repeats
- * its header row at the top of that page.
+ * its header row at the top of that page, and a page break marker in the
+ * document always starts a new page.
  */
 
 /**
@@ -18,8 +19,18 @@ export const ZONE_PRIORITY = {
   keepWithNext: 0,
   /** A table row, given up only when it's too tall to move to the next page. */
   row: 1,
-  /** A line of text, an image, a formula: cutting it slices the ink in half. */
-  atomic: 2,
+  /** A line of text, or the edge of a box: cutting it slices the ink in half. */
+  line: 2,
+  /**
+   * A heading with the first line or picture after it. A heading alone at the
+   * foot of a page is moved over even when that leaves a large gap.
+   */
+  heading: 3,
+  /**
+   * An image, diagram or formula. Drawn only whole: one that fits on a page is
+   * moved to the next however much room that leaves behind.
+   */
+  atomic: 4,
 } as const;
 
 /** A vertical range (in pixels) that should not be split across pages. */
@@ -43,11 +54,17 @@ export interface RepeatableHeader {
 /** Elements that can only be drawn whole. */
 const ATOMIC_SELECTOR = 'img, svg, math, video, canvas, iframe, input, hr';
 
+/** Blocks that may be drawn as a box: a border or background around their content. */
+const BOX_SELECTOR = 'h1, h2, h3, h4, h5, h6, blockquote, pre, details, nav, aside, section, figure, div';
+
 /**
  * Scan a container DOM element for zones that should stay together:
  *  - every line of text, and every image, diagram and formula
+ *  - the top and bottom edge of every box (a callout, quote, code block), each
+ *    with the line next to it, so no page starts or ends on a sliver of box
  *  - every table row
- *  - table header + first body row, and headings + their next sibling
+ *  - table header + first body row
+ *  - headings + their next sibling, and more firmly + the first line after
  *
  * Returns zones in DOM-pixel coordinates relative to the container top.
  */
@@ -72,11 +89,59 @@ export function findKeepTogetherZones(
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (!node.nodeValue || !/\S/.test(node.nodeValue)) continue;
     range.selectNodeContents(node);
-    for (const rect of Array.from(range.getClientRects())) add(rect, ZONE_PRIORITY.atomic);
+    for (const rect of Array.from(range.getClientRects())) add(rect, ZONE_PRIORITY.line);
   }
 
   contentEl.querySelectorAll(ATOMIC_SELECTOR).forEach((el) => {
     add(el.getBoundingClientRect(), ZONE_PRIORITY.atomic);
+  });
+
+  // What's drawn inside, top to bottom: the boxes and headings below look up
+  // the first and last of it.
+  const ink = zones.slice().sort((a, b) => a.top - b.top);
+  const firstInkFrom = (y: number) => {
+    let lo = 0;
+    let hi = ink.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (ink[mid].top < y) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+
+  // Boxes: keep the top edge with the first line inside and the bottom edge
+  // with the last, so a page never ends on a box's top border and padding or
+  // starts on its bottom ones.
+  const view = doc.defaultView;
+  contentEl.querySelectorAll(BOX_SELECTOR).forEach((el) => {
+    if (!view || !isDrawnAsBox(view.getComputedStyle(el))) return;
+    const box = el.getBoundingClientRect();
+    const top = box.top - containerTop;
+    const bottom = box.bottom - containerTop;
+    let first: KeepTogetherZone | null = null;
+    let last: KeepTogetherZone | null = null;
+    for (let i = firstInkFrom(top - 0.5); i < ink.length && ink[i].top < bottom; i++) {
+      if (ink[i].bottom > bottom + 0.5) continue;
+      first ??= ink[i];
+      if (!last || ink[i].bottom > last.bottom) last = ink[i];
+    }
+    if (!first || !last) {
+      zones.push({ top, bottom, priority: ZONE_PRIORITY.line });
+      return;
+    }
+    zones.push({ top, bottom: first.bottom, priority: ZONE_PRIORITY.line });
+    zones.push({ top: last.top, bottom, priority: ZONE_PRIORITY.line });
+  });
+
+  // Headings: never the last thing on a page. Keep each with the first line,
+  // picture or box edge after it.
+  contentEl.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
+    const rect = heading.getBoundingClientRect();
+    const next = ink[firstInkFrom(rect.bottom - containerTop - 0.5)];
+    if (next) {
+      zones.push({ top: rect.top - containerTop, bottom: next.bottom, priority: ZONE_PRIORITY.heading });
+    }
   });
 
   contentEl.querySelectorAll('tr').forEach((row) => {
@@ -98,7 +163,7 @@ export function findKeepTogetherZones(
     }
   });
 
-  // Headings: keep with next sibling
+  // Headings: keep with the next sibling too, when that costs little.
   contentEl.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((heading) => {
     const next = heading.nextElementSibling;
     if (next) {
@@ -110,6 +175,39 @@ export function findKeepTogetherZones(
   });
 
   return zones;
+}
+
+/** Whether a block paints a border or background around its content. */
+function isDrawnAsBox(style: CSSStyleDeclaration): boolean {
+  const painted = (color: string) => color !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(color);
+  return (
+    parseFloat(style.borderTopWidth) > 0 ||
+    parseFloat(style.borderBottomWidth) > 0 ||
+    painted(style.backgroundColor) ||
+    style.backgroundImage !== 'none'
+  );
+}
+
+/**
+ * Where the document's page break markers (lib/markdown/extensions.ts) start
+ * a new page: at the top of whatever follows each one. A marker with nothing
+ * after it starts no page.
+ */
+export function findForcedBreaks(container: HTMLElement, markerSelector = '.page-break'): number[] {
+  const contentEl = container.querySelector('.preview-content');
+  if (!contentEl) return [];
+
+  const containerTop = container.getBoundingClientRect().top;
+  const breaks: number[] = [];
+  contentEl.querySelectorAll(markerSelector).forEach((marker) => {
+    let el: Element = marker;
+    while (!el.nextElementSibling && el.parentElement && el.parentElement !== contentEl) {
+      el = el.parentElement;
+    }
+    const next = el.nextElementSibling;
+    if (next) breaks.push(next.getBoundingClientRect().top - containerTop);
+  });
+  return breaks.sort((a, b) => a - b);
 }
 
 /**
@@ -209,29 +307,39 @@ export function closingBorderAt(y: number, edges: RowEdge[]): number {
  * @param zones        Keep-together zones (px)
  * @param headers      Table headers repeated on continuation pages (px); each
  *                     takes its height from the page it's repeated on
+ * @param forced       Where a page break marker starts a new page (px)
  * @returns Array of Y offsets (px) where each page starts. First element is always 0.
  */
 export function computePageBreaks(
   totalHeight: number,
   pageHeight: number,
   zones: KeepTogetherZone[],
-  headers: RepeatableHeader[] = []
+  headers: RepeatableHeader[] = [],
+  forced: number[] = []
 ): number[] {
   const breaks: number[] = [0];
 
   // Maximum we can shift a break backwards (25% of page height)
   const maxShift = pageHeight * 0.25;
-  const priorities = [ZONE_PRIORITY.keepWithNext, ZONE_PRIORITY.row, ZONE_PRIORITY.atomic];
+  const priorities = [ZONE_PRIORITY.keepWithNext, ZONE_PRIORITY.row, ZONE_PRIORITY.line];
 
   for (;;) {
     const pageTop = breaks[breaks.length - 1];
     const capacity = pageHeight - (headerForPage(pageTop, headers)?.height ?? 0);
     const idealNext = pageTop + capacity;
+
+    // A page break marker on this page ends it there. (1px of slack: a
+    // marker right where the page already starts adds no blank page.)
+    const marker = forced.find((y) => y > pageTop + 1 && y < totalHeight);
+    if (marker !== undefined && marker <= idealNext) {
+      breaks.push(marker);
+      continue;
+    }
     if (idealNext >= totalHeight) break;
 
     // Respect every zone if that costs at most maxShift; otherwise give up
-    // the weakest kind and try again. Failing all, cut at the ideal point.
-    let breakAt = idealNext;
+    // the weakest kind and try again.
+    let breakAt: number | null = null;
     for (const minPriority of priorities) {
       const candidate = retreatOutOfZones(idealNext, zones, minPriority, idealNext - maxShift);
       if (candidate !== null && candidate > pageTop) {
@@ -240,10 +348,43 @@ export function computePageBreaks(
       }
     }
 
-    breaks.push(breakAt);
+    // Still inside a heading, picture or formula: move it, with the heading
+    // above it, to the next page however far that is, if it fits there. (A
+    // fresh page: this one may have lost room to a repeated table header.)
+    if (breakAt === null) {
+      const movable = zones.filter((zone) => zone.bottom - zone.top <= pageHeight);
+      for (const minPriority of [ZONE_PRIORITY.heading, ZONE_PRIORITY.atomic]) {
+        const candidate = retreatOutOfZones(idealNext, movable, minPriority, pageTop + 1);
+        if (candidate !== null) {
+          breakAt = candidate;
+          break;
+        }
+      }
+    }
+
+    // Failing all, cut at the ideal point.
+    breaks.push(skipBlankStart(breakAt ?? idealNext, zones, pageHeight * 0.1));
   }
 
   return breaks;
+}
+
+/**
+ * Move a break that falls in the space between two blocks down to where the
+ * next one starts, if that's within `maxGap`. A page then starts at its first
+ * line or picture rather than on a margin, which only takes room from it and
+ * can push a picture that would just fit onto a page of its own.
+ */
+function skipBlankStart(y: number, zones: KeepTogetherZone[], maxGap: number): number {
+  let next = Infinity;
+  for (const zone of zones) {
+    // Only what's drawn: rows, lines, box edges and pictures.
+    const priority = zone.priority ?? ZONE_PRIORITY.keepWithNext;
+    if (priority === ZONE_PRIORITY.keepWithNext || priority === ZONE_PRIORITY.heading) continue;
+    if (zone.top < y - 0.5 && zone.bottom > y + 0.5) return y;
+    if (zone.top >= y - 0.5 && zone.top < next) next = zone.top;
+  }
+  return next - y <= maxGap ? Math.max(y, next) : y;
 }
 
 /**
