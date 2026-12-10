@@ -11,7 +11,13 @@ const texts = (html: string) => pieces(html).map((p) => p.replace(/<[^>]+>/g, ''
 
 describe('wrapMathml', () => {
   it('breaks a display formula before its operators', () => {
-    expect(texts(renderTex('a+b=c', true))).toEqual(['a', '+b', '=c']);
+    expect(texts(renderTex('a+b=c=d', true))).toEqual(['a', '+b=c', '=d']);
+  });
+
+  it('keeps the left-hand side with the first relation in a display formula', () => {
+    expect(texts(renderTex('y = a + b', true))).toEqual(['y=a', '+b']);
+    const matrix = renderTex('A = \\begin{pmatrix} a & b \\end{pmatrix}', true);
+    expect(matrix).not.toContain('katex-wrap');
   });
 
   it('breaks an inline formula after its operators', () => {
@@ -27,8 +33,9 @@ describe('wrapMathml', () => {
   });
 
   it('spells out infix spacing for the operator at a break', () => {
-    const [, second] = pieces(renderTex('a=b', true));
-    expect(second).toMatch(/^<mo lspace="0.2778em" rspace="0.2778em">=<\/mo>/);
+    const [, second, third] = pieces(renderTex('a=b+c=d', true));
+    expect(second).toMatch(/^<mo lspace="0.2222em" rspace="0.2222em">\+<\/mo>/);
+    expect(third).toMatch(/^<mo lspace="0.2778em" rspace="0.2778em">=<\/mo>/);
   });
 
   it('leaves a leading sign alone', () => {
@@ -38,28 +45,28 @@ describe('wrapMathml', () => {
   });
 
   it('does not split a unary sign from its operand', () => {
-    expect(texts(renderTex('a = -b', true))).toEqual(['a', '=−b']);
+    expect(texts(renderTex('a = b = -c', true))).toEqual(['a=b', '=−c']);
     expect(texts(renderTex('a = -b', false))).toEqual(['a=', '−b']);
   });
 
   it('breaks after a closing bracket but never inside a group', () => {
-    expect(texts(renderTex('f(x) = x^2 + 1', true))).toEqual(['f(x)', '=x2', '+1']);
-    expect(texts(renderTex('\\left( a+b \\right) = 1', true))).toEqual(['(a+b)', '=1']);
-    expect(texts(renderTex('\\frac{a+b}{c} = 1', true))).toEqual(['a+bc', '=1']);
+    expect(texts(renderTex('y = f(x) = x^2 + 1', true))).toEqual(['y=f(x)', '=x2', '+1']);
+    expect(texts(renderTex('\\left( a+b \\right) + 1', true))).toEqual(['(a+b)', '+1']);
+    expect(texts(renderTex('\\frac{a+b}{c} + 1', true))).toEqual(['a+bc', '+1']);
   });
 
   it('keeps compound relations together', () => {
-    expect(texts(renderTex('a := b', true))).toEqual(['a', ':=b']);
+    expect(texts(renderTex('x = a := b', true))).toEqual(['x=a', ':=b']);
     expect(texts(renderTex('a := b', false))).toEqual(['a:=', 'b']);
   });
 
   it('recognises operators KaTeX wraps in another element', () => {
-    expect(texts(renderTex('a \\coloneqq b', true))).toEqual(['a', '≔b']);
+    expect(texts(renderTex('x = a \\coloneqq b', true))).toEqual(['x=a', '≔b']);
   });
 
   it('breaks after an ellipsis or factorial', () => {
     expect(texts(renderTex('a + \\cdots + z', true))).toEqual(['a', '+⋯', '+z']);
-    expect(texts(renderTex('n! = 1', true))).toEqual(['n!', '=1']);
+    expect(texts(renderTex('n! + 1', true))).toEqual(['n!', '+1']);
   });
 
   it('breaks after commas', () => {

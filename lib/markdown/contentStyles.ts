@@ -661,6 +661,19 @@ function getExtensionStyles(isLightText: boolean, overlayBase: string): string {
     .preview-content math {
       font-size: 1.1em;
     }
+    /* Table columns of a formula: the gaps between them are spelled out as
+       <mspace> and the alignment copied onto each cell (mathLayout.ts), since
+       browsers ignore columnspacing and columnalign. */
+    .preview-content .katex mtd {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .preview-content .katex mtd[columnalign="left"] {
+      text-align: left;
+    }
+    .preview-content .katex mtd[columnalign="right"] {
+      text-align: right;
+    }
     .preview-content .math-block,
     .preview-content .math-display {
       display: block;

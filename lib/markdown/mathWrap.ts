@@ -11,7 +11,8 @@
  * several <math> elements side by side, with a break opportunity between
  * them. On one line they read exactly as before; when the line is too narrow
  * they wrap. Display formulas break before the operator, so it starts the
- * continuation line; inline formulas break after it, as TeX does. Commas
+ * continuation line, but never before the first relation, which keeps the
+ * left-hand side with it; inline formulas break after it, as TeX does. Commas
  * break after, in both.
  *
  * Subexpressions — fractions, roots, \left…\right groups, matrices — are
@@ -136,8 +137,12 @@ function breakBefore(children: Child[], i: number, displayMode: boolean): number
   }
 
   if (displayMode) {
-    // Before an infix operator: "a" / "+ b".
-    const ok = (current.kind === 'relation' || current.kind === 'binary') && endsOperand(prev);
+    // Before an infix operator: "a" / "+ b". Not before the first relation:
+    // that would leave a short left-hand side ("A") alone above the rest.
+    const firstRelation =
+      current.kind === 'relation' && !children.slice(0, i).some((child) => child.kind === 'relation');
+    const ok =
+      (current.kind === 'relation' || current.kind === 'binary') && endsOperand(prev) && !firstRelation;
     return ok ? i : -1;
   }
 
