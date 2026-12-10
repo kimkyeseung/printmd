@@ -28,7 +28,7 @@ tags: [마크다운, PDF, 예시]
 - **실시간 미리보기** — 편집하면서 결과를 바로 확인
 - **15가지 프리셋** — 클릭 한 번으로 문서 분위기 전환
 - **요소별 스타일 편집** — 제목, 본문, 표, 코드블럭, 알림까지 글꼴·색상·여백을 세밀하게
-- **인라인 편집** — 미리보기에서 블록을 더블클릭해 바로 수정
+- **더블클릭으로 원문 찾기** — 미리보기를 더블클릭하면 편집기의 그 위치로 이동
 - **PDF 저장·인쇄** — 글자를 선택하고 검색할 수 있는 PDF
 - **공유 링크** — 문서와 스타일을 링크 하나로 전달
 - **파일 열기** — \`.md\` 파일, 폴더째 끌어다 놓기, 한글(HWP·HWPX) 파일까지
@@ -171,9 +171,9 @@ npm install && npm run build
 
 > 마크다운을 쓰세요. 원하는 스타일대로 printmd가 꾸며드립니다.
 
-> 미리보기에서 아무 블록이나 더블클릭하면 그 블록의 마크다운을 바로 고칠 수 있습니다.
+> 미리보기에서 아무 곳이나 더블클릭하면 편집기가 그 부분의 마크다운으로 이동합니다.
 >
-> > 수정한 뒤 \`Ctrl/⌘ + Enter\`로 확정, \`Escape\`로 취소하세요.
+> > 미리보기만 볼 때는 그 블록을 그 자리에서 고칩니다. \`Ctrl/⌘ + Enter\`로 확정, \`Escape\`로 취소하세요.
 
 ## 이미지
 
@@ -244,7 +244,7 @@ Free. No signup. Right in your browser. This document shows the Markdown printmd
 - **Live preview** — See the result as you type
 - **15 presets** — Change the whole look with one click
 - **Per-element styling** — Fine-tune fonts, colors and spacing for headings, body text, tables, code blocks and alerts
-- **Inline editing** — Double-click a block in the preview to edit it
+- **Jump to source** — Double-click the preview to go to that spot in the editor
 - **PDF and print** — PDFs whose text you can select and search
 - **Share links** — Send a document and its styles as one link
 - **Open files** — \`.md\` files, whole folders by drag and drop, even Hangul (HWP/HWPX) files
@@ -387,9 +387,9 @@ Align each column left, center or right.
 
 > Write Markdown. Let printmd handle the styling.
 
-> Double-click any block in the preview to edit its Markdown right there.
+> Double-click anywhere in the preview and the editor jumps to that Markdown.
 >
-> > Press \`Ctrl/⌘ + Enter\` to confirm, \`Escape\` to cancel.
+> > With only the preview showing, you edit the block right there. Press \`Ctrl/⌘ + Enter\` to confirm, \`Escape\` to cancel.
 
 ## Images
 
@@ -460,7 +460,7 @@ tags: [Markdown, PDF, 示例]
 - **实时预览** — 边写边看结果
 - **15 种预设** — 一键切换文档风格
 - **按元素编辑样式** — 精细调整标题、正文、表格、代码块和提示框的字体、颜色与间距
-- **行内编辑** — 在预览中双击任意块即可直接修改
+- **双击定位源码** — 在预览中双击，编辑器即跳到对应位置
 - **PDF 保存与打印** — 生成可选择、可搜索文字的 PDF
 - **分享链接** — 用一个链接发送文档和样式
 - **打开文件** — 支持 \`.md\` 文件、拖入整个文件夹，甚至韩文（HWP·HWPX）文件
@@ -603,9 +603,9 @@ npm install && npm run build
 
 > 只管写 Markdown，样式交给 printmd。
 
-> 在预览中双击任意块，就能直接修改该块的 Markdown。
+> 在预览中任意位置双击，编辑器就会跳到对应的 Markdown。
 >
-> > 修改后按 \`Ctrl/⌘ + Enter\` 确认，按 \`Escape\` 取消。
+> > 只显示预览时，可以直接在原处修改该块。按 \`Ctrl/⌘ + Enter\` 确认，按 \`Escape\` 取消。
 
 ## 图片
 
@@ -676,7 +676,7 @@ tags: [Markdown, PDF, サンプル]
 - **リアルタイムプレビュー** — 書きながら結果をすぐ確認
 - **15 種類のプリセット** — ワンクリックで雰囲気を切り替え
 - **要素ごとのスタイル編集** — 見出し、本文、表、コードブロック、アラートのフォント・色・余白を細かく調整
-- **インライン編集** — プレビューでブロックをダブルクリックしてその場で修正
+- **ダブルクリックで原文へ** — プレビューをダブルクリックするとエディタのその位置へ移動
 - **PDF 保存・印刷** — 文字を選択・検索できる PDF
 - **共有リンク** — 文書とスタイルをリンクひとつで送信
 - **ファイルを開く** — \`.md\` ファイル、フォルダごとのドラッグ＆ドロップ、韓国語の HWP・HWPX ファイルにも対応
@@ -819,9 +819,9 @@ npm install && npm run build
 
 > Markdown を書くだけ。スタイルは printmd におまかせ。
 
-> プレビューで任意のブロックをダブルクリックすると、そのブロックの Markdown をその場で直せます。
+> プレビューのどこかをダブルクリックすると、エディタがその部分の Markdown へ移動します。
 >
-> > 修正したら \`Ctrl/⌘ + Enter\` で確定、\`Escape\` でキャンセルします。
+> > プレビューだけを表示しているときは、そのブロックをその場で直せます。\`Ctrl/⌘ + Enter\` で確定、\`Escape\` でキャンセルします。
 
 ## 画像
 

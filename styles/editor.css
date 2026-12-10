@@ -36,3 +36,24 @@
 .cm-selectionBackground {
   background-color: rgba(0, 102, 204, 0.2) !important;
 }
+
+/* The line the editor just jumped to from the preview (components/editor/jumpFlash.ts). */
+@keyframes cm-jump-flash {
+  from {
+    background-color: rgba(255, 196, 0, 0.45);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.cm-jump-flash {
+  animation: cm-jump-flash 1.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-jump-flash {
+    animation: none;
+    background-color: rgba(255, 196, 0, 0.3);
+  }
+}

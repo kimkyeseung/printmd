@@ -19,6 +19,8 @@ import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './
 import { useClientDictionary } from '@/hooks/useClientLocale';
 import { useLocalImageHtml } from '@/hooks/useLocalImages';
 import { useMermaidHtml } from '@/hooks/useMermaid';
+import { canRevealInEditor, revealInEditor, type SourceSpot } from '@/lib/editor/editorBridge';
+import { countOccurrences, findCodeSpot, findSourceSpot } from '@/lib/editor/sourceSpot';
 
 /** The code block under the pointer, positioned in the container's coordinates. */
 interface HoveredCode {
@@ -183,6 +185,40 @@ function InlineEditor({
 /** Single-line block tags where Enter confirms the edit */
 const SINGLE_LINE_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HR']);
 
+/**
+ * Where a double-click in `block` (source lines [startLine, endLine)) points
+ * in the source. The double-click has just selected the word under the
+ * pointer; its position in the block's text says which occurrence it was.
+ */
+function locateDoubleClick(
+  block: HTMLElement,
+  source: string,
+  startLine: number,
+  endLine: number,
+): SourceSpot {
+  const selection = block.ownerDocument.getSelection();
+  const range = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+  if (!range || !block.contains(range.startContainer)) {
+    return findSourceSpot(source, { startLine, endLine }, '', 0);
+  }
+
+  // On Windows a double-click selects the word with its trailing space.
+  const word = range.toString().trim();
+  const lead = range.toString().search(/\S|$/);
+  const upTo = block.ownerDocument.createRange();
+  upTo.setStart(block, 0);
+  upTo.setEnd(range.startContainer, range.startOffset);
+  const before = upTo.toString() + range.toString().slice(0, lead);
+
+  // A code block's rendered lines are its source lines.
+  if (block.tagName === 'PRE') {
+    const lineStart = before.lastIndexOf('\n') + 1;
+    const codeLine = countOccurrences(before, '\n');
+    return findCodeSpot(source, startLine, codeLine, word, countOccurrences(before.slice(lineStart), word));
+  }
+  return findSourceSpot(source, { startLine, endLine }, word, countOccurrences(before, word));
+}
+
 export const Preview = memo(function Preview({ markdown, styles, readOnly = false }: PreviewProps) {
   const deferredMarkdown = useDeferredValue(markdown);
   const elementStyles = useStyleStore((state) => state.elementStyles);
@@ -331,7 +367,8 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
     if (inspectedRef.current) measureInspected();
   }, [html, measureInspected]);
 
-  // Handle double-click to start inline editing
+  // Double-click: with the editor on screen, jump to the source there (as
+  // Overleaf does from its PDF); without it, edit the block in place.
   const handleDblClick = useCallback((e: MouseEvent) => {
     const target = e.target as HTMLElement;
     if (target.tagName === 'INPUT') return;
@@ -347,14 +384,20 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
     const endLine = parseInt(endStr, 10);
     if (isNaN(startLine) || isNaN(endLine)) return;
 
+    const activeTab = getActiveTab();
+    if (!activeTab) return;
+
+    if (canRevealInEditor()) {
+      revealInEditor(locateDoubleClick(block, activeTab.content, startLine, endLine));
+      return;
+    }
+
     // Compute position relative to container (ref access in event handler is safe)
     const container = containerRef.current;
     if (!container) return;
     const containerRect = container.getBoundingClientRect();
     const elRect = block.getBoundingClientRect();
 
-    const activeTab = getActiveTab();
-    if (!activeTab) return;
     const lines = activeTab.content.split('\n');
     const sliced = lines.slice(startLine, endLine);
     const originalMarkdown = sliced.join('\n');
