@@ -23,6 +23,7 @@ import type StateCore from 'markdown-it/lib/rules_core/state_core.mjs';
 import type Token from 'markdown-it/lib/token.mjs';
 import container from 'markdown-it-container';
 import katex from 'katex';
+import { wrapMathml } from './mathWrap';
 import type { AlertType } from './alertTypes';
 
 const escapeHtml = (s: string) =>
@@ -82,14 +83,16 @@ function scriptRule(marker: '~' | '^', tag: 'sub' | 'sup') {
 /**
  * KaTeX's MathML output: browsers lay it out natively (no fonts or stylesheet
  * to ship into the print iframe). The TeX source annotation is dropped, since
- * the sanitizer would keep its text and show it next to the formula.
+ * the sanitizer would keep its text and show it next to the formula. Long
+ * formulas are split so they wrap at their operators (see mathWrap.ts).
  */
 export function renderTex(tex: string, displayMode: boolean): string {
   try {
-    return katex
+    const mathml = katex
       .renderToString(tex, { displayMode, output: 'mathml', throwOnError: false, strict: 'ignore' })
       .replace(/<annotation[^>]*>[\s\S]*?<\/annotation>/g, '')
       .replace(/<\/?semantics>/g, '');
+    return wrapMathml(mathml, displayMode);
   } catch {
     return `<code class="katex-error">${escapeHtml(tex)}</code>`;
   }
