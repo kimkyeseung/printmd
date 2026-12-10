@@ -40,9 +40,10 @@ export interface PagedPreviewHandle {
   /**
    * Send the paged document to the browser's print pipeline. Returns false if
    * pagination hasn't finished yet, so the caller can decline rather than
-   * printing a half-built document.
+   * printing a half-built document. `onAfterPrint` runs once the print dialog
+   * has closed, printed or not.
    */
-  print: () => boolean;
+  print: (onAfterPrint?: () => void) => boolean;
 }
 
 interface PagedPreviewProps {
@@ -50,6 +51,8 @@ interface PagedPreviewProps {
   styles: GlobalStyles;
   settings: PrintSettings;
   ref?: React.Ref<PagedPreviewHandle>;
+  /** Called each time the pages are laid out and ready to print. */
+  onRendered?: (pageCount: number) => void;
 }
 
 /** Gap (px) between page sheets in the preview. */
@@ -65,7 +68,7 @@ const PAGE_GAP_PX = 20;
  * real text — selectable, searchable, and rendered with the fonts the iframe
  * already has, including uploaded ones.
  */
-export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewProps) {
+export function PagedPreview({ markdown, styles, settings, ref, onRendered }: PagedPreviewProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const elementStyles = useStyleStore((state) => state.elementStyles);
   const customFonts = useStyleStore((state) => state.customFonts);
@@ -126,15 +129,21 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
   );
 
   const [rendered, setRendered] = useState<{ plan: unknown; pageCount: number } | null>(null);
+  // Read from the pagination effect, which reruns only when the plan changes.
+  const onRenderedRef = useRef(onRendered);
+  useEffect(() => {
+    onRenderedRef.current = onRendered;
+  });
   const t = useAppStrings().print;
   const isRendering = rendered === null || rendered.plan !== plan;
 
   useImperativeHandle(
     ref,
     () => ({
-      print: () => {
+      print: (onAfterPrint) => {
         const win = frameRef.current?.contentWindow;
         if (!win || isRendering) return false;
+        if (onAfterPrint) win.addEventListener('afterprint', onAfterPrint, { once: true });
         // focus() first: Safari prints the top document otherwise.
         win.focus();
         win.print();
@@ -182,6 +191,7 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
         breaks.length * geo.paperHeightPx + (breaks.length - 1) * PAGE_GAP_PX
       }px`;
       setRendered({ plan, pageCount: breaks.length });
+      onRenderedRef.current?.(breaks.length);
     };
 
     void paginate();

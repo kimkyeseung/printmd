@@ -29,6 +29,7 @@ const defaultSettings: PrintSettings = {
 const initialState = {
   settings: defaultSettings,
   isPreviewOpen: false,
+  directPrintRequest: 0,
 };
 
 export const usePrintStore = create<PrintStore>()(
@@ -68,6 +69,10 @@ export const usePrintStore = create<PrintStore>()(
       openPreview: () => set({ isPreviewOpen: true }),
 
       closePreview: () => set({ isPreviewOpen: false }),
+
+      printDirectly: () => set((state) => ({ directPrintRequest: state.directPrintRequest + 1 })),
+
+      finishDirectPrint: () => set({ directPrintRequest: 0 }),
     }),
     {
       name: 'printmd-print',

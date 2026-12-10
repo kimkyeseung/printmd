@@ -31,6 +31,8 @@ interface HeaderProps {
   onViewModeChange: (mode: ViewMode) => void;
   onStylePanelToggle: () => void;
   onPrintClick: () => void;
+  /** Straight to the browser's print dialog, without the preview. */
+  onDirectPrintClick: () => void;
   onSaveClick: () => void;
   onSaveAsClick: () => void;
   onLoadClick: () => void;
@@ -79,6 +81,7 @@ export const Header = memo(function Header({
   onViewModeChange,
   onStylePanelToggle,
   onPrintClick,
+  onDirectPrintClick,
   onSaveClick,
   onSaveAsClick,
   onLoadClick,
@@ -550,6 +553,19 @@ export const Header = memo(function Header({
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
           </svg>
           <span className="hidden sm:inline">{t.style}</span>
+        </button>
+        <button
+          onClick={onDirectPrintClick}
+          className="ml-0.5 hidden items-center gap-1.5 rounded-lg border border-[var(--ui-border)] px-2 py-1.5 text-sm font-medium hover:bg-[var(--ui-bg-hover)] lg:flex xl:px-3"
+          aria-label={t.print}
+          title={t.printNow}
+        >
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          {/* The bar is full at narrower widths: icon only below xl, and not
+              shown below lg, where Export PDF still prints from the preview. */}
+          <span className="hidden xl:inline">{t.print}</span>
         </button>
         <button
           onClick={onPrintClick}

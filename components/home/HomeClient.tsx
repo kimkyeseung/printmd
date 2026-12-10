@@ -90,6 +90,7 @@ function StylePanelResizer({
 
 const loadStylePanel = () => import('@/components/style/StylePanel');
 const loadPrintPreview = () => import('@/components/print/PrintPreview');
+const loadDirectPrint = () => import('@/components/print/DirectPrint');
 const loadSaveDialog = () => import('@/components/save/SaveDialog');
 const loadLoadDialog = () => import('@/components/save/LoadDialog');
 
@@ -115,6 +116,7 @@ const StylePanel = dynamic(withChunkReload(loadStylePanel), {
   loading: StylePanelSkeleton,
 });
 const PrintPreview = dynamic(withChunkReload(loadPrintPreview), { ssr: false });
+const DirectPrint = dynamic(withChunkReload(loadDirectPrint), { ssr: false });
 const SaveDialog = dynamic(withChunkReload(loadSaveDialog), { ssr: false });
 const LoadDialog = dynamic(withChunkReload(loadLoadDialog), { ssr: false });
 const AdKakaoBanner = dynamic(
@@ -202,6 +204,9 @@ export default function HomeClient() {
   const isPrintPreviewOpen = usePrintStore((state) => state.isPreviewOpen);
   const openPrintPreview = usePrintStore((state) => state.openPreview);
   const closePrintPreview = usePrintStore((state) => state.closePreview);
+  const directPrintRequest = usePrintStore((state) => state.directPrintRequest);
+  const printDirectly = usePrintStore((state) => state.printDirectly);
+  const finishDirectPrint = usePrintStore((state) => state.finishDirectPrint);
   const historyText = useHistoryStrings();
   const isHistoryPanelOpen = useUIStore((state) => state.isHistoryPanelOpen);
   const isNarrow = useIsNarrow();
@@ -245,7 +250,7 @@ export default function HomeClient() {
   // tab's chunks by then. A failed preload is retried when the panel opens.
   useEffect(() => {
     const preload = () => {
-      for (const load of [loadStylePanel, loadPrintPreview, loadSaveDialog, loadLoadDialog]) {
+      for (const load of [loadStylePanel, loadPrintPreview, loadDirectPrint, loadSaveDialog, loadLoadDialog]) {
         load().catch(() => {});
       }
     };
@@ -501,6 +506,7 @@ export default function HomeClient() {
         }}
         onStylePanelToggle={toggleStylePanel}
         onPrintClick={handlePrint}
+        onDirectPrintClick={printDirectly}
         onSaveClick={handleSaveClick}
         onSaveAsClick={handleSaveAs}
         onLoadClick={handleLoad}
@@ -579,6 +585,9 @@ export default function HomeClient() {
       </div>
 
       {isPrintPreviewOpen && <PrintPreview isOpen={isPrintPreviewOpen} onClose={closePrintPreview} content={displayContent} />}
+      {directPrintRequest > 0 && (
+        <DirectPrint key={directPrintRequest} content={displayContent} onDone={finishDirectPrint} />
+      )}
       {isSaveDialogOpen && (
         <SaveDialog
           isOpen={isSaveDialogOpen}
