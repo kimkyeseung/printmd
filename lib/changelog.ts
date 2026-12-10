@@ -46,6 +46,92 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    title: {
+      ko: 'PDF에서 표가 쪽 경계에 잘리지 않게, 긴 수식 줄바꿈, 더블클릭으로 원문 찾기',
+      en: 'Tables no longer cut across PDF pages, long formulas wrap, and double-click to jump to the source',
+      zh: 'PDF 中表格不再被分页截断、长公式自动换行，双击即可定位源码',
+      ja: 'PDF で表がページの境目で切れないように、長い数式の折り返し、ダブルクリックで原文へ',
+    },
+    summary: {
+      ko: 'PDF로 저장할 때 쪽 경계에 걸린 표 행이 반으로 잘리지 않고 다음 쪽으로 넘어가며, 다음 쪽 맨 위에는 표의 머리글 행이 다시 나옵니다. 긴 수식은 가로 스크롤 대신 연산자 위치에서 줄을 바꿉니다. 미리보기에서 고칠 곳을 더블클릭하면 편집기가 그 부분의 마크다운으로 이동하고, 편집기에서는 Ctrl/⌘ + F로 문서 안을 찾고 바꿀 수 있어 긴 문서에서도 고칠 곳을 바로 찾을 수 있습니다.',
+      en: "When you save a PDF, a table row that falls on a page boundary moves to the next page whole instead of being cut in half, and the table's header row appears again at the top of that page. Long formulas wrap at operators instead of scrolling sideways. Double-click a spot in the preview and the editor jumps to its Markdown, and Ctrl/⌘ + F finds and replaces text in the editor, so the line to fix in a long document is quick to reach.",
+      zh: '保存 PDF 时，落在分页处的表格行不再被截成两半，而是整行移到下一页，下一页顶部还会再次显示表头行。长公式会在运算符处换行，不再出现横向滚动。在预览中双击要修改的地方，编辑器就会跳到对应的 Markdown；在编辑器中按 Ctrl/⌘ + F 可以查找和替换，长文档也能马上找到要改的地方。',
+      ja: 'PDF に保存するとき、ページの境目にかかった表の行は半分に切れずに次のページへ送られ、次のページの先頭には表の見出し行がもう一度表示されます。長い数式は横スクロールではなく演算子の位置で折り返します。プレビューで直したいところをダブルクリックするとエディターがその部分の Markdown へ移動し、エディターでは Ctrl/⌘ + F で検索・置換できるので、長い文書でも直す場所がすぐに見つかります。',
+    },
+    images: [
+      {
+        name: 'jump-to-source',
+        size: { ko: [2488, 1494], en: [2488, 1494] },
+        alt: {
+          ko: '편집기와 미리보기를 나란히 둔 화면: 오른쪽 미리보기에는 "2. 모델" 아래 두 줄로 나뉜 긴 다항식 수식, "3. 결과" 표, 결론 문단이 보이고, 결론 문단의 "재현율이"를 더블클릭하자 왼쪽 편집기가 31번째 줄로 이동해 "재현율이"를 선택하고 그 줄을 노란색으로 잠깐 강조함',
+          en: 'The editor and the preview side by side: the preview shows a long polynomial formula wrapped onto two lines under "2. Model", the "3. Results" table and the conclusion. After a double-click on "recall" in the conclusion, the editor on the left has moved to line 31, selected "recall" and briefly highlighted the line in yellow',
+          zh: '编辑器与预览并排显示：右侧预览中，“2. Model”下方是分成两行的长多项式公式，以及“3. Results”表格和结论段落。双击结论中的“recall”后，左侧编辑器跳到第 31 行，选中“recall”，并用黄色短暂突出显示该行',
+          ja: 'エディターとプレビューを並べた画面：右のプレビューには「2. Model」の下に2行に折り返された長い多項式、「3. Results」の表、結論の段落があります。結論の「recall」をダブルクリックすると、左のエディターが31行目へ移動して「recall」を選択し、その行を黄色で短く強調しています',
+        },
+        caption: {
+          ko: '미리보기에서 고칠 곳을 더블클릭하면 편집기가 그 마크다운으로 이동합니다. 긴 수식은 연산자 위치에서 줄을 바꿉니다.',
+          en: 'Double-click the preview to jump to that spot in the Markdown. Long formulas wrap at operators.',
+          zh: '在预览中双击要修改的地方，编辑器会跳到对应的 Markdown。长公式会在运算符处换行。',
+          ja: 'プレビューで直したいところをダブルクリックすると、エディターがその Markdown へ移動します。長い数式は演算子の位置で折り返します。',
+        },
+      },
+      {
+        name: 'pdf-table-pages',
+        size: { ko: [1226, 830], en: [1226, 842] },
+        alt: {
+          ko: 'PDF 저장 미리보기에서 1쪽과 2쪽의 경계: 1쪽은 "8 / 분당" 행까지 온전히 끝나고 그 아래에 쪽 번호 1 / 2가 있으며, 2쪽은 머리말(3분기 지점별 매출, 날짜) 아래에 "월 · 지점 · 매출 · 담당자 의견" 머리글 행이 다시 나온 뒤 "8 / 일산" 행부터 이어짐',
+          en: 'The boundary between pages 1 and 2 in the Export PDF preview: page 1 ends after the whole "Aug / Denver" row, whose note runs onto two lines, above the page number 1 / 3. Page 2 starts with the page header (Q3 sales by branch and the date), then the "Month · Branch · Sales · Manager notes" header row again, then continues from the "Aug / Austin" row',
+          zh: '“导出 PDF”预览中第 1 页与第 2 页的交界：第 1 页在完整的“Aug / Denver”行（备注占两行）之后结束，下方是页码 1 / 3；第 2 页在页眉（Q3 sales by branch 和日期）下方再次显示“Month · Branch · Sales · Manager notes”表头行，然后从“Aug / Austin”行继续',
+          ja: '「PDF出力」プレビューの1ページ目と2ページ目の境目：1ページ目はメモが2行にわたる「Aug / Denver」の行まで欠けずに終わり、その下にページ番号 1 / 3 があります。2ページ目はヘッダー（Q3 sales by branch と日付）の下に「Month · Branch · Sales · Manager notes」の見出し行がもう一度表示され、「Aug / Austin」の行から続きます',
+        },
+        caption: {
+          ko: 'PDF로 저장할 때 표 행이 쪽 경계에서 잘리지 않고, 다음 쪽 맨 위에 머리글 행이 다시 나옵니다.',
+          en: 'Saving a PDF no longer cuts table rows at page boundaries, and the header row repeats at the top of the next page.',
+          zh: '保存 PDF 时，表格行不会在分页处被截断，下一页顶部会再次显示表头行。',
+          ja: 'PDF に保存しても表の行はページの境目で切れず、次のページの先頭に見出し行がもう一度表示されます。',
+        },
+      },
+    ],
+    changes: [
+      c(
+        'new',
+        '더블클릭으로 원문 찾기: 미리보기를 더블클릭하면 편집기가 그 부분의 마크다운으로 이동해 더블클릭한 단어를 선택하고, 그 줄을 잠깐 강조합니다. 코드 블록 안에서도 해당 줄로 갑니다. 보기를 "미리보기"로 두었을 때는 지금처럼 그 자리에서 고칩니다.',
+        'Jump to source: double-click the preview and the editor moves to that spot in the Markdown, selects the word you double-clicked and briefly highlights the line, inside code blocks too. With the view set to Preview, double-clicking still edits the block in place.',
+        '双击定位源码：在预览中双击，编辑器会跳到对应的 Markdown 位置，选中双击的词并短暂突出显示该行，代码块中也一样。视图设为“预览”时，双击仍会在原处编辑该段落。',
+        'ダブルクリックで原文へ：プレビューをダブルクリックすると、エディターがその部分の Markdown へ移動し、ダブルクリックした語を選択してその行を短く強調します。コードブロックの中でも同じです。表示を「プレビュー」にしているときは、これまでどおりその場で編集できます。',
+      ),
+      c(
+        'new',
+        '편집기 찾기·바꾸기: 편집기에서 Ctrl/⌘ + F를 누르면 찾기 창이 열려 문서 전체를 검색하고 바꿀 수 있습니다. 대소문자 구분, 단어 단위, 정규식 검색도 됩니다.',
+        'Find and replace in the editor: press Ctrl/⌘ + F in the editor to search the whole document and replace text, with match case, whole word and regular expression options.',
+        '编辑器查找与替换：在编辑器中按 Ctrl/⌘ + F，即可在整个文档中查找和替换，并支持区分大小写、全词匹配和正则表达式。',
+        'エディターの検索・置換：エディターで Ctrl/⌘ + F を押すと、文書全体を検索して置換できます。大文字と小文字の区別、単語単位、正規表現にも対応しています。',
+      ),
+      c(
+        'improved',
+        'PDF로 저장할 때 여러 쪽에 걸친 표는 다음 쪽 맨 위에 머리글 행을 다시 보여 줍니다.',
+        'In a saved PDF, a table that runs over several pages shows its header row again at the top of each following page.',
+        '保存为 PDF 时，跨越多页的表格会在后续每页顶部再次显示表头行。',
+        'PDF に保存したとき、複数ページにわたる表は次のページの先頭に見出し行をもう一度表示します。',
+      ),
+      c(
+        'improved',
+        '긴 수식이 가로 스크롤바 대신 =, + 같은 연산자 위치에서 자동으로 줄바꿈됩니다. PDF에서는 나눌 수 없을 만큼 넓은 수식을 쪽 너비에 맞게 줄여 잘리지 않게 합니다.',
+        'Long formulas wrap at operators such as = and + instead of showing a horizontal scrollbar. In PDFs, a formula too wide to break is scaled down to fit the page.',
+        '长公式会在 =、+ 等运算符处自动换行，不再显示横向滚动条。在 PDF 中，无法换行的过宽公式会缩小到页面宽度，不会被截断。',
+        '長い数式は横スクロールバーではなく、=、+ などの演算子の位置で自動的に折り返します。PDF では、折り返せないほど幅の広い数式をページ幅に合わせて縮小し、切れないようにします。',
+      ),
+      c(
+        'fixed',
+        'PDF로 저장할 때 쪽 경계에 걸친 표 행이 반으로 잘리던 문제를 고쳤습니다. 글줄, 이미지, 수식도 쪽 경계에서 잘리지 않고 다음 쪽으로 넘어갑니다.',
+        'Fixed table rows being cut in half at page boundaries when saving a PDF. Lines of text, images and formulas also move to the next page instead of being cut.',
+        '修复了保存 PDF 时表格行在分页处被截成两半的问题。文字行、图片和公式也不会在分页处被截断，而是移到下一页。',
+        'PDF に保存するとき、ページの境目にかかった表の行が半分に切れていた問題を修正しました。文字の行、画像、数式も境目で切れずに次のページへ送られます。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-09',
     title: {
       ko: 'VS Code 확장·Claude Code 플러그인 추가, 크롬 확장 프로그램의 Notion 작업 공간 지원',
