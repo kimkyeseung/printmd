@@ -7,10 +7,17 @@ import { useMermaidHtml } from '@/hooks/useMermaid';
 import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { useStyleStore } from '@/stores';
 import { mmToPx } from '@/lib/print/paperSizes';
-import { findKeepTogetherZones, computePageBreaks } from '@/lib/print/pageBreaks';
+import {
+  findKeepTogetherZones,
+  findRepeatableHeaders,
+  computePageBreaks,
+  headerForPage,
+  type RepeatableHeader,
+} from '@/lib/print/pageBreaks';
 import { extractTitle, resolveTemplate } from '@/lib/print/headerFooter';
 import {
   buildPrintDocument,
+  fitWideMath,
   getPrintGeometry,
   resolvePrintColors,
   waitForPrintDocument,
@@ -152,12 +159,15 @@ export function PagedPreview({ markdown, styles, settings, ref }: PagedPreviewPr
 
       const { geometry: geo } = plan;
 
-      // The same measurements the PDF exporter takes, on the same element.
+      // Paper has no scrollbar: shrink formulas too wide to wrap so they fit.
+      fitWideMath(root);
+
       const contentHeightPx = root.scrollHeight;
       const zones = findKeepTogetherZones(root, geo.pageContentHeightPx * 0.4);
-      const breaks = computePageBreaks(contentHeightPx, geo.pageContentHeightPx, zones);
+      const headers = findRepeatableHeaders(root, geo.pageContentHeightPx * 0.25);
+      const breaks = computePageBreaks(contentHeightPx, geo.pageContentHeightPx, zones, headers);
 
-      renderPages(doc, root, breaks, plan);
+      renderPages(doc, root, breaks, headers, plan);
       if (cancelled) return;
 
       frame.style.height = `${
@@ -242,6 +252,12 @@ function buildPagedCss(geometry: ReturnType<typeof getPrintGeometry>, background
   height: ${geometry.pageContentHeightPx}px;
   overflow: hidden;
 }
+/* One window onto the measured document: the page's own slice, or the
+   header row of a table continued from the previous page. */
+.print-slice {
+  position: relative;
+  overflow: hidden;
+}
 .print-hf {
   position: absolute;
   height: ${mmToPx(HEADER_FOOTER_LINE_HEIGHT_MM)}px;
@@ -288,19 +304,34 @@ interface RenderPagesContext {
 /**
  * Turn the measured document into sheets.
  *
- * Each sheet holds a clone of the measured root shifted by its break offset, so
- * every page shows the exact slice the PDF exporter crops from the canvas.
+ * Each sheet shows the slice of the measured root between its break and the
+ * next one, through a window onto a shifted clone. The window ends at the next
+ * break, not at the full page height: a break moved up to keep a row or line
+ * whole would otherwise leave that row's top half at the foot of this page as
+ * well as whole on the next. A page that continues a table first shows a
+ * second window onto that table's header row.
  */
 function renderPages(
   doc: Document,
   root: HTMLElement,
   breaks: number[],
+  headers: RepeatableHeader[],
   ctx: RenderPagesContext
 ): void {
   const { geometry, settings, docTitle, headerFooterColor } = ctx;
   const date = new Date().toLocaleDateString();
 
   const pages = doc.createElement('div');
+
+  const sliceAt = (offset: number, height: number) => {
+    const slice = doc.createElement('div');
+    slice.className = 'print-slice';
+    slice.style.height = `${height}px`;
+    const clone = root.cloneNode(true) as HTMLElement;
+    clone.style.transform = `translateY(-${offset}px)`;
+    slice.appendChild(clone);
+    return slice;
+  };
 
   for (let page = 0; page < breaks.length; page++) {
     const sheet = doc.createElement('div');
@@ -322,9 +353,13 @@ function renderPages(
     const viewport = doc.createElement('div');
     viewport.className = 'print-page-content';
 
-    const slice = root.cloneNode(true) as HTMLElement;
-    slice.style.transform = `translateY(-${breaks[page]}px)`;
-    viewport.appendChild(slice);
+    const pageTop = breaks[page];
+    const tableHeader = headerForPage(pageTop, headers);
+    if (tableHeader) viewport.appendChild(sliceAt(tableHeader.top, tableHeader.height));
+
+    const room = geometry.pageContentHeightPx - (tableHeader?.height ?? 0);
+    const next = breaks[page + 1];
+    viewport.appendChild(sliceAt(pageTop, next === undefined ? room : Math.min(room, next - pageTop)));
     sheet.appendChild(viewport);
 
     if (settings.footer.enabled) {

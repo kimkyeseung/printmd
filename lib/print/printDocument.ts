@@ -251,6 +251,28 @@ export function toMonochrome(styles: ElementStyles): ElementStyles {
 }
 
 /**
+ * Shrink display formulas that are still wider than the page.
+ *
+ * Long formulas wrap at their operators (lib/markdown/mathWrap.ts), but a
+ * single term wider than the page — a big fraction or matrix — can't. On
+ * screen it scrolls; on paper the overflow would simply be cut off, so scale
+ * its font down until it fits.
+ */
+export function fitWideMath(root: HTMLElement): void {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return;
+
+  root.querySelectorAll<HTMLElement>('.math-block, .math-display').forEach((el) => {
+    // Shrinking can re-wrap the pieces, so settle over a few passes.
+    for (let pass = 0; pass < 3; pass++) {
+      if (el.clientWidth === 0 || el.scrollWidth <= el.clientWidth + 1) return;
+      const fontSize = parseFloat(view.getComputedStyle(el).fontSize);
+      el.style.fontSize = `${(fontSize * el.clientWidth) / el.scrollWidth}px`;
+    }
+  });
+}
+
+/**
  * Wait until an iframe document is ready to measure: fonts settled and images
  * decoded. Falls back to `timeoutMs` so a slow remote image can't hang export.
  */
