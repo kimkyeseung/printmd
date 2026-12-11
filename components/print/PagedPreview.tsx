@@ -471,9 +471,14 @@ function renderPages(
   // Line each copy up with the document. A copy that starts at a later block
   // sits higher by however far that block was from the top; measure it,
   // reading every copy before moving any so the layout is computed once.
-  const shifts = slices.map(({ copy, first }) => {
-    if (first === null) return 0;
-    const copyTop = copy.getBoundingClientRect().top;
+  // Measure from the window, not the copy: a top margin that collapses
+  // through an empty first block (a page break marker, an empty anchor)
+  // escapes the copy and pushes it down inside the window.
+  const wholeShift = (pane: HTMLElement, copy: HTMLElement) =>
+    pane.getBoundingClientRect().top - copy.getBoundingClientRect().top;
+  const shifts = slices.map(({ pane, copy, first }) => {
+    if (first === null) return wholeShift(pane, copy);
+    const copyTop = pane.getBoundingClientRect().top;
     const copied = Array.from(copy.querySelector('.preview-content')?.children ?? []);
     const shift = blocks[first].top - (copied[0].getBoundingClientRect().top - copyTop);
     // Every block must sit where it did: if anything moved, copy it all.
@@ -494,7 +499,7 @@ function renderPages(
       const whole = root.cloneNode(true) as HTMLElement;
       slice.pane.replaceChild(whole, slice.copy);
       slice.copy = whole;
-      shift = 0;
+      shift = wholeShift(slice.pane, whole);
     }
     slice.copy.style.transform = `translateY(${shift - slice.offset}px)`;
 

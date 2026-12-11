@@ -230,11 +230,13 @@ function auditInFrame() {
     if (r.bottom - top <= windows[w].end + 1 && nTop >= windows[w + 1].start - 1) orphanHeadings.push({ page: w + 1, heading: h.textContent.trim().slice(0, 40) });
   });
 
-  // Page break markers: the paragraph after each should open a page.
+  // Page break markers: a paragraph labelled "PAGEBREAK-<name> 뒤" follows a
+  // marker and should open a page.
   const pageBreakMarkers = [];
-  for (const label of ['PAGEBREAK-A 뒤', 'PAGEBREAK-B 뒤']) {
-    const p = [...content.querySelectorAll('p')].find((el) => el.textContent.includes(label));
-    if (!p) { pageBreakMarkers.push({ label, missing: true }); continue; }
+  const labelled = [...content.querySelectorAll('p')]
+    .map((el) => [el, el.textContent.match(/PAGEBREAK-[\w-]+ 뒤/)?.[0]])
+    .filter(([, label]) => label);
+  for (const [p, label] of labelled) {
     const pTop = p.getBoundingClientRect().top - top;
     const w = windows.findIndex((x) => pTop + 1 >= x.start && pTop + 1 < x.end);
     const first = zones.filter((z) => z.bottom > windows[w].start + 1).sort((a, b) => a.top - b.top)[0];

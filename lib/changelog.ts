@@ -194,6 +194,13 @@ export const CHANGELOG: ChangelogEntry[] = [
       ),
       c(
         'fixed',
+        '문서 맨 앞에 <!-- pagebreak --> 같은 쪽 나누기 표시나 <a name="top"></a> 같은 빈 링크 목적지가 있으면 PDF와 인쇄에서 1쪽 맨 아래 한두 줄이 빠지던 문제를 고쳤습니다.',
+        'Fixed the last line or two of page 1 going missing from PDFs and printouts when a document starts with a page break marker such as <!-- pagebreak --> or an empty link target such as <a name="top"></a>.',
+        '修复了文档开头是 <!-- pagebreak --> 等分页标记或 <a name="top"></a> 等空链接锚点时，PDF 和打印中第 1 页底部一两行内容丢失的问题。',
+        '文書の先頭に <!-- pagebreak --> などの改ページ指定や <a name="top"></a> などの空のリンク先があると、PDF や印刷で1ページ目の最後の1〜2行が抜けていた問題を修正しました。',
+      ),
+      c(
+        'fixed',
         '\\lVert x \\rVert, \\lvert x \\rvert, \\left| x \\right| 같은 노름·절댓값 기호의 막대 양옆에 빈칸이 생기던 문제를 고쳤습니다. 이제 ‖x‖, |x|처럼 붙어서 나옵니다.',
         'Fixed the gaps on both sides of the bars in norms and absolute values such as \\lVert x \\rVert, \\lvert x \\rvert and \\left| x \\right|. They now sit tight, as in ‖x‖ and |x|.',
         '修复了 \\lVert x \\rVert、\\lvert x \\rvert、\\left| x \\right| 等范数和绝对值符号的竖线两侧出现空隙的问题。现在会像 ‖x‖、|x| 一样紧贴内容。',
