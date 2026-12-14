@@ -46,6 +46,44 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-14',
+    title: {
+      ko: '코드블럭 긴 줄을 줄바꿈할지 축소할지 선택, 괄호·정렬 수식 줄바꿈',
+      en: 'Wrap or shrink long lines in each code block, and bracketed and aligned formulas wrap',
+      zh: '代码块长行可选择换行或缩小，带括号的公式和对齐公式也会换行',
+      ja: 'コードブロックの長い行は折り返しか縮小かを選択、括弧付き・整列の数式も折り返し',
+    },
+    summary: {
+      ko: '코드블럭에 마우스를 올리면 나오는 툴바에서 긴 줄을 폭에 맞게 줄일지, 원래 크기 그대로 줄을 바꿀지 블럭마다 고를 수 있습니다. 미리보기에서도 긴 코드가 가로 스크롤 없이 PDF와 같은 모습으로 보이고, 괄호로 감싼 긴 수식과 정렬 수식도 폭에 맞춰 줄이 바뀝니다. 긴 명령어나 수식이 많은 기술 문서와 과제를 PDF로 정리할 때 읽기 편해집니다.',
+      en: 'In the toolbar that appears when you hover over a code block, choose for each block whether long lines shrink to fit or wrap at full size. Long code in the preview no longer scrolls sideways and looks the way it will in the PDF, and long formulas inside brackets and long aligned formulas now wrap to the width too. Technical documents and assignments full of long commands and formulas are easier to read as PDFs.',
+      zh: '将鼠标悬停在代码块上时出现的工具栏中，可以为每个代码块选择长行是缩小到适应宽度，还是保持原大小换行。预览中的长代码不再横向滚动，与 PDF 中的样子一致；用括号括起来的长公式和对齐公式也会按宽度换行。整理包含大量长命令和公式的技术文档或作业 PDF 时更易阅读。',
+      ja: 'コードブロックにマウスを重ねると表示されるツールバーで、長い行を幅に合わせて縮小するか、元の大きさのまま折り返すかをブロックごとに選べます。プレビューでも長いコードが横スクロールにならず PDF と同じ見た目で表示され、括弧で囲んだ長い数式や整列した数式も幅に合わせて折り返します。長いコマンドや数式の多い技術文書やレポートを PDF にまとめるときに読みやすくなります。',
+    },
+    changes: [
+      c(
+        'new',
+        '코드블럭 긴 줄 처리: 코드블럭에 마우스를 올리면 나오는 툴바에서 "폭에 맞게 축소"와 "줄바꿈" 중 하나를 블럭마다 고를 수 있습니다. 줄바꿈을 고르면 글자는 원래 크기 그대로 줄이 바뀌고, 코드블럭 첫 줄에 wrap이 붙습니다(예: ```js wrap). 미리보기·인쇄·PDF에 똑같이 적용됩니다.',
+        'Long lines in code blocks: in the toolbar that appears when you hover over a code block, pick "Shrink to fit" or "Wrap lines" for each block. Wrapped lines keep the full text size, and the block\'s opening line gets wrap (for example ```js wrap). The preview, print and PDFs all follow the choice.',
+        '代码块长行处理：在将鼠标悬停在代码块上时出现的工具栏中，可以为每个代码块选择“缩小以适应宽度”或“自动换行”。选择自动换行后，文字保持原大小换行，代码块的第一行会加上 wrap（例如 ```js wrap）。预览、打印和 PDF 都会按此显示。',
+        'コードブロックの長い行：コードブロックにマウスを重ねると表示されるツールバーで、「幅に合わせて縮小」か「折り返す」をブロックごとに選べます。「折り返す」を選ぶと文字は元の大きさのまま折り返され、コードブロックの最初の行に wrap が付きます（例：```js wrap）。プレビュー・印刷・PDF のすべてに同じように反映されます。',
+      ),
+      c(
+        'improved',
+        '미리보기에서도 미리보기 폭보다 긴 코드가 가로 스크롤 대신 폭에 맞게 줄어들어, PDF로 저장했을 때와 같은 모습으로 보입니다. 아주 긴 줄은 절반 크기에서 줄을 바꿉니다.',
+        'Code wider than the preview now shrinks to fit in the preview too, instead of scrolling sideways, so it looks the way it will in the PDF. A very long line wraps at half size.',
+        '预览中比预览区更宽的代码现在也会缩小到适应宽度，不再横向滚动，与保存为 PDF 时的样子相同。特别长的行会在缩小到一半时换行。',
+        'プレビューの幅より長いコードは、プレビューでも横スクロールではなく幅に合わせて縮小され、PDF に保存したときと同じ見た目になります。とても長い行は半分の大きさで折り返します。',
+      ),
+      c(
+        'improved',
+        '괄호(\\left( … \\right))로 감싼 긴 수식과 aligned 같은 정렬 수식의 긴 줄도 미리보기 폭에 맞춰 줄이 바뀝니다. 가로 스크롤이 생기거나 PDF에서 글자가 작아지지 않고, 줄이 나뉘어도 괄호 크기와 = 정렬은 그대로입니다.',
+        'Long formulas inside \\left( … \\right) and long lines of aligned formulas (aligned and the like) now wrap to the preview width too, instead of scrolling sideways or shrinking in the PDF. The brackets keep their size and the = signs stay lined up across lines.',
+        '用 \\left( … \\right) 括起来的长公式，以及 aligned 等对齐公式中的长行，现在也会按预览宽度换行，不再横向滚动，PDF 中的文字也不会缩小。换行后括号大小和等号对齐保持不变。',
+        '\\left( … \\right) で囲んだ長い数式や、aligned などの整列した数式の長い行も、プレビューの幅に合わせて折り返します。横スクロールになったり PDF で文字が小さくなったりせず、折り返しても括弧の大きさと = の位置はそろったままです。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-10',
     title: {
       ko: 'PDF 쪽 나누기·쪽 경계 개선, 긴 수식 줄바꿈, 더블클릭으로 원문 찾기',
