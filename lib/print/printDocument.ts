@@ -289,21 +289,40 @@ export function fitWideTables(root: HTMLElement): void {
 /** Below this share of its size code is too small to read; past it, long lines wrap instead. */
 const MIN_CODE_SCALE = 0.5;
 
+/** A code block's own inline styles, from before fitWideCode last changed them. */
+const unfittedCode = new WeakMap<HTMLElement, { fontSize: string; whiteSpace: string; overflowWrap: string }>();
+
 /**
  * Shrink code blocks whose longest line is wider than the page.
  *
- * On screen a code block scrolls sideways; on paper whatever runs past the
- * right edge would be cut off. Scale the block's font — and with it the
- * padding, which is in em — until its longest line fits. A line so long the
- * code would end up below half size wraps instead, at half size.
+ * A scrolling code block would hide its overflow on screen, and on paper
+ * whatever runs past the right edge would be cut off. Scale the block's font —
+ * and with it the padding, which is in em — until its longest line fits. A
+ * line so long the code would end up below half size wraps instead, at half
+ * size. Blocks flagged "wrap" ("```js wrap") wrap their lines and never need
+ * it.
+ *
+ * Safe to run again, as the screen preview does when its width changes: it
+ * first undoes the last fit.
  */
 export function fitWideCode(root: HTMLElement): void {
   const view = root.ownerDocument.defaultView;
   if (!view) return;
 
-  root.querySelectorAll<HTMLElement>('pre').forEach((pre) => {
+  const blocks = Array.from(root.querySelectorAll<HTMLElement>('pre'));
+  // Undo every block before measuring any, so the page lays out once.
+  for (const pre of blocks) {
+    const own = unfittedCode.get(pre);
+    if (!own) continue;
+    Object.assign(pre.style, own);
+    unfittedCode.delete(pre);
+  }
+
+  blocks.forEach((pre) => {
     const fits = () => pre.clientWidth === 0 || pre.scrollWidth <= pre.clientWidth + 1;
     if (fits()) return;
+    const { fontSize, whiteSpace, overflowWrap } = pre.style;
+    unfittedCode.set(pre, { fontSize, whiteSpace, overflowWrap });
     const minSize = parseFloat(view.getComputedStyle(pre).fontSize) * MIN_CODE_SCALE;
     // Shrinking can shift the line widths a little, so settle over a few passes.
     for (let pass = 0; pass < 3 && !fits(); pass++) {

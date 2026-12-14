@@ -25,13 +25,13 @@ interface Table {
   column: number;
 }
 
-const attribute = (attrs: string, name: string) =>
+export const attribute = (attrs: string, name: string) =>
   attrs.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 
-const words = (value: string | undefined) => (value ?? '').trim().split(/\s+/).filter(Boolean);
+export const words = (value: string | undefined) => (value ?? '').trim().split(/\s+/).filter(Boolean);
 
 /** A list attribute's value for column i: the last value repeats. */
-const valueAt = (list: string[], i: number) => list[Math.min(i, list.length - 1)];
+export const valueAt = (list: string[], i: number) => list[Math.min(i, list.length - 1)];
 
 /**
  * Copy each table column's alignment onto its cells (content styles turn it

@@ -28,6 +28,7 @@ import container from 'markdown-it-container';
 import katex from 'katex';
 import { layoutMathTables, tightenBars } from './mathLayout';
 import { wrapMathml } from './mathWrap';
+import { infoWraps } from './codeLanguages';
 import type { AlertType } from './alertTypes';
 
 const escapeHtml = (s: string) =>
@@ -218,11 +219,12 @@ function mathPlugin(md: MarkdownIt) {
   };
 }
 
-// --- Fences: ```math and ```mermaid ------------------------------------------
+// --- Fences: ```math, ```mermaid and wrapped code ---------------------------
 
 /**
  * Wraps the fence renderer (after the line-annotation plugin has wrapped it),
- * so math and diagrams carry the source lines on their outer block.
+ * so math and diagrams carry the source lines on their outer block, and a
+ * code block flagged "wrap" gets the class that wraps its lines.
  */
 function fencePlugin(md: MarkdownIt) {
   const base = md.renderer.rules.fence!;
@@ -239,7 +241,9 @@ function fencePlugin(md: MarkdownIt) {
         `<pre class="mermaid-source"><code>${escapeHtml(token.content)}</code></pre></div>\n`
       );
     }
-    return base(tokens, idx, options, env, self);
+    const html = base(tokens, idx, options, env, self);
+    // "```js wrap": long lines wrap rather than shrink to fit (content styles).
+    return infoWraps(token.info) ? html.replace(/^<pre\b([^>]*?)\bclass="([^"]*)"/, '<pre$1class="$2 code-wrap"') : html;
   };
 }
 
