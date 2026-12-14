@@ -674,6 +674,36 @@ function getExtensionStyles(isLightText: boolean, overlayBase: string): string {
     .preview-content .katex mtd[columnalign="right"] {
       text-align: right;
     }
+    /* The invisible copy of a long \\left…\\right group that sizes its
+       brackets (mathWrap.ts): zero-width, and clipped so it adds no scrolling. */
+    .preview-content .katex-strut {
+      overflow: hidden;
+    }
+    /* A long aligned formula, laid out as a table with a formula in each cell
+       (mathWrap.ts) so a long cell wraps within the width. A continuation
+       line right of the "=" starts 1em in, like TeX's \\quad. */
+    .preview-content .katex-table {
+      display: inline-table;
+    }
+    .preview-content .katex-row {
+      display: table-row;
+    }
+    .preview-content .katex-cell {
+      display: table-cell;
+      vertical-align: baseline;
+      padding: 0.5ex 0;
+    }
+    .preview-content .katex-cell-right {
+      text-align: right;
+    }
+    .preview-content .katex-cell-center {
+      text-align: center;
+    }
+    .preview-content .katex-cell-left {
+      text-align: left;
+      padding-left: 1em;
+      text-indent: -1em;
+    }
     .preview-content .math-block,
     .preview-content .math-display {
       display: block;

@@ -199,6 +199,9 @@ function auditInFrame() {
   const reported = new Set();
   content.querySelectorAll('*').forEach((el) => {
     if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return;
+    // The invisible copy of a long \left…\right group that sizes its brackets
+    // (lib/markdown/mathWrap.ts) is clipped to zero width: nothing is drawn.
+    if (el.closest('.katex-strut')) return;
     const r = el.getBoundingClientRect();
     if (r.width === 0) return;
     for (let a = el.parentElement; a; a = a.parentElement) if (reported.has(a)) return;
