@@ -329,3 +329,45 @@ describe('fitWideCode', () => {
     root.remove();
   });
 });
+
+describe('fitWideCode, run again', () => {
+  /** A 600px block whose longest line is `natural()` px at 16px; see the setup above. */
+  function block(natural: () => number) {
+    const root = document.createElement('div');
+    root.innerHTML = '<pre style="font-size: 16px"><code>x</code></pre>';
+    const pre = root.querySelector('pre')!;
+    Object.defineProperty(pre, 'clientWidth', { value: 600 });
+    Object.defineProperty(pre, 'scrollWidth', {
+      get: () =>
+        pre.style.whiteSpace === 'pre-wrap' ? 600 : Math.max(600, (natural() * parseFloat(pre.style.fontSize)) / 16),
+    });
+    document.body.appendChild(root);
+    return { root, pre };
+  }
+
+  it('starts from the block as written, not from its last fit', () => {
+    let natural = 800;
+    const { root, pre } = block(() => natural);
+    fitWideCode(root);
+    expect(parseFloat(pre.style.fontSize)).toBeCloseTo(12);
+    fitWideCode(root);
+    expect(parseFloat(pre.style.fontSize)).toBeCloseTo(12);
+    natural = 1000;
+    fitWideCode(root);
+    expect(parseFloat(pre.style.fontSize)).toBeCloseTo(9.6);
+    root.remove();
+  });
+
+  it('gives a block back its own size once it fits again, and unwraps it', () => {
+    let natural = 4000;
+    const { root, pre } = block(() => natural);
+    fitWideCode(root);
+    expect(pre.style.whiteSpace).toBe('pre-wrap');
+    natural = 500;
+    fitWideCode(root);
+    expect(pre.style.fontSize).toBe('16px');
+    expect(pre.style.whiteSpace).toBe('');
+    expect(pre.style.overflowWrap).toBe('');
+    root.remove();
+  });
+});

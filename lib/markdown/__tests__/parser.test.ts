@@ -128,6 +128,24 @@ describe('lineAnnotationPlugin', () => {
     expect(result).toMatch(/<pre[^>]*data-line-end="3"/);
   });
 
+  it('marks a fence flagged wrap so its long lines wrap, keeping the language', () => {
+    const result = parseMarkdown('```js wrap\nconst x = 1;\n```');
+    expect(result).toMatch(/<pre data-line="0" data-line-end="3" class="hljs code-wrap">/);
+    expect(result).toContain('class="language-js"');
+    expect(result).toContain('hljs-keyword');
+  });
+
+  it('takes a lone wrap flag for wrapping, not a language', () => {
+    const result = parseMarkdown('``` wrap\nplain code\n```');
+    expect(result).toMatch(/<pre[^>]*class="hljs code-wrap"/);
+    expect(result).not.toContain('language-wrap');
+  });
+
+  it('leaves fences without the flag to shrink to fit', () => {
+    expect(parseMarkdown('```js\nconst x = 1;\n```')).not.toContain('code-wrap');
+    expect(parseMarkdown('```js wrapper\nconst x = 1;\n```')).not.toContain('code-wrap');
+  });
+
   it('does not break task list checkbox data-line', () => {
     const result = parseMarkdown('- [ ] task item');
     expect(result).toContain('type="checkbox"');

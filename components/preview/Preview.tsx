@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useMemo, useDeferredValue, useRef, useEffect, useCallback, useState } from 'react';
+import { memo, useMemo, useDeferredValue, useRef, useEffect, useLayoutEffect, useCallback, useState } from 'react';
 import { parseMarkdown } from '@/lib/markdown/parser';
 import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { ELEMENT_SELECTORS, ELEMENT_BOX_SELECTORS } from '@/lib/themes';
@@ -12,7 +12,8 @@ import { SPACING_DEFAULTS } from '@/lib/styles/spacingDefaults';
 import { CodeBlockToolbar } from './CodeBlockToolbar';
 import { PreviewOutline } from './PreviewOutline';
 import { useAppStrings } from '@/lib/i18n/appStrings';
-import { readFenceLanguage, setFenceLanguage } from '@/lib/markdown/codeLanguages';
+import { readFenceLanguage, readFenceWrap, setFenceLanguage, setFenceWrap } from '@/lib/markdown/codeLanguages';
+import { fitWideCode } from '@/lib/print/printDocument';
 import type { CodeThemeId } from '@/lib/markdown/codeThemes';
 import { resolveStyleTarget, type StyleTarget } from '@/lib/preview/styleTarget';
 import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './InspectOverlay';
@@ -266,12 +267,39 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
   // With images stored in this browser and Mermaid diagrams filled in once ready.
   const displayHtml = useMermaidHtml(useLocalImageHtml(html));
 
-  // Update article innerHTML when html changes
+  // Update article innerHTML when html changes, then shrink code blocks wider
+  // than the preview to fit, as they will be on paper.
   useEffect(() => {
-    if (articleRef.current) {
-      articleRef.current.innerHTML = displayHtml;
-    }
+    const article = articleRef.current;
+    if (!article) return;
+    article.innerHTML = displayHtml;
+    fitWideCode(article);
   }, [displayHtml]);
+
+  // Fit them again when the text styles change how wide the code is…
+  useLayoutEffect(() => {
+    if (articleRef.current) fitWideCode(articleRef.current);
+  }, [styles, elementStyles]);
+
+  // …or the preview's width, how wide it may be, or a font finishes loading.
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article || typeof ResizeObserver === 'undefined') return;
+    let width = article.clientWidth;
+    const refit = () => fitWideCode(article);
+    const observer = new ResizeObserver(() => {
+      if (article.clientWidth === width) return;
+      width = article.clientWidth;
+      refit();
+    });
+    observer.observe(article);
+    const fonts = article.ownerDocument.fonts;
+    fonts?.addEventListener?.('loadingdone', refit);
+    return () => {
+      observer.disconnect();
+      fonts?.removeEventListener?.('loadingdone', refit);
+    };
+  }, []);
 
   // Handle checkbox click toggle
   const handleCheckboxClick = useCallback((e: MouseEvent) => {
@@ -501,24 +529,36 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
     );
   }, [hoveredCode, cancelHideCodeToolbar, scheduleHideCodeToolbar]);
 
-  const hoveredLanguage = useMemo(() => {
+  // The hovered block's fence line: its language and whether it wraps.
+  const hoveredFence = useMemo(() => {
     if (!hoveredCode) return null;
     const line = getActiveTab()?.content.split('\n')[hoveredCode.line];
-    return line === undefined ? null : readFenceLanguage(line);
+    return line === undefined ? null : { language: readFenceLanguage(line), wrap: readFenceWrap(line) };
     // `markdown` is listed so the label follows edits to the fence line.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hoveredCode, getActiveTab, markdown]);
 
-  const handleCodeLanguageChange = useCallback((lang: string) => {
+  /** Rewrite the hovered block's fence line, if it has one. */
+  const editHoveredFence = useCallback((edit: (line: string) => string) => {
     if (!hoveredCode) return;
     const activeTab = getActiveTab();
     if (!activeTab) return;
     const lines = activeTab.content.split('\n');
     const line = lines[hoveredCode.line];
     if (line === undefined || readFenceLanguage(line) === null) return;
-    lines[hoveredCode.line] = setFenceLanguage(line, lang);
+    lines[hoveredCode.line] = edit(line);
     updateTabContent(activeTab.id, lines.join('\n'));
   }, [hoveredCode, getActiveTab, updateTabContent]);
+
+  const handleCodeLanguageChange = useCallback(
+    (lang: string) => editHoveredFence((line) => setFenceLanguage(line, lang)),
+    [editHoveredFence],
+  );
+
+  const handleCodeWrapChange = useCallback(
+    (wrap: boolean) => editHoveredFence((line) => setFenceWrap(line, wrap)),
+    [editHoveredFence],
+  );
 
   const handleCodeThemeChange = useCallback(
     (codeTheme: CodeThemeId) => updateGlobalStyles({ codeTheme }),
@@ -642,9 +682,11 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
         <CodeBlockToolbar
           top={hoveredCode.top}
           right={hoveredCode.right}
-          language={hoveredLanguage}
+          language={hoveredFence?.language ?? null}
+          wrap={hoveredFence?.wrap ?? null}
           codeTheme={styles.codeTheme ?? 'auto'}
           onLanguageChange={handleCodeLanguageChange}
+          onWrapChange={handleCodeWrapChange}
           onThemeChange={handleCodeThemeChange}
           onCopy={handleCodeCopy}
           onFocusChange={handleCodeToolbarFocus}

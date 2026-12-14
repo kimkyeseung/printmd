@@ -147,6 +147,12 @@ ${getExtensionStyles(isLightText, overlayBase)}
       font-size: 0.85em;
       line-height: 1.5;
     }
+    /* "\`\`\`js wrap": long lines wrap. Other code blocks shrink to fit instead
+       (fitWideCode in lib/print/printDocument.ts). */
+    .preview-content pre.code-wrap {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 ${getSyntaxHighlightStyles(codeBg, options?.codeTheme ?? 'auto')}
     .preview-content hr {
       /* The UA gives hr its own grey; inherit so currentColor matches on both

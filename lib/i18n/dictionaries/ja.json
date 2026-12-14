@@ -6,7 +6,10 @@
       "plainText": "プレーンテキスト",
       "theme": "コードテーマ",
       "copy": "コードをコピー",
-      "copied": "コピーしました"
+      "copied": "コピーしました",
+      "longLines": "長い行",
+      "shrinkToFit": "幅に合わせて縮小",
+      "wrapLines": "折り返す"
     }
   },
   "meta": {

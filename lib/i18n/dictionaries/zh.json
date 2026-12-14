@@ -6,7 +6,10 @@
       "plainText": "纯文本",
       "theme": "代码主题",
       "copy": "复制代码",
-      "copied": "已复制"
+      "copied": "已复制",
+      "longLines": "长行处理",
+      "shrinkToFit": "缩小以适应宽度",
+      "wrapLines": "自动换行"
     }
   },
   "meta": {

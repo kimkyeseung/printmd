@@ -11,8 +11,14 @@ interface CodeBlockToolbarProps {
   right: number;
   /** Language on the fence line, or null for a block without a fence (indented code). */
   language: string | null;
+  /**
+   * Whether long lines wrap ("```js wrap") rather than shrink to fit; null
+   * for a block without a fence, which has nowhere to say so.
+   */
+  wrap: boolean | null;
   codeTheme: CodeThemeId;
   onLanguageChange: (lang: string) => void;
+  onWrapChange: (wrap: boolean) => void;
   onThemeChange: (theme: CodeThemeId) => void;
   onCopy: () => Promise<void>;
   /** Keeps the toolbar up while one of its dropdowns is open. */
@@ -24,15 +30,17 @@ const selectClass =
 
 /**
  * Notion-style controls that float over a hovered code block in the preview:
- * language, code theme and copy. It lives outside the rendered article, so it
+ * language, how long lines fit, code theme and copy. It lives outside the rendered article, so it
  * never reaches print or PDF output.
  */
 export function CodeBlockToolbar({
   top,
   right,
   language,
+  wrap,
   codeTheme,
   onLanguageChange,
+  onWrapChange,
   onThemeChange,
   onCopy,
   onFocusChange,
@@ -90,6 +98,22 @@ export function CodeBlockToolbar({
           {CODE_LANGUAGES.map((l) => (
             <option key={l.value} value={l.value}>{l.label}</option>
           ))}
+        </select>
+      )}
+
+      {wrap !== null && (
+        <select
+          value={wrap ? 'wrap' : 'shrink'}
+          onChange={(e) => {
+            onWrapChange(e.target.value === 'wrap');
+            e.target.blur();
+          }}
+          className={selectClass}
+          aria-label={text.longLines}
+          title={text.longLines}
+        >
+          <option value="shrink">{text.shrinkToFit}</option>
+          <option value="wrap">{text.wrapLines}</option>
         </select>
       )}
 

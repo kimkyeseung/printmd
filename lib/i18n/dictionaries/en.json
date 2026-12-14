@@ -6,7 +6,10 @@
       "plainText": "Plain text",
       "theme": "Code theme",
       "copy": "Copy code",
-      "copied": "Copied"
+      "copied": "Copied",
+      "longLines": "Long lines",
+      "shrinkToFit": "Shrink to fit",
+      "wrapLines": "Wrap lines"
     }
   },
   "meta": {
