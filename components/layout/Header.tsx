@@ -106,7 +106,8 @@ export const Header = memo(function Header({
   const [showTheme, setShowTheme] = useState(false);
   const { theme, setTheme, resolvedTheme } = useTheme();
   const isHydrated = useIsHydrated();
-  const t = useAppStrings().header;
+  const appText = useAppStrings();
+  const t = appText.header;
   const historyText = useHistoryStrings();
 
   return (
@@ -207,6 +208,7 @@ export const Header = memo(function Header({
               <div className="space-y-1.5 text-sm">
                 <ShortcutItem keys="⌘S" description={t.shortcutSave} />
                 <ShortcutItem keys="⌘P" description={t.shortcutPrint} />
+                <ShortcutItem keys="⌘F" description={appText.search.shortcut} />
                 <ShortcutItem keys="⌘⇧S" description={t.shortcutStyle} />
                 <ShortcutItem keys={HISTORY_SHORTCUT_LABEL} description={historyText.history.shortcut} />
                 <ShortcutItem keys="F11" description={t.shortcutFullscreen} />

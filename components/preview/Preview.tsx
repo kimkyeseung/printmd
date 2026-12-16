@@ -20,8 +20,37 @@ import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './
 import { useClientDictionary } from '@/hooks/useClientLocale';
 import { useLocalImageHtml } from '@/hooks/useLocalImages';
 import { useMermaidHtml } from '@/hooks/useMermaid';
-import { canRevealInEditor, revealInEditor, type SourceSpot } from '@/lib/editor/editorBridge';
+import { canRevealInEditor, hasPendingReveal, onRevealRequest, revealInEditor, takeReveal, type SourceSpot } from '@/lib/editor/editorBridge';
 import { countOccurrences, findCodeSpot, findSourceSpot } from '@/lib/editor/sourceSpot';
+
+/** How long a block found from the find panel stays highlighted (styles/editor.css). */
+const SEARCH_FLASH_MS = 1200;
+
+/**
+ * The innermost rendered block made from source `line`: the one with the
+ * latest start among those whose [data-line, data-line-end) holds it, else
+ * the last block starting before it.
+ */
+function blockForLine(article: HTMLElement, line: number): HTMLElement | null {
+  let best: HTMLElement | null = null;
+  let bestStart = -1;
+  let fallback: HTMLElement | null = null;
+  let fallbackStart = -1;
+  for (const el of article.querySelectorAll<HTMLElement>('[data-line]')) {
+    const start = Number(el.getAttribute('data-line'));
+    if (!Number.isFinite(start) || start > line) continue;
+    const end = Number(el.getAttribute('data-line-end') ?? start + 1);
+    if (line < end && start >= bestStart) {
+      best = el;
+      bestStart = start;
+    }
+    if (start >= fallbackStart) {
+      fallback = el;
+      fallbackStart = start;
+    }
+  }
+  return best ?? fallback;
+}
 
 /** The code block under the pointer, positioned in the container's coordinates. */
 interface HoveredCode {
@@ -267,6 +296,10 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
   // With images stored in this browser and Mermaid diagrams filled in once ready.
   const displayHtml = useMermaidHtml(useLocalImageHtml(html));
 
+  // The text the article shows, and the timer of a find result's highlight.
+  const shownMarkdownRef = useRef('');
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
   // Update article innerHTML when html changes, then shrink code blocks wider
   // than the preview to fit, as they will be on paper.
   useEffect(() => {
@@ -274,7 +307,37 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
     if (!article) return;
     article.innerHTML = displayHtml;
     fitWideCode(article);
-  }, [displayHtml]);
+    shownMarkdownRef.current = deferredMarkdown;
+    takePendingReveal();
+  }, [displayHtml]); // eslint-disable-line react-hooks/exhaustive-deps -- deferredMarkdown changes with displayHtml; takePendingReveal reads refs only
+
+  // A find result in this text, when no editor is on screen to show it:
+  // scroll its block to the middle and flash it.
+  function takePendingReveal() {
+    if (readOnly || canRevealInEditor() || !hasPendingReveal()) return;
+    const article = articleRef.current;
+    const container = containerRef.current;
+    if (!article || !container) return;
+    const pending = takeReveal(shownMarkdownRef.current);
+    if (!pending) return;
+    const block = blockForLine(article, pending.spot.line);
+    if (!block) return;
+    const top =
+      block.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop -
+      Math.max(0, (container.clientHeight - block.offsetHeight) / 2);
+    container.scrollTo({ top: Math.max(0, top) });
+    article.querySelector('.search-flash')?.classList.remove('search-flash');
+    block.classList.add('search-flash');
+    clearTimeout(flashTimerRef.current);
+    flashTimerRef.current = setTimeout(() => block.classList.remove('search-flash'), SEARCH_FLASH_MS);
+  }
+  useEffect(() => {
+    const unsubscribe = onRevealRequest(() => takePendingReveal());
+    return () => {
+      unsubscribe();
+      clearTimeout(flashTimerRef.current);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- takePendingReveal reads refs only
 
   // Fit them again when the text styles change how wide the code is…
   useLayoutEffect(() => {

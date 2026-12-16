@@ -11,6 +11,8 @@ interface KeyboardShortcutsOptions {
   onEscape?: () => void;
   onNewTab?: () => void;
   onToggleHistoryPanel?: () => void;
+  /** Ctrl/⌘+F outside the editor; returns whether it was taken (else the browser finds). */
+  onFind?: (target: EventTarget | null) => boolean;
 }
 
 /**
@@ -23,6 +25,7 @@ interface KeyboardShortcutsOptions {
  * - Ctrl/Cmd + I: Italic (when in editor)
  * - Ctrl/Cmd + Shift + S: Toggle style panel
  * - Ctrl+Alt+Shift+H / Cmd+Option+Shift+H: Toggle version history panel
+ * - Ctrl/Cmd + F (outside the editor): Find in all documents
  * - F11 / Ctrl/Cmd + Shift + F: Toggle fullscreen
  * - Escape: Exit fullscreen / Close modals
  */
@@ -37,6 +40,7 @@ export function useKeyboardShortcuts(options: KeyboardShortcutsOptions) {
     onEscape,
     onNewTab,
     onToggleHistoryPanel,
+    onFind,
   } = options;
 
   const handleKeyDown = useCallback(
@@ -98,6 +102,11 @@ export function useKeyboardShortcuts(options: KeyboardShortcutsOptions) {
           e.preventDefault();
           onPrint?.();
           break;
+        case 'f':
+          // The editor has its own search; IME composition keeps the key.
+          if (e.altKey || e.isComposing || isInEditor()) break;
+          if (onFind?.(e.target)) e.preventDefault();
+          break;
         case 'b':
           // Only prevent default if handler exists and we're in editor
           if (onBold && isInEditor()) {
@@ -113,7 +122,7 @@ export function useKeyboardShortcuts(options: KeyboardShortcutsOptions) {
           break;
       }
     },
-    [onSave, onPrint, onBold, onItalic, onToggleStylePanel, onToggleFullscreen, onEscape, onNewTab, onToggleHistoryPanel]
+    [onSave, onPrint, onBold, onItalic, onToggleStylePanel, onToggleFullscreen, onEscape, onNewTab, onToggleHistoryPanel, onFind]
   );
 
   useEffect(() => {

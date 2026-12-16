@@ -24,6 +24,7 @@ import { takeReloadNotice, withChunkReload } from '@/lib/chunkReload';
 import { FeedbackLink } from '@/components/layout/FeedbackLink';
 import { CustomFontLoader } from '@/components/style/CustomFontLoader';
 import { DocumentSidebar } from '@/components/sidebar/DocumentSidebar';
+import { openFindFromShortcut } from '@/lib/search/findShortcut';
 import '@/styles/editor.css';
 import '@/styles/preview.css';
 import '@/styles/print.css';
@@ -381,6 +382,7 @@ export default function HomeClient() {
     onEscape: handleEscape,
     onNewTab: handleNewTab,
     onToggleHistoryPanel: handleHistoryClick,
+    onFind: openFindFromShortcut,
   });
 
   // Preview element used in both normal and style-panel modes

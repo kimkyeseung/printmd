@@ -10,6 +10,8 @@ import { LATEST_CHANGELOG_DATE } from '@/lib/changelog';
 import { useDocumentsStore } from '@/stores/documentsStore';
 import { useTabsStore } from '@/stores/tabsStore';
 import { useUIStore } from '@/stores/uiStore';
+import { useSearchStore } from '@/stores/searchStore';
+import { SearchIcon, SearchPanel } from '@/components/search/SearchPanel';
 import { toast } from 'sonner';
 import { useAppStrings, format } from '@/lib/i18n/appStrings';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
@@ -330,6 +332,7 @@ function SidebarSection({
 export function DocumentSidebar() {
   const isSidebarOpen = useUIStore((s) => s.isSidebarOpen);
   const toggleSidebar = useUIStore((s) => s.toggleSidebar);
+  const isSearchOpen = useSearchStore((s) => s.isOpen);
 
   const folders = useDocumentsStore((s) => s.folders);
   const documents = useDocumentsStore((s) => s.documents);
@@ -525,6 +528,14 @@ export function DocumentSidebar() {
         >
           <HamburgerIcon className="h-4 w-4 text-[var(--ui-text-muted)]" />
         </button>
+        <button
+          onClick={() => useSearchStore.getState().openSearch()}
+          className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
+          title={`${text.search.open} (⌘F)`}
+          aria-label={text.search.open}
+        >
+          <SearchIcon className="h-4 w-4" />
+        </button>
         <SiteLinks collapsed />
       </div>
     );
@@ -543,11 +554,34 @@ export function DocumentSidebar() {
         >
           <HamburgerIcon className="h-4 w-4" />
         </button>
-        <span className="text-sm font-medium">{text.sidebar.menu}</span>
+        <span className="text-sm font-medium">{isSearchOpen ? text.search.title : text.sidebar.menu}</span>
+        <button
+          onClick={() => {
+            const search = useSearchStore.getState();
+            if (search.isOpen) search.closeSearch();
+            else search.openSearch();
+          }}
+          className={`ml-auto rounded p-1 hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)] ${
+            isSearchOpen ? 'bg-[var(--ui-bg-hover)] text-[var(--foreground)]' : 'text-[var(--ui-text-muted)]'
+          }`}
+          title={isSearchOpen ? text.search.close : `${text.search.open} (⌘F)`}
+          aria-label={isSearchOpen ? text.search.close : text.search.open}
+          aria-pressed={isSearchOpen}
+        >
+          {isSearchOpen ? (
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <SearchIcon className="h-4 w-4" />
+          )}
+        </button>
       </div>
 
+      {isSearchOpen && <SearchPanel />}
+
       {/* Scrollable sections */}
-      <div className="flex-1 overflow-y-auto">
+      <div className={isSearchOpen ? 'hidden' : 'flex-1 overflow-y-auto'}>
         {/* Documents section */}
         <SidebarSection
           title={text.sidebar.documents}
@@ -657,7 +691,7 @@ export function DocumentSidebar() {
         </SidebarSection>
       </div>
 
-      <SiteLinks collapsed={false} />
+      {!isSearchOpen && <SiteLinks collapsed={false} />}
     </aside>
   );
 }
