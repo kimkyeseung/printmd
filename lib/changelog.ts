@@ -46,6 +46,30 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-16',
+    title: {
+      ko: '모든 문서에서 찾기',
+      en: 'Find in all documents',
+      zh: '在所有文档中查找',
+      ja: 'すべての文書を検索',
+    },
+    summary: {
+      ko: '에디터 밖에서 ⌘/Ctrl+F를 누르면 저장한 모든 문서와 열린 탭을 한 번에 찾을 수 있습니다. 결과를 누르면 그 문서의 해당 위치로 바로 이동합니다. 문서가 많아져 어느 문서에 쓴 내용인지 기억나지 않을 때 하나씩 열어 보지 않아도 됩니다.',
+      en: 'Press ⌘/Ctrl+F outside the editor to search all your saved documents and open tabs at once. Click a result to go straight to that spot in its document. When you have many documents and can\'t remember where you wrote something, you no longer need to open them one by one.',
+      zh: '在编辑器之外按 ⌘/Ctrl+F，即可一次查找所有已保存的文档和已打开的标签页。点击结果会直接跳转到该文档中的对应位置。文档变多、记不清内容写在哪个文档里时，不必再逐个打开查看。',
+      ja: 'エディタの外で ⌘/Ctrl+F を押すと、保存したすべての文書と開いているタブをまとめて検索できます。結果をクリックすると、その文書の該当箇所へすぐに移動します。文書が増えて、どこに書いたか思い出せないときも、ひとつずつ開いて確かめる必要はありません。',
+    },
+    changes: [
+      c(
+        'new',
+        '모든 문서에서 찾기: 에디터 밖에서 ⌘/Ctrl+F를 누르면 저장한 모든 문서와 열린 탭을 한 번에 찾을 수 있습니다. 결과를 누르면 그 문서의 해당 위치로 바로 이동합니다.',
+        'Find in all documents: press ⌘/Ctrl+F outside the editor to search all your saved documents and open tabs at once. Click a result to go straight to that spot in its document.',
+        '在所有文档中查找：在编辑器之外按 ⌘/Ctrl+F，即可一次查找所有已保存的文档和已打开的标签页。点击结果会直接跳转到该文档中的对应位置。',
+        'すべての文書を検索：エディタの外で ⌘/Ctrl+F を押すと、保存したすべての文書と開いているタブをまとめて検索できます。結果をクリックすると、その文書の該当箇所へすぐに移動します。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-14',
     title: {
       ko: '코드블럭 긴 줄을 줄바꿈할지 축소할지 선택, 괄호·정렬 수식 줄바꿈',
