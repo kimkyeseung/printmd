@@ -10,9 +10,11 @@ import { search, searchKeymap } from '@codemirror/search';
 import { syntaxHighlighting, indentOnInput, bracketMatching } from '@codemirror/language';
 import { markdownHighlightStyle } from './markdownHighlight';
 import type { EditorProps } from '@/types/editor';
+import type { RevealOptions, SourceSpot } from '@/lib/editor/editorBridge';
 import { useAppStrings } from '@/lib/i18n/appStrings';
 import { toast } from 'sonner';
-import { registerEditorInserter, registerEditorRevealer } from '@/lib/editor/editorBridge';
+import { hasPendingReveal, onRevealRequest, registerEditorInserter, registerEditorRevealer, takeReveal } from '@/lib/editor/editorBridge';
+import { findAllButton } from './findAllButton';
 import { jumpFlashEffect, jumpFlashField, JUMP_FLASH_MS } from './jumpFlash';
 import { insertLocalImages, isImageFile } from '@/lib/images/insertImages';
 
@@ -25,11 +27,13 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
   const viewRef = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
   const lastExternalValueRef = useRef(value);
+  const takePendingRevealRef = useRef<() => void>(() => {});
   const t = useAppStrings();
   // The view is created once; the locale can't change without a remount.
   const placeholderRef = useRef(t.editor.placeholder);
   const labelRef = useRef(t.editor.label);
   const searchPhrasesRef = useRef(t.editor.search);
+  const findAllLabelRef = useRef(t.search.findAll);
   const imageErrorRef = useRef(t.toast.imageSaveFailed);
   useEffect(() => {
     imageErrorRef.current = t.toast.imageSaveFailed;
@@ -133,6 +137,7 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
         // since the editor only renders the lines in view.
         search({ top: true }),
         EditorState.phrases.of(searchPhrasesRef.current),
+        findAllButton(findAllLabelRef.current),
         jumpFlashField,
         keymap.of([
           ...searchKeymap,
@@ -265,7 +270,7 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
     // Double-clicking the preview lands here: select the spot, bring it to
     // the middle of the editor and flash its line.
     let flashTimer: ReturnType<typeof setTimeout> | undefined;
-    const unregisterRevealer = registerEditorRevealer(({ line, column, length }) => {
+    const reveal = ({ line, column, length }: SourceSpot, options?: RevealOptions) => {
       const doc = view.state.doc;
       const target = doc.line(Math.min(Math.max(line + 1, 1), doc.lines));
       const from = Math.min(target.from + column, target.to);
@@ -277,15 +282,27 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
           jumpFlashEffect.of(target.from),
         ],
       });
-      view.focus();
+      if (options?.focus !== false) view.focus();
       clearTimeout(flashTimer);
       flashTimer = setTimeout(() => view.dispatch({ effects: jumpFlashEffect.of(null) }), JUMP_FLASH_MS);
-    });
+    };
+    const unregisterRevealer = registerEditorRevealer(reveal);
+
+    // A find result opened in this text (or in a tab about to be shown here).
+    takePendingRevealRef.current = () => {
+      if (!hasPendingReveal()) return;
+      const pending = takeReveal(view.state.doc.toString());
+      if (pending) reveal(pending.spot, pending.options);
+    };
+    const unsubscribeReveal = onRevealRequest(() => takePendingRevealRef.current());
+    takePendingRevealRef.current();
 
     return () => {
       clearTimeout(flashTimer);
       unregister();
       unregisterRevealer();
+      unsubscribeReveal();
+      takePendingRevealRef.current = () => {};
       view.destroy();
       viewRef.current = null;
     };
@@ -309,6 +326,7 @@ export const Editor = memo(forwardRef<EditorRef, EditorProps>(function Editor({ 
         },
       });
     }
+    takePendingRevealRef.current();
   }, [value]);
 
   const insertText = useCallback((before: string, after: string = '') => {
