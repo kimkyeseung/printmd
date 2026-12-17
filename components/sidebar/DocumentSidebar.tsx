@@ -8,7 +8,7 @@ import { FeedbackLink } from '@/components/layout/FeedbackLink';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { LATEST_CHANGELOG_DATE } from '@/lib/changelog';
 import { useDocumentsStore } from '@/stores/documentsStore';
-import { useTabsStore } from '@/stores/tabsStore';
+import { useTabsStore, openDocumentTab } from '@/stores/tabsStore';
 import { useUIStore } from '@/stores/uiStore';
 import { useSearchStore } from '@/stores/searchStore';
 import { SearchIcon, SearchPanel } from '@/components/search/SearchPanel';
@@ -339,8 +339,6 @@ export function DocumentSidebar() {
   const createFolder = useDocumentsStore((s) => s.createFolder);
 
   const tabsList = useTabsStore((s) => s.tabs);
-  const addTab = useTabsStore((s) => s.addTab);
-  const setActiveTab = useTabsStore((s) => s.setActiveTab);
   const removeTab = useTabsStore((s) => s.removeTab);
   const activeTab = useTabsStore((s) => s.getActiveTab());
   // A comparison waiting for a side: clicking a document puts it there.
@@ -357,16 +355,9 @@ export function DocumentSidebar() {
 
   const openDocument = useCallback(
     (doc: Document) => {
-      // Check if this document is already open in a tab
-      const existingTab = tabsList.find((t) => t.documentId === doc.id);
-      if (existingTab) {
-        setActiveTab(existingTab.id);
-        return;
-      }
-      addTab({ documentId: doc.id, content: doc.content, title: doc.name });
-      toast.success(text.toast.documentLoaded);
+      if (openDocumentTab(doc)) toast.success(text.toast.documentLoaded);
     },
-    [tabsList, setActiveTab, addTab, text],
+    [text],
   );
 
   /** Put the document on the waiting side of the comparison; false when none is waiting. */

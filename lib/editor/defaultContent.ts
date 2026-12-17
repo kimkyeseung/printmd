@@ -5,6 +5,9 @@ import type { Locale } from '@/lib/i18n/config';
  * tour of what printmd renders, so when a user-visible Markdown feature lands
  * (a new syntax, a new styleable element) show it here in every locale.
  *
+ * It is also the first document of the welcome folder (lib/welcome) and
+ * links to the others there by name, as `[Styling](<Styling.md>)`.
+ *
  * Template literals: escape backticks as \` and never write a `${` sequence.
  */
 export const DEFAULT_CONTENT: Record<Locale, string> = {
@@ -18,7 +21,7 @@ tags: [마크다운, PDF, 예시]
 
 **마크다운을 가장 예쁜 PDF로 만드는 가장 쉬운 방법.**
 
-무료, 회원가입 없이, 브라우저에서 바로. 이 문서는 printmd에서 쓸 수 있는 문법을 한눈에 보여주는 예시입니다. 마음껏 고치고 지워 보세요.
+무료, 회원가입 없이, 브라우저에서 바로. 이 문서는 printmd에서 쓸 수 있는 문법을 한눈에 보여주는 예시입니다. 마음껏 고치고 지워 보세요. 기능별 안내는 문서 사이드바의 **printmd 시작하기** 폴더에 더 있습니다.
 
 > [!TIP]
 > 맨 위 \`---\` 사이에 적은 내용은 **문서 정보** 카드로 표시됩니다. 블로그 글이나 프롬프트 문서의 제목·태그 같은 정보를 적어 두기 좋습니다.
@@ -32,6 +35,8 @@ tags: [마크다운, PDF, 예시]
 - **PDF 저장·인쇄** — 글자를 선택하고 검색할 수 있는 PDF
 - **공유 링크** — 문서와 스타일을 링크 하나로 전달
 - **파일 열기** — \`.md\` 파일, 폴더째 끌어다 놓기, 한글(HWP·HWPX) 파일까지
+- **버전 기록과 비교** — 중요한 순간을 버전으로 남기고, 바뀐 부분만 나란히 비교
+- **문서끼리 링크** — 미리보기에서 링크를 누르면 다른 문서가 탭으로 열림
 
 ## 시작하기
 
@@ -39,6 +44,17 @@ tags: [마크다운, PDF, 예시]
 2. 미리보기에서 결과를 실시간으로 확인하세요
 3. **스타일** 패널에서 프리셋을 고르고 원하는 대로 꾸미세요
 4. **PDF로 저장**하거나 바로 **인쇄**하세요
+
+## 기능별 안내
+
+**printmd 시작하기** 폴더의 문서에서 기능을 하나씩 자세히 소개합니다. 링크를 누르면 그 문서가 탭으로 열립니다.
+
+- [문서 쓰기와 편집](<문서 쓰기와 편집.md>) — 보기 모드, 이미지 넣기, 찾기·바꾸기, 다른 문서로 링크 걸기
+- [스타일 꾸미기](<스타일 꾸미기.md>) — 프리셋, 요소별 스타일, 색상과 폰트
+- [PDF 저장과 인쇄](<PDF 저장과 인쇄.md>) — 용지와 여백, 머리글·바닥글, 쪽 나누기
+- [문서 정리와 버전 기록](<문서 정리와 버전 기록.md>) — 저장과 폴더, 버전 기록, 문서 비교
+- [열기·내보내기·공유](<열기·내보내기·공유.md>) — 파일·폴더·한글 문서 열기, 내려받기, 공유 링크
+- [단축키 모음](<단축키 모음.md>) — 자주 쓰는 키보드 단축키
 
 ## 알림
 
@@ -130,6 +146,8 @@ npm install && npm run build
 | 새 탭 | 새 문서 탭 | \`Alt + N\` |
 | 전체 화면 | 미리보기 전체 화면 | \`F11\` |
 
+단축키 전체는 [단축키 모음](<단축키 모음.md>)에 있습니다.
+
 | 프리셋 | 어울리는 문서 | 추천도 |
 |--------|---------------|-------:|
 | Document | 보고서, 기획서 | ★★★ |
@@ -177,11 +195,15 @@ npm install && npm run build
 
 ## 이미지
 
-마크다운 문법과 HTML 태그 모두 지원합니다:
+마크다운 문법과 HTML 태그 모두 지원합니다. 내 컴퓨터의 사진은 편집기에 끌어다 놓거나 붙여 넣으면 들어갑니다.
 
-![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+![노트북 옆에 앉은 주황 고양이](/welcome/cat.jpg)
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="크기 조절 예시">
+*사진: [Daniil Komov](https://unsplash.com/@dkomow) / [Unsplash](https://unsplash.com/photos/yyiF1GV5QZk)*
+
+HTML 태그로 쓰면 \`width\`로 크기를 정할 수 있습니다:
+
+<img src="/welcome/cat.jpg" width="200" alt="작게 줄인 고양이">
 
 ## 더 많은 문법
 
@@ -222,7 +244,7 @@ printmd
 
 \`---\` 구분선으로 나눈 부분은 슬라이드 모드에서 한 장씩 넘겨 볼 수 있습니다. 발표 자료도 마크다운 하나로 준비해 보세요.
 
-*지금 바로 마크다운을 붙여넣거나 파일을 끌어다 놓아 시작하세요.*
+*지금 바로 마크다운을 붙여넣거나 파일을 끌어다 놓아 시작하세요.* 다음 문서: [문서 쓰기와 편집](<문서 쓰기와 편집.md>) →
 `,
   en: `---
 title: A tour of printmd
@@ -234,7 +256,7 @@ tags: [markdown, pdf, example]
 
 **The easiest way to turn Markdown into beautifully styled PDFs.**
 
-Free. No signup. Right in your browser. This document shows the Markdown printmd understands at a glance. Edit it, break it, delete it.
+Free. No signup. Right in your browser. This document shows the Markdown printmd understands at a glance. Edit it, break it, delete it. More guides, one feature at a time, are in the **Welcome to printmd** folder in the document sidebar.
 
 > [!TIP]
 > What you write between the \`---\` lines at the very top shows up as a **document info** card. It's a handy place for the title and tags of a blog post or a prompt.
@@ -248,6 +270,8 @@ Free. No signup. Right in your browser. This document shows the Markdown printmd
 - **PDF and print** — PDFs whose text you can select and search
 - **Share links** — Send a document and its styles as one link
 - **Open files** — \`.md\` files, whole folders by drag and drop, even Hangul (HWP/HWPX) files
+- **Version history and compare** — Keep important moments as versions and see side by side what changed
+- **Links between documents** — Click a link in the preview to open another document in a tab
 
 ## Getting Started
 
@@ -255,6 +279,17 @@ Free. No signup. Right in your browser. This document shows the Markdown printmd
 2. Watch the preview update as you write
 3. Pick a preset in the **Style** panel and make it yours
 4. **Save as PDF** or **print** right away
+
+## Guides by Feature
+
+The documents in the **Welcome to printmd** folder cover one feature each. Click a link to open it in a tab.
+
+- [Writing and editing](<Writing and editing.md>) — View modes, images, find and replace, linking documents
+- [Styling](<Styling.md>) — Presets, per-element styles, colors and fonts
+- [PDF and printing](<PDF and printing.md>) — Paper and margins, headers and footers, page breaks
+- [Organizing and version history](<Organizing and version history.md>) — Saving and folders, version history, comparing
+- [Open, export and share](<Open, export and share.md>) — Opening files, folders and Hangul documents, downloads, share links
+- [Keyboard shortcuts](<Keyboard shortcuts.md>) — The shortcuts worth knowing
 
 ## Alerts
 
@@ -346,6 +381,8 @@ Align each column left, center or right.
 | New tab | Open a new document tab | \`Alt + N\` |
 | Full screen | Full-screen preview | \`F11\` |
 
+All the shortcuts are in [Keyboard shortcuts](<Keyboard shortcuts.md>).
+
 | Preset | Good for | Rating |
 |--------|----------|-------:|
 | Document | Reports, proposals | ★★★ |
@@ -393,11 +430,15 @@ Align each column left, center or right.
 
 ## Images
 
-Both Markdown syntax and HTML tags work:
+Both Markdown syntax and HTML tags work. Drop or paste a picture from your computer into the editor to add it.
 
-![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+![A ginger cat sitting next to a laptop](/welcome/cat.jpg)
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="Resized image example">
+*Photo by [Daniil Komov](https://unsplash.com/@dkomow) on [Unsplash](https://unsplash.com/photos/yyiF1GV5QZk)*
+
+With an HTML tag, \`width\` sets the size:
+
+<img src="/welcome/cat.jpg" width="200" alt="The same cat, smaller">
 
 ## More Syntax
 
@@ -438,7 +479,7 @@ Wrap content in \`:::details Title\` to fold it away. It prints unfolded.
 
 Each part separated by a \`---\` line becomes a slide in slide mode. Prepare a talk from a single Markdown file.
 
-*Paste your Markdown or drop a file in to get started.*
+*Paste your Markdown or drop a file in to get started.* Next: [Writing and editing](<Writing and editing.md>) →
 `,
   zh: `---
 title: printmd 导览
@@ -450,7 +491,7 @@ tags: [Markdown, PDF, 示例]
 
 **把 Markdown 变成精美 PDF 的最简单方法。**
 
-免费、无需注册、在浏览器中直接使用。本文档一次展示 printmd 支持的语法，可以随意修改或删除。
+免费、无需注册、在浏览器中直接使用。本文档一次展示 printmd 支持的语法，可以随意修改或删除。按功能分类的介绍在文档侧边栏的**欢迎使用 printmd** 文件夹中。
 
 > [!TIP]
 > 写在最上方两行 \`---\` 之间的内容会显示为**文档信息**卡片，适合记录博客文章或提示词文档的标题、标签等信息。
@@ -464,6 +505,8 @@ tags: [Markdown, PDF, 示例]
 - **PDF 保存与打印** — 生成可选择、可搜索文字的 PDF
 - **分享链接** — 用一个链接发送文档和样式
 - **打开文件** — 支持 \`.md\` 文件、拖入整个文件夹，甚至韩文（HWP·HWPX）文件
+- **版本记录与比较** — 把重要时刻保留为版本，并排查看改动
+- **文档之间的链接** — 在预览中点击链接，即可在标签页中打开其他文档
 
 ## 快速开始
 
@@ -471,6 +514,17 @@ tags: [Markdown, PDF, 示例]
 2. 在预览中实时查看结果
 3. 在**样式**面板中选择预设并按需调整
 4. **保存为 PDF** 或直接**打印**
+
+## 功能指南
+
+**欢迎使用 printmd** 文件夹中的文档逐一详细介绍各项功能。点击链接即可在标签页中打开。
+
+- [写作与编辑](<写作与编辑.md>) — 视图模式、插入图片、查找与替换、链接到其他文档
+- [设置样式](<设置样式.md>) — 预设、按元素设置样式、颜色与字体
+- [PDF 与打印](<PDF 与打印.md>) — 纸张与页边距、页眉页脚、分页
+- [文档管理与版本记录](<文档管理与版本记录.md>) — 保存与文件夹、版本记录、比较文档
+- [打开、导出与分享](<打开、导出与分享.md>) — 打开文件、文件夹和韩文文档、下载、分享链接
+- [快捷键](<快捷键.md>) — 常用的键盘快捷键
 
 ## 提示框
 
@@ -562,6 +616,8 @@ npm install && npm run build
 | 新标签页 | 新建文档标签页 | \`Alt + N\` |
 | 全屏 | 全屏预览 | \`F11\` |
 
+全部快捷键请见[快捷键](<快捷键.md>)。
+
 | 预设 | 适合的文档 | 推荐度 |
 |------|------------|-------:|
 | Document | 报告、方案 | ★★★ |
@@ -609,11 +665,15 @@ npm install && npm run build
 
 ## 图片
 
-Markdown 语法和 HTML 标签都支持：
+Markdown 语法和 HTML 标签都支持。把电脑中的图片拖入或粘贴到编辑器即可插入。
 
-![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+![坐在笔记本电脑旁边的橘猫](/welcome/cat.jpg)
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="调整尺寸示例">
+*图片：[Daniil Komov](https://unsplash.com/@dkomow) / [Unsplash](https://unsplash.com/photos/yyiF1GV5QZk)*
+
+用 HTML 标签时，可以用 \`width\` 设置尺寸：
+
+<img src="/welcome/cat.jpg" width="200" alt="缩小后的橘猫">
 
 ## 更多语法
 
@@ -654,7 +714,7 @@ printmd
 
 用 \`---\` 分隔线隔开的每一部分，在幻灯片模式中都会成为一页。一个 Markdown 文件就能准备演示文稿。
 
-*现在就粘贴 Markdown 或拖入文件开始吧。*
+*现在就粘贴 Markdown 或拖入文件开始吧。* 下一篇：[写作与编辑](<写作与编辑.md>) →
 `,
   ja: `---
 title: printmd ツアー
@@ -666,7 +726,7 @@ tags: [Markdown, PDF, サンプル]
 
 **Markdown をきれいな PDF にするいちばん簡単な方法。**
 
-無料、登録不要、ブラウザですぐに使えます。この文書は printmd で使える記法をひと目で見せるサンプルです。自由に書き換えたり消したりしてみてください。
+無料、登録不要、ブラウザですぐに使えます。この文書は printmd で使える記法をひと目で見せるサンプルです。自由に書き換えたり消したりしてみてください。機能ごとの案内は、文書サイドバーの **printmd へようこそ** フォルダーにあります。
 
 > [!TIP]
 > 先頭の \`---\` で囲んだ部分は**文書情報**カードとして表示されます。ブログ記事やプロンプト文書のタイトル・タグなどを書いておくのに便利です。
@@ -680,6 +740,8 @@ tags: [Markdown, PDF, サンプル]
 - **PDF 保存・印刷** — 文字を選択・検索できる PDF
 - **共有リンク** — 文書とスタイルをリンクひとつで送信
 - **ファイルを開く** — \`.md\` ファイル、フォルダごとのドラッグ＆ドロップ、韓国語の HWP・HWPX ファイルにも対応
+- **バージョン履歴と比較** — 大事な時点をバージョンとして残し、変わった部分を並べて比較
+- **文書どうしのリンク** — プレビューでリンクを押すと、ほかの文書がタブで開く
 
 ## はじめかた
 
@@ -687,6 +749,17 @@ tags: [Markdown, PDF, サンプル]
 2. プレビューで結果をリアルタイムに確認します
 3. **スタイル**パネルでプリセットを選び、好みに整えます
 4. **PDF で保存**するか、そのまま**印刷**します
+
+## 機能ごとの案内
+
+**printmd へようこそ** フォルダーの文書で、機能を 1 つずつ詳しく紹介しています。リンクを押すとその文書がタブで開きます。
+
+- [書く・編集する](<書く・編集する.md>) — 表示モード、画像の挿入、検索と置換、ほかの文書へのリンク
+- [スタイルを整える](<スタイルを整える.md>) — プリセット、要素ごとのスタイル、カラーとフォント
+- [PDF 保存と印刷](<PDF 保存と印刷.md>) — 用紙と余白、ヘッダー・フッター、改ページ
+- [文書の整理とバージョン履歴](<文書の整理とバージョン履歴.md>) — 保存とフォルダー、バージョン履歴、文書の比較
+- [開く・書き出す・共有する](<開く・書き出す・共有する.md>) — ファイル・フォルダー・韓国語文書を開く、ダウンロード、共有リンク
+- [ショートカット一覧](<ショートカット一覧.md>) — よく使うキーボードショートカット
 
 ## アラート
 
@@ -778,6 +851,8 @@ npm install && npm run build
 | 新しいタブ | 新しい文書タブ | \`Alt + N\` |
 | 全画面 | プレビューを全画面表示 | \`F11\` |
 
+ショートカットの一覧は[ショートカット一覧](<ショートカット一覧.md>)にあります。
+
 | プリセット | 向いている文書 | おすすめ度 |
 |------------|----------------|-----------:|
 | Document | 報告書、企画書 | ★★★ |
@@ -825,11 +900,15 @@ npm install && npm run build
 
 ## 画像
 
-Markdown 記法と HTML タグの両方に対応しています：
+Markdown 記法と HTML タグの両方に対応しています。パソコンの写真は、エディターにドラッグ＆ドロップするか貼り付けると入ります。
 
-![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+![ノートパソコンの横に座る茶トラの猫](/welcome/cat.jpg)
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg" width="100" alt="サイズ変更の例">
+*写真：[Daniil Komov](https://unsplash.com/@dkomow) / [Unsplash](https://unsplash.com/photos/yyiF1GV5QZk)*
+
+HTML タグで書くと \`width\` で大きさを決められます：
+
+<img src="/welcome/cat.jpg" width="200" alt="小さくした猫">
 
 ## そのほかの記法
 
@@ -870,6 +949,6 @@ printmd
 
 \`---\` の区切り線で分けた部分は、スライドモードで 1 枚ずつめくって見られます。発表資料も Markdown ひとつで準備できます。
 
-*さっそく Markdown を貼り付けるか、ファイルをドラッグ＆ドロップして始めましょう。*
+*さっそく Markdown を貼り付けるか、ファイルをドラッグ＆ドロップして始めましょう。* 次へ：[書く・編集する](<書く・編集する.md>) →
 `,
 };

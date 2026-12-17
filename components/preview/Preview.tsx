@@ -6,12 +6,15 @@ import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { ELEMENT_SELECTORS, ELEMENT_BOX_SELECTORS } from '@/lib/themes';
 import { ContentStyles } from './ContentStyles';
 import { PreviewWidthRuler } from './PreviewWidthRuler';
-import { useStyleStore, useUIStore, useTabsStore } from '@/stores';
+import { toast } from 'sonner';
+import { useStyleStore, useUIStore, useTabsStore, useDocumentsStore, openDocumentTab } from '@/stores';
 import type { GlobalStyles, EditableElement } from '@/types/style';
 import { SPACING_DEFAULTS } from '@/lib/styles/spacingDefaults';
 import { CodeBlockToolbar } from './CodeBlockToolbar';
 import { PreviewOutline } from './PreviewOutline';
-import { useAppStrings } from '@/lib/i18n/appStrings';
+import { format, useAppStrings } from '@/lib/i18n/appStrings';
+import { linkedDocumentName, parseDocumentLink, resolveDocumentLink } from '@/lib/documents/documentLinks';
+import { slugify } from '@/lib/markdown/extensions';
 import { readFenceLanguage, readFenceWrap, setFenceLanguage, setFenceWrap } from '@/lib/markdown/codeLanguages';
 import { fitWideCode } from '@/lib/print/printDocument';
 import type { CodeThemeId } from '@/lib/markdown/codeThemes';
@@ -25,6 +28,9 @@ import { countOccurrences, findCodeSpot, findSourceSpot } from '@/lib/editor/sou
 
 /** How long a block found from the find panel stays highlighted (styles/editor.css). */
 const SEARCH_FLASH_MS = 1200;
+
+/** Room left above a heading a link scrolls to. */
+const HEADING_JUMP_GAP = 16;
 
 /**
  * The innermost rendered block made from source `line`: the one with the
@@ -256,7 +262,9 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
   const isOutlineOpen = useUIStore((state) => state.isOutlineOpen);
   const isStylePanelOpen = useUIStore((state) => state.isStylePanelOpen);
   const stylePanelStrings = useClientDictionary().stylePanel;
-  const t = useAppStrings().previewPanel;
+  const appStrings = useAppStrings();
+  const t = appStrings.previewPanel;
+  const toastText = appStrings.toast;
   const updateTabContent = useTabsStore((state) => state.updateTabContent);
   const getActiveTab = useTabsStore((state) => state.getActiveTab);
   const articleRef = useRef<HTMLElement>(null);
@@ -309,7 +317,54 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
     fitWideCode(article);
     shownMarkdownRef.current = deferredMarkdown;
     takePendingReveal();
-  }, [displayHtml]); // eslint-disable-line react-hooks/exhaustive-deps -- deferredMarkdown changes with displayHtml; takePendingReveal reads refs only
+    takePendingJump();
+  }, [displayHtml]); // eslint-disable-line react-hooks/exhaustive-deps -- deferredMarkdown changes with displayHtml; takePendingReveal and takePendingJump read refs only
+
+  // Where to go in the document a link opened, once it is on screen: a
+  // heading's id, or '' for the top.
+  const pendingJumpRef = useRef<{ markdown: string; heading: string } | null>(null);
+
+  function jumpTo(heading: string) {
+    const article = articleRef.current;
+    const container = containerRef.current;
+    if (!article || !container) return;
+    const target = heading
+      ? (article.querySelector<HTMLElement>(`#${CSS.escape(heading)}`) ??
+        article.querySelector<HTMLElement>(`#${CSS.escape(slugify(heading))}`))
+      : null;
+    const top = target
+      ? target.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - HEADING_JUMP_GAP
+      : 0;
+    container.scrollTo({ top: Math.max(0, top) });
+  }
+
+  function takePendingJump() {
+    const pending = pendingJumpRef.current;
+    if (!pending || pending.markdown !== shownMarkdownRef.current) return;
+    pendingJumpRef.current = null;
+    jumpTo(pending.heading);
+  }
+
+  // A link to another saved document, such as [Style](<Styling.md#colors>),
+  // opens that document in a tab instead of leaving printmd. Returns false
+  // for links that aren't to a document, which open as usual.
+  const followDocumentLink = useCallback((href: string) => {
+    const link = parseDocumentLink(href);
+    if (!link) return false;
+    const { documents, folders, getDocument } = useDocumentsStore.getState();
+    const fromDocumentId = getActiveTab()?.documentId;
+    const fromFolderId = (fromDocumentId && getDocument(fromDocumentId)?.folderId) || 'root';
+    const target = resolveDocumentLink(href, fromFolderId, { documents, folders });
+    if (!target) {
+      toast.error(format(toastText.linkedDocumentNotFound, { name: linkedDocumentName(link) }));
+      return true;
+    }
+    openDocumentTab(target.document);
+    const markdown = getActiveTab()?.content ?? '';
+    if (markdown === shownMarkdownRef.current) jumpTo(target.hash);
+    else pendingJumpRef.current = { markdown, heading: target.hash };
+    return true;
+  }, [getActiveTab, toastText]);
 
   // A find result in this text, when no editor is on screen to show it:
   // scroll its block to the middle and flash it.
@@ -661,6 +716,20 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
       article.removeEventListener('dblclick', handleDblClick);
     };
   }, [readOnly, handleCheckboxClick, handleInspectClick, handleDblClick]);
+
+  // Links are followed in kept versions too: they change nothing.
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article) return;
+    const handleLinkClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
+      const anchor = (e.target as Element | null)?.closest?.('a[href]');
+      if (!anchor || !article.contains(anchor)) return;
+      if (followDocumentLink(anchor.getAttribute('href') ?? '')) e.preventDefault();
+    };
+    article.addEventListener('click', handleLinkClick);
+    return () => article.removeEventListener('click', handleLinkClick);
+  }, [followDocumentLink]);
 
   // The article's HTML was just rewritten (this runs after the innerHTML
   // effect above): re-anchor the toolbar to the block on the same source line,

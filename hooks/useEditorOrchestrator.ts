@@ -14,6 +14,7 @@ import { getLocalImage } from '@/lib/images/localImages';
 import { serializeDocumentFile, DOCUMENT_FILE_EXTENSION } from '@/lib/share/documentFile';
 import { useFileOpener } from './useFileOpener';
 import { DEFAULT_CONTENT } from '@/lib/editor/defaultContent';
+import { seedWelcomeFolder } from '@/lib/welcome';
 
 export function useEditorOrchestrator() {
   const params = useParams();
@@ -46,14 +47,20 @@ export function useEditorOrchestrator() {
     initRef.current = true;
 
     const state = useTabsStore.getState();
+    // The first time printmd opens here, the welcome folder joins the sidebar.
+    const tourId = seedWelcomeFolder(locale, useDocumentsStore.getState());
 
     if (state.tabs.length === 0) {
-      // No tabs — check for legacy localStorage content, or create default tab
+      // No tabs — check for legacy localStorage content, or open the tour
       const searchParams = new URLSearchParams(window.location.search);
       if (!searchParams.get('src')) {
         const saved = localStorage.getItem('printmd-content');
-        const defaultContent = saved || DEFAULT_CONTENT[locale];
-        addTab({ content: defaultContent, title: 'Untitled' });
+        const tour = !saved && tourId ? getDocument(tourId) : undefined;
+        if (tour) {
+          addTab({ documentId: tour.id, content: tour.content, title: tour.name });
+        } else {
+          addTab({ content: saved || DEFAULT_CONTENT[locale], title: 'Untitled' });
+        }
         // Clean up legacy storage
         localStorage.removeItem('printmd-content');
       } else {
