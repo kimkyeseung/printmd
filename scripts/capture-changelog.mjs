@@ -910,6 +910,172 @@ async function capture1210(browser, locale) {
   await context.close();
 }
 
+/** A weekly report as saved, and as edited since: the preview comparison's sample. */
+const REPORT_1218 = {
+  ko: {
+    name: '주간 보고 (12월 1주)',
+    saved: [
+      '# 주간 보고 (12월 1주)',
+      '',
+      '다음 회의는 **목요일 오후 2시**에 3층 회의실에서 합니다.',
+      '',
+      '## 이번 주 한 일',
+      '',
+      '- 로그인 화면 개선',
+      '- 결제 오류 수정',
+      '- [ ] 결제 모듈 운영 배포',
+      '',
+      '## 지표',
+      '',
+      '| 항목 | 이번 주 | 지난주 |',
+      '| --- | ---: | ---: |',
+      '| 신규 가입 | 128 | 97 |',
+      '| 결제 오류 | 12 | 21 |',
+      '',
+      '지난주에 미룬 일은 다음 주로 넘깁니다.',
+    ],
+    edited: [
+      '# 주간 보고 (12월 1주)',
+      '',
+      '다음 회의는 **금요일 오전 10시**에 3층 회의실에서 합니다.',
+      '',
+      '## 이번 주 한 일',
+      '',
+      '- 로그인 화면 개선 및 접근성 점검',
+      '- 결제 오류 수정',
+      '- [x] 결제 모듈 운영 배포',
+      '- 버전 기록 기획',
+      '',
+      '## 지표',
+      '',
+      '| 항목 | 이번 주 | 지난주 |',
+      '| --- | ---: | ---: |',
+      '| 신규 가입 | 135 | 97 |',
+      '| 결제 오류 | 12 | 21 |',
+      '| 환불 요청 | 4 | 6 |',
+      '',
+      '> [!NOTE]',
+      '> 다음 주에는 비교 화면 시안을 공유합니다.',
+    ],
+  },
+  en: {
+    name: 'Weekly report (Dec, week 1)',
+    saved: [
+      '# Weekly report (Dec, week 1)',
+      '',
+      'The next meeting is **Thursday at 2pm** in the third-floor meeting room.',
+      '',
+      '## Done this week',
+      '',
+      '- Improved the sign-in screen',
+      '- Fixed payment errors',
+      '- [ ] Release the payment module',
+      '',
+      '## Numbers',
+      '',
+      '| Item | This week | Last week |',
+      '| --- | ---: | ---: |',
+      '| New sign-ups | 128 | 97 |',
+      '| Payment errors | 12 | 21 |',
+      '',
+      'Anything left over from last week moves to next week.',
+    ],
+    edited: [
+      '# Weekly report (Dec, week 1)',
+      '',
+      'The next meeting is **Friday at 10am** in the third-floor meeting room.',
+      '',
+      '## Done this week',
+      '',
+      '- Improved the sign-in screen and checked accessibility',
+      '- Fixed payment errors',
+      '- [x] Release the payment module',
+      '- Planned version history',
+      '',
+      '## Numbers',
+      '',
+      '| Item | This week | Last week |',
+      '| --- | ---: | ---: |',
+      '| New sign-ups | 135 | 97 |',
+      '| Payment errors | 12 | 21 |',
+      '| Refund requests | 4 | 6 |',
+      '',
+      '> [!NOTE]',
+      '> Next week we share the first design of the comparison screen.',
+    ],
+  },
+};
+
+// 2026-12-18: the comparison's Preview view — the report as saved against its
+// unsaved edits, changes marked on the rendered document.
+async function capture1218(browser, locale) {
+  const context = await browser.newContext({
+    // Tall enough for the whole report: the comparison scrolls inside the window.
+    viewport: { width: 1024, height: 1200 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  const R = REPORT_1218[locale];
+  const now = Date.now();
+  const documents = [
+    {
+      id: 'doc-report',
+      name: R.name,
+      content: R.saved.join('\n') + '\n',
+      folderId: 'root',
+      createdAt: now - 26 * 60 * 60 * 1000,
+      updatedAt: now - 2 * 60 * 60 * 1000,
+    },
+  ];
+  const tabs = [
+    { id: 'tab-report', documentId: 'doc-report', title: R.name, content: R.edited.join('\n') + '\n', isDirty: true },
+    {
+      id: 'tab-compare',
+      documentId: null,
+      title: '',
+      content: '',
+      isDirty: false,
+      compare: {
+        left: { kind: 'document', documentId: 'doc-report' },
+        right: { kind: 'working', tabId: 'tab-report', documentId: 'doc-report' },
+        mode: 'rendered',
+        options: { collapse: true, granularity: 'word', ignoreWhitespace: false },
+      },
+    },
+  ];
+  await context.addInitScript(
+    ({ documents, tabs }) => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('printmd-extension-banner-dismissed', '1');
+      localStorage.setItem('printmd-documents', JSON.stringify({ state: { documents, folders: [] }, version: 0 }));
+      localStorage.setItem('printmd-tabs', JSON.stringify({ state: { tabs, activeTabId: 'tab-compare' }, version: 0 }));
+      localStorage.setItem('printmd-ui', JSON.stringify({ state: { isSidebarOpen: false, viewMode: 'split' }, version: 0 }));
+    },
+    { documents, tabs },
+  );
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'networkidle' });
+  await page.addStyleTag({
+    content: 'div:has(> [class*="728px"]),nextjs-portal,[data-sonner-toaster]{display:none!important}',
+  });
+
+  const view = page.getByTestId('compare-view');
+  const article = view.locator('[data-testid="rendered-diff"] article');
+  await article.locator('ins.diff-ins').first().waitFor();
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(500);
+  const viewBox = await view.boundingBox();
+  const last = await article.locator(':scope > *').last().boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-compare-preview.png`),
+    clip: { x: viewBox.x, y: viewBox.y, width: viewBox.width, height: last.y + last.height + 32 - viewBox.y },
+  });
+
+  await context.close();
+}
+
 const SCENES = {
   '2026-11-20': capture20,
   '2026-11-23': capture23,
@@ -918,6 +1084,7 @@ const SCENES = {
   '2026-12-04': capture1204,
   '2026-12-06': capture1206,
   '2026-12-10': capture1210,
+  '2026-12-18': capture1218,
 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);
