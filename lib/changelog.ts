@@ -46,6 +46,93 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-18',
+    title: {
+      ko: '문서 비교에 "미리보기" 보기: 보이는 모습 그대로 비교',
+      en: 'A Preview view in comparisons: see what changed as the document looks',
+      zh: '文档比较新增“预览”视图：按显示效果查看改动',
+      ja: '文書の比較に「プレビュー」表示：見た目のまま変更箇所を確認',
+    },
+    summary: {
+      ko: '문서 비교에 "나란히", "한 줄"과 함께 "미리보기" 보기가 생겼습니다. 마크다운 기호 대신 미리보기처럼 렌더링된 문서 위에, 추가된 글은 초록 밑줄로, 지운 글은 빨간 취소선으로 제자리에 표시합니다. 마크다운을 모르는 사람에게 검토를 부탁하거나, 보고서·안내문을 고친 뒤 결과물에서 무엇이 달라졌는지 확인할 때 편합니다.',
+      en: 'Comparisons now have a Preview view alongside Side by side and Unified. Instead of Markdown symbols, it shows the document rendered as in the preview, with added text underlined in green and removed text struck out in red, right where they were. It helps when you ask someone who doesn\'t know Markdown to review a document, or want to see what changed in a report or notice as it will actually look.',
+      zh: '文档比较在“并排”和“单列”之外新增了“预览”视图。它不显示 Markdown 符号，而是像预览一样渲染文档，并在原来的位置用绿色下划线标出新增的文字、用红色删除线标出删除的文字。请不熟悉 Markdown 的人审阅文档，或修改报告、通知后想按实际效果确认改了什么时都很方便。',
+      ja: '文書の比較に、「左右に並べる」「1列」に加えて「プレビュー」表示ができました。Markdown の記号ではなく、プレビューと同じように表示した文書の上で、追加した文字を緑の下線、削除した文字を赤の取り消し線でその場所に示します。Markdown を知らない人にレビューを頼むときや、報告書や案内文を直したあと、見た目のうえで何が変わったか確かめるときに便利です。',
+    },
+    images: [
+      {
+        name: 'compare-preview',
+        size: { ko: [1976, 1628], en: [1976, 1628] },
+        alt: {
+          ko: '주간 보고 (12월 1주)의 저장본과 편집 중인 내용을 "미리보기"로 비교한 화면: "목요일 오후 2"에 빨간 취소선, "금요일 오전 10"에 초록 밑줄이 있고, "로그인 화면 개선" 뒤에 "및 접근성 점검"이 더해졌으며, 체크박스가 체크되고, "버전 기록 기획" 항목이 새로 생김. 표에서는 128이 135로 바뀐 칸과 새 "환불 요청" 행이, 그 아래에는 지워진 마지막 문단과 새로 더한 알림이 표시됨',
+          en: 'The saved and edited versions of the weekly report for the first week of December compared in the Preview view: "Thursday" and "2pm" struck out in red with "Friday" and "10am" underlined in green, "and checked accessibility" added after "Improved the sign-in screen", the checkbox ticked, and a new item "Planned version history". In the table, a cell changed from 128 to 135 and a new "Refund requests" row; below it, the last paragraph struck out and a new note added',
+          zh: '以“预览”视图比较 12 月第一周周报的已保存版和编辑中的内容：“Thursday”和“2pm”带红色删除线，“Friday”和“10am”带绿色下划线；“Improved the sign-in screen”后新增了“and checked accessibility”，复选框已勾选，并新增了“Planned version history”一项。表格中 128 改为 135 的单元格和新增的“Refund requests”一行都有标示，下方是被删除的最后一段和新增的提示框',
+          ja: '12月第1週の週報の保存版と編集中の内容を「プレビュー」で比較した画面：「Thursday」と「2pm」に赤の取り消し線、「Friday」と「10am」に緑の下線があり、「Improved the sign-in screen」のあとに「and checked accessibility」が追加され、チェックボックスがオンになり、「Planned version history」の項目が新しく加わっている。表では 128 が 135 に変わったセルと新しい「Refund requests」の行が、その下には削除された最後の段落と新しく追加したお知らせが表示されている',
+        },
+        caption: {
+          ko: '비교 탭의 "미리보기"는 렌더링된 문서 위에 추가된 글을 초록 밑줄로, 지운 글을 빨간 취소선으로 표시합니다.',
+          en: 'The Preview view in a comparison marks added text with a green underline and removed text with a red strikethrough, on the rendered document.',
+          zh: '比较标签页的“预览”视图在渲染后的文档上，用绿色下划线标出新增的文字，用红色删除线标出删除的文字。',
+          ja: '比較タブの「プレビュー」は、表示した文書の上で追加した文字を緑の下線、削除した文字を赤の取り消し線で示します。',
+        },
+      },
+    ],
+    changes: [
+      c(
+        'new',
+        '미리보기 비교: 비교 탭에서 "미리보기"를 누르면 이후 문서를 미리보기처럼 렌더링해, 추가된 글은 초록 밑줄로, 지운 글은 빨간 취소선으로 제자리에 표시합니다. 굵게·링크 같은 서식은 그대로이고, 이전·다음 변경 버튼(Alt+↑/↓)으로 바뀐 곳을 차례로 볼 수 있습니다.',
+        'Preview comparison: click Preview in a comparison to see the After document rendered as in the preview, with added text underlined in green and removed text struck out in red, right where they were. Bold, links and other formatting stay as they are, and the previous and next change buttons (Alt+↑/↓) step through the changes.',
+        '预览比较：在比较标签页中点击“预览”，“之后”一侧的文档会像预览一样渲染，并在原位置用绿色下划线标出新增的文字、用红色删除线标出删除的文字。加粗、链接等格式保持不变，可以用“上一处更改”“下一处更改”按钮（Alt+↑/↓）依次查看改动。',
+        'プレビュー比較：比較タブで「プレビュー」をクリックすると、変更後の文書をプレビューと同じように表示し、追加した文字を緑の下線、削除した文字を赤の取り消し線でその場所に示します。太字やリンクなどの書式はそのままで、前の変更・次の変更ボタン（Alt+↑/↓）で変更箇所を順に確認できます。',
+      ),
+      c(
+        'new',
+        '표·코드블럭·체크박스 비교: 표는 바뀐 칸만, 코드블럭은 바뀐 부분만 표시하고, 체크박스를 체크하거나 해제한 것도 보여 줍니다. 수식·다이어그램·알림이 바뀌면 이전 것과 새 것을 이어서 보여 줍니다.',
+        'Tables, code blocks and checkboxes: only the changed cells of a table and the changed part of a code block are marked, and ticking or unticking a checkbox shows too. A changed formula, diagram or note is shown as the old one followed by the new one.',
+        '表格、代码块和复选框：表格只标出改动的单元格，代码块只标出改动的部分，勾选或取消勾选复选框也会显示。公式、图表或提示框有改动时，会先后显示旧的和新的。',
+        '表・コードブロック・チェックボックス：表は変わったセルだけ、コードブロックは変わった部分だけを示し、チェックボックスのオン・オフも表示します。数式・図・お知らせが変わったときは、前のものと新しいものを続けて表示します。',
+      ),
+      c(
+        'improved',
+        '좁은 화면에서도 비교 보기를 "한 줄"과 "미리보기" 중에서 고를 수 있습니다. 전에는 좁은 화면에서 늘 한 줄로만 보였습니다.',
+        'On narrow screens you can now choose between Unified and Preview for a comparison. Before, narrow screens always showed Unified.',
+        '在窄屏上也可以在“单列”和“预览”之间选择比较视图。以前窄屏上始终只显示单列。',
+        '狭い画面でも、比較の表示を「1列」と「プレビュー」から選べます。以前は狭い画面では常に1列で表示されていました。',
+      ),
+    ],
+  },
+  {
+    date: '2026-12-17',
+    title: {
+      ko: '안내 문서 폴더 "printmd 시작하기", 미리보기에서 문서끼리 링크',
+      en: 'A "Welcome to printmd" guide folder, and links between documents',
+      zh: '“欢迎使用 printmd”指南文件夹，预览中的文档间链接',
+      ja: '案内フォルダ「printmd へようこそ」、プレビューで文書どうしをリンク',
+    },
+    summary: {
+      ko: 'printmd를 처음 쓰는 분이 열면 문서 사이드바에 기능별 안내 문서 7개가 담긴 "printmd 시작하기" 폴더가 생깁니다. 미리보기에서 다른 문서로 건 링크를 누르면 그 문서가 탭으로 열려, 안내 문서도 링크를 따라가며 읽을 수 있습니다. 처음 써 보는 분은 기능을 하나씩 익히기 좋고, 여러 문서로 나눠 쓴 매뉴얼이나 노트는 문서끼리 이어 읽기 편해집니다.',
+      en: 'When someone new opens printmd, a "Welcome to printmd" folder appears in the document sidebar with seven guides, one feature area each. Click a link to another document in the preview and that document opens in a tab, so you can follow the guides from one to the next. New users can learn printmd one feature at a time, and manuals or notes split across several documents are easier to read straight through.',
+      zh: '初次使用 printmd 的用户打开时，文档侧边栏中会出现“欢迎使用 printmd”文件夹，里面有 7 篇按功能介绍的指南。在预览中点击指向其他文档的链接，该文档会在标签页中打开，可以顺着链接一篇篇阅读指南。初次使用的用户可以逐个熟悉功能，拆成多篇文档的手册或笔记也更方便连贯阅读。',
+      ja: 'printmd を初めて使う方が開くと、文書サイドバーに機能ごとの案内文書 7 件が入った「printmd へようこそ」フォルダができます。プレビューで別の文書へのリンクをクリックするとその文書がタブで開くので、案内文書もリンクをたどって読み進められます。初めての方は機能をひとつずつ覚えやすく、複数の文書に分けて書いたマニュアルやノートも続けて読みやすくなります。',
+    },
+    changes: [
+      c(
+        'new',
+        '안내 문서 폴더: 저장한 문서가 하나도 없을 때 printmd를 열면 문서 사이드바에 "printmd 시작하기" 폴더가 한 번 만들어집니다. "printmd 둘러보기"와 함께 문서 쓰기와 편집, 스타일 꾸미기, PDF 저장과 인쇄, 문서 정리와 버전 기록, 열기·내보내기·공유, 단축키 모음 안내 문서가 들어 있습니다. 이미 저장한 문서가 있으면 폴더를 만들지 않으므로 기존 문서와 폴더는 그대로입니다.',
+        'Guide folder: if you have no saved documents when you open printmd, a "Welcome to printmd" folder is added to the document sidebar once. It holds "A tour of printmd" and guides to writing and editing, styling, PDF and printing, organizing and version history, opening, exporting and sharing, and keyboard shortcuts. If you already have saved documents, no folder is added and your documents and folders stay as they are.',
+        '指南文件夹：在没有任何已保存文档时打开 printmd，文档侧边栏中会添加一次“欢迎使用 printmd”文件夹。里面有“printmd 导览”，以及写作与编辑、设置样式、PDF 与打印、文档管理与版本记录、打开、导出与分享、快捷键等指南。如果已经保存过文档，则不会添加该文件夹，现有文档和文件夹保持不变。',
+        '案内フォルダ：保存した文書がひとつもない状態で printmd を開くと、文書サイドバーに「printmd へようこそ」フォルダが一度だけ作られます。「printmd ツアー」と、書く・編集する、スタイルを整える、PDF 保存と印刷、文書の整理とバージョン履歴、開く・書き出す・共有する、ショートカット一覧の案内文書が入っています。保存した文書がすでにある場合はフォルダを追加しないので、今ある文書とフォルダはそのままです。',
+      ),
+      c(
+        'new',
+        '문서끼리 링크: 미리보기에서 [스타일](<스타일 꾸미기.md>)처럼 문서 이름으로 건 링크를 누르면 그 문서가 탭으로 열립니다. 링크 끝에 #쪽-나누기처럼 제목을 붙이면 그 제목 위치로 바로 이동하고, 이미 열린 문서는 그 탭으로 넘어갑니다.',
+        'Links between documents: in the preview, click a link written with a document\'s name, such as [Styling](<Styling.md>), and that document opens in a tab. Add a heading to the end of the link, such as #page-breaks, to jump straight to it. A document that is already open switches to its tab.',
+        '文档间链接：在预览中点击用文档名称写的链接（例如 [样式](<设置样式.md>)），该文档会在标签页中打开。在链接末尾加上标题（例如 #分页）可直接跳到该标题；已经打开的文档会切换到它的标签页。',
+        '文書どうしのリンク：プレビューで [スタイル](<スタイルを整える.md>) のように文書名で書いたリンクをクリックすると、その文書がタブで開きます。リンクの最後に #改ページ のように見出しを付けるとその見出しへすぐ移動し、すでに開いている文書はそのタブに切り替わります。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-16',
     title: {
       ko: '모든 문서에서 찾기',

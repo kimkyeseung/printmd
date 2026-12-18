@@ -209,6 +209,21 @@ export const useTabsStore = create<TabsStore>()(
 );
 
 /**
+ * Shows a saved document: brings forward the tab it is open in, or opens it in
+ * a new one. Returns true when a new tab was opened.
+ */
+export function openDocumentTab(doc: { id: string; name: string; content: string }): boolean {
+  const state = useTabsStore.getState();
+  const existing = state.tabs.find((t) => t.documentId === doc.id);
+  if (existing) {
+    state.setActiveTab(existing.id);
+    return false;
+  }
+  state.addTab({ documentId: doc.id, content: doc.content, title: doc.name });
+  return true;
+}
+
+/**
  * Opens a blank tab for a new document. A new document starts empty, so in
  * preview-only mode there is nothing to see: switch to the editor. Split view
  * already shows the editor and is left as is.

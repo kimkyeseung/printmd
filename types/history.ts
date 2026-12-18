@@ -55,7 +55,8 @@ export type CompareSource =
   | { kind: 'document'; documentId: string }
   | { kind: 'version'; documentId: string; versionId: string };
 
-export type CompareMode = 'split' | 'unified';
+/** Side by side, one column, or the "after" document as it looks with the changes marked. */
+export type CompareMode = 'split' | 'unified' | 'rendered';
 
 export type DiffGranularity = 'word' | 'char';
 

@@ -132,3 +132,77 @@
   color: var(--foreground);
   background: var(--ui-bg-hover);
 }
+
+/*
+ * The comparison as the document looks (components/compare/RenderedDiffView.tsx).
+ * It sits on the document's own background, light or dark whatever the app's
+ * theme, so changes are tints over it. Added text is underlined and removed
+ * text struck out, which tells them apart without colour.
+ */
+.diff-rendered {
+  --diff-doc-add: rgba(46, 160, 67, 0.14);
+  --diff-doc-add-strong: rgba(46, 160, 67, 0.3);
+  --diff-doc-add-line: #2da44e;
+  --diff-doc-del: rgba(248, 81, 73, 0.12);
+  --diff-doc-del-strong: rgba(248, 81, 73, 0.28);
+  --diff-doc-del-line: #e5534b;
+}
+
+.diff-rendered ins.diff-ins {
+  background: var(--diff-doc-add-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--diff-doc-add-line);
+  text-underline-offset: 0.18em;
+  border-radius: 2px;
+}
+
+.diff-rendered del.diff-del {
+  background: var(--diff-doc-del-strong);
+  text-decoration: line-through;
+  text-decoration-color: var(--diff-doc-del-line);
+  border-radius: 2px;
+}
+
+/* Blocks on one side only: a tint reaching a little past the text on both sides. */
+.diff-rendered [data-diff='add']:not(.diff-ins) {
+  background-color: var(--diff-doc-add);
+  box-shadow: -6px 0 0 var(--diff-doc-add), 6px 0 0 var(--diff-doc-add);
+}
+
+.diff-rendered [data-diff='del']:not(.diff-del) {
+  background-color: var(--diff-doc-del);
+  box-shadow: -6px 0 0 var(--diff-doc-del), 6px 0 0 var(--diff-doc-del);
+  text-decoration: line-through;
+  text-decoration-color: var(--diff-doc-del-line);
+}
+
+/* Table rows and cells: the tint goes on the cells, where it can't spill into the next column. */
+.diff-rendered :is(tr, td, th)[data-diff]:not(.diff-ins, .diff-del) {
+  box-shadow: none;
+}
+
+.diff-rendered tr[data-diff='add'] > * {
+  background-color: var(--diff-doc-add);
+}
+
+.diff-rendered tr[data-diff='del'] > * {
+  background-color: var(--diff-doc-del);
+}
+
+.diff-rendered :is(ins.diff-ins, [data-diff='add']) img {
+  outline: 3px solid var(--diff-doc-add-line);
+  outline-offset: 2px;
+}
+
+.diff-rendered :is(del.diff-del, [data-diff='del']) img {
+  outline: 3px solid var(--diff-doc-del-line);
+  outline-offset: 2px;
+  opacity: 0.6;
+}
+
+/* The change being looked at ("next change"). */
+.diff-rendered .diff-current {
+  outline: 2px solid var(--diff-current);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
