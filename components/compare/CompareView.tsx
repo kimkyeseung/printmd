@@ -4,7 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useIsNarrow } from '@/hooks/useIsNarrow';
 import { useHistoryStrings } from '@/lib/i18n/historyStrings';
 import { diffDocuments, type DiffResult } from '@/lib/diff/engine';
+import { diffRenderedHtml, type RenderedDiff } from '@/lib/diff/rendered';
 import { foldRows } from '@/lib/diff/rows';
+import { parseMarkdown } from '@/lib/markdown/parser';
+import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { useDocumentsStore } from '@/stores/documentsStore';
 import { useHistoryStore } from '@/stores/historyStore';
 import { useTabsStore } from '@/stores/tabsStore';
@@ -14,6 +17,7 @@ import { DiffStatsText } from '@/components/history/DiffStatsText';
 import { closeCompare, orderSides } from '@/lib/history/actions';
 import { ComparePicker } from './ComparePicker';
 import { SplitDiffRows, UnifiedDiffRows, type DiffItem } from './DiffRows';
+import { RenderedDiffView } from './RenderedDiffView';
 import { SourcePicker } from './SourcePicker';
 import { useCompareSource } from './useCompareSource';
 
@@ -30,7 +34,9 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
   const left = useCompareSource(compare.left);
   const right = useCompareSource(compare.right);
   const narrow = useIsNarrow();
-  const mode: CompareMode = narrow ? 'unified' : compare.mode;
+  // Side by side needs room; the other two fit a phone.
+  const mode: CompareMode = narrow && compare.mode === 'split' ? 'unified' : compare.mode;
+  const modes: CompareMode[] = narrow ? ['unified', 'rendered'] : ['split', 'unified', 'rendered'];
   const { options } = compare;
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -104,6 +110,25 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
     };
   }, [leftText, rightText, options.granularity, options.ignoreWhitespace]);
 
+  // The comparison as the documents look, worked out only while it's shown.
+  const [rendered, setRendered] = useState<RenderedDiff | null>(null);
+  useEffect(() => {
+    if (mode !== 'rendered' || leftText === null || rightText === null) return;
+    let live = true;
+    diffRenderedHtml(
+      sanitizeHtml(parseMarkdown(leftText)),
+      sanitizeHtml(parseMarkdown(rightText)),
+      { granularity: options.granularity, ignoreWhitespace: options.ignoreWhitespace },
+      { added: c.srAdded, removed: c.srRemoved },
+    ).then(
+      (r) => live && setRendered(r),
+      (error) => console.warn('Comparison failed', error),
+    );
+    return () => {
+      live = false;
+    };
+  }, [mode, leftText, rightText, options.granularity, options.ignoreWhitespace, c.srAdded, c.srRemoved]);
+
   // Folds opened by the reader, for the current result only.
   const [expanded, setExpanded] = useState<{ result: DiffResult | null; starts: Set<number> }>({
     result: null,
@@ -141,30 +166,36 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
     return out;
   }, [result, options.collapse, expandedStarts]);
 
-  // Moving between changes: "3/7", ↑↓ buttons and Alt+↑/↓.
-  const [changeIndex, setChangeIndex] = useState<{ result: DiffResult | null; index: number }>({
+  // Moving between changes: "3/7", ↑↓ buttons and Alt+↑/↓. The preview counts
+  // its changes its own way, so the place is kept per result.
+  const lineTotal = result?.changeStarts.length ?? 0;
+  const navResult: DiffResult | RenderedDiff | null = mode === 'rendered' ? rendered : result;
+  const total = mode === 'rendered' ? (rendered?.changes ?? 0) : lineTotal;
+  const [changeIndex, setChangeIndex] = useState<{ result: DiffResult | RenderedDiff | null; index: number }>({
     result: null,
     index: -1,
   });
-  const total = result?.changeStarts.length ?? 0;
-  const currentChange = changeIndex.result === result ? Math.min(changeIndex.index, total - 1) : -1;
+  const currentChange = navResult && changeIndex.result === navResult ? Math.min(changeIndex.index, total - 1) : -1;
   const currentRange = useMemo<[number, number] | null>(() => {
-    if (!result || currentChange < 0) return null;
+    if (!result || mode === 'rendered' || currentChange < 0) return null;
     const start = result.changeStarts[currentChange];
     let end = start;
     while (end < result.rows.length && result.rows[end].kind !== 'equal') end++;
     return [start, end];
-  }, [result, currentChange]);
+  }, [result, mode, currentChange]);
 
   const goToChange = useCallback(
     (step: 1 | -1) => {
-      if (!result || total === 0) return;
+      if (!navResult || total === 0) return;
       const next = currentChange < 0 ? (step === 1 ? 0 : total - 1) : (currentChange + step + total) % total;
-      setChangeIndex({ result, index: next });
-      const row = scrollRef.current?.querySelector(`[data-row="${result.changeStarts[next]}"]`);
-      row?.scrollIntoView({ block: 'center' });
+      setChangeIndex({ result: navResult, index: next });
+      const selector =
+        mode === 'rendered' || !result
+          ? `[data-diff-change="${next}"]`
+          : `[data-row="${result.changeStarts[next]}"]`;
+      scrollRef.current?.querySelector(selector)?.scrollIntoView({ block: 'center' });
     },
-    [result, total, currentChange],
+    [navResult, result, mode, total, currentChange],
   );
 
   useEffect(() => {
@@ -201,15 +232,35 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
     );
   } else if (!result || left.state === 'loading' || right.state === 'loading') {
     body = <Message>{c.loading}</Message>;
-  } else if (total === 0) {
+  } else if (lineTotal === 0) {
     body = <Message>{c.identical}</Message>;
+  } else if (mode === 'rendered') {
+    if (!rendered) {
+      body = <Message>{c.loading}</Message>;
+    } else if (rendered.changes === 0) {
+      body = (
+        <Message>
+          <p>{c.renderedSame}</p>
+          <button
+            type="button"
+            onClick={() => setMode(narrow ? 'unified' : 'split')}
+            className="mt-3 rounded border border-[var(--ui-border)] px-3 py-1.5 text-xs hover:bg-[var(--ui-bg-hover)]"
+          >
+            {c.showSource}
+          </button>
+        </Message>
+      );
+    } else {
+      body = <RenderedDiffView html={rendered.html} current={currentChange} />;
+    }
   } else if (mode === 'split') {
     body = <SplitDiffRows items={items} current={currentRange} onExpand={expand} words={words} />;
   } else {
     body = <UnifiedDiffRows items={items} current={currentRange} onExpand={expand} words={words} />;
   }
 
-  const ready = !!result && total > 0 && left.state === 'ready' && right.state === 'ready';
+  const ready = !!result && lineTotal > 0 && left.state === 'ready' && right.state === 'ready';
+  const modeLabel = { split: c.split, unified: c.unified, rendered: c.rendered };
 
   return (
     <div className="flex h-full w-full flex-col" data-testid="compare-view">
@@ -243,25 +294,26 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
         </div>
         {bothChosen && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            {!narrow && (
-              <div className="flex rounded-md border border-[var(--ui-border)] p-0.5" role="group">
-                {(['split', 'unified'] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    aria-pressed={mode === m}
-                    onClick={() => setMode(m)}
-                    className={`rounded px-2 py-0.5 ${mode === m ? 'bg-[var(--ui-bg-hover)] font-medium' : 'hover:bg-[var(--ui-bg-hover)]'}`}
-                  >
-                    {m === 'split' ? c.split : c.unified}
-                  </button>
-                ))}
-              </div>
+            <div className="flex rounded-md border border-[var(--ui-border)] p-0.5" role="group">
+              {modes.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={mode === m}
+                  onClick={() => setMode(m)}
+                  className={`rounded px-2 py-0.5 ${mode === m ? 'bg-[var(--ui-bg-hover)] font-medium' : 'hover:bg-[var(--ui-bg-hover)]'}`}
+                >
+                  {modeLabel[m]}
+                </button>
+              ))}
+            </div>
+            {/* The preview is the whole document: nothing folds there. */}
+            {mode !== 'rendered' && (
+              <label className="flex items-center gap-1.5">
+                <input type="checkbox" checked={options.collapse} onChange={(e) => setOption({ collapse: e.target.checked })} />
+                {c.collapse}
+              </label>
             )}
-            <label className="flex items-center gap-1.5">
-              <input type="checkbox" checked={options.collapse} onChange={(e) => setOption({ collapse: e.target.checked })} />
-              {c.collapse}
-            </label>
             <label className="flex items-center gap-1.5">
               {c.highlight}
               <select
@@ -281,7 +333,7 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
               />
               {c.ignoreWhitespace}
             </label>
-            {ready && result && (
+            {ready && result && total > 0 && (
               <span className="ml-auto flex items-center gap-2">
                 <DiffStatsText stats={result.stats} />
                 <span className="text-[var(--ui-text-muted)]">·</span>
@@ -314,7 +366,7 @@ function CompareBody({ tabId, compare }: { tabId: string; compare: CompareTabSta
             )}
           </div>
         )}
-        {ready && result?.degraded && (
+        {ready && mode !== 'rendered' && result?.degraded && (
           <p className="text-xs text-[var(--ui-text-muted)]">{c.degraded}</p>
         )}
       </div>
