@@ -1006,7 +1006,7 @@ const REPORT_1218 = {
   },
 };
 
-// 2026-12-18: the comparison's Preview view — the report as saved against its
+// 2026-12-24: the comparison's Preview view — the report as saved against its
 // unsaved edits, changes marked on the rendered document.
 async function capture1218(browser, locale) {
   const context = await browser.newContext({
@@ -1084,7 +1084,7 @@ const SCENES = {
   '2026-12-04': capture1204,
   '2026-12-06': capture1206,
   '2026-12-10': capture1210,
-  '2026-12-18': capture1218,
+  '2026-12-24': capture1218,
 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);
