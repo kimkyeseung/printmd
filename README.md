@@ -12,7 +12,7 @@ printmd is a free web tool that lets you write or paste Markdown, apply custom s
 
 ## Features
 
-- **15 Built-in Presets** — Default, Dark, Document, Blog, Minimal, Sepia, Ocean, Forest, Sunset, Newspaper, Academic, Notebook, Terminal, Elegant, Pastel
+- **16 Built-in Presets** — Default, Dark, Document, Blog, Minimal, Sepia, Ocean, Forest, Sunset, Newspaper, Academic, Notebook, Terminal, Elegant, Pastel, Celadon
 - **Per-element Styling** — Customize fonts, colors, spacing, and borders for headings, paragraphs, tables, code blocks, and more
 - **Live Preview** — See changes in real time as you type
 - **Inline Editing** — Double-click any block in the preview to edit its Markdown source

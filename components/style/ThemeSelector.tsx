@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback } from 'react';
 import type { ThemePreset, CustomTheme, ElementStyles, GlobalStyles } from '@/types/style';
 import { themePresets } from '@/stores/styleStore';
-import { themeElementStyles } from '@/lib/themes/presets';
+import { themeElementStyles, presetKeys } from '@/lib/themes/presets';
 import { showToast } from '@/components/ui/Toast';
 import { useStyleStore } from '@/stores/styleStore';
 import { buildShareUrl } from '@/lib/share/presetUrl';
@@ -20,12 +20,6 @@ interface ThemeSelectorProps {
   onImportCustom: (theme: CustomTheme) => void;
   elementStyles: ElementStyles;
 }
-
-const themes: ThemePreset[] = [
-  'default', 'dark', 'document', 'blog', 'minimal',
-  'sepia', 'ocean', 'forest', 'sunset', 'newspaper',
-  'academic', 'notebook', 'terminal', 'elegant', 'pastel',
-];
 
 function ColorSwatches({ globalStyles, headingColor }: { globalStyles: GlobalStyles; headingColor?: string }) {
   const colors = [
@@ -193,7 +187,7 @@ export function ThemeSelector({
       <div className="flex flex-col gap-2">
         <label className="text-sm font-medium">{t.themePreset}</label>
         <div className="grid grid-cols-1 gap-2">
-          {themes.map((theme) => {
+          {presetKeys.map((theme) => {
             const isActive = currentTheme === theme;
             return (
               <button

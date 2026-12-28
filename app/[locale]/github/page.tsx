@@ -59,7 +59,7 @@ const TEXT: Record<Locale, GitHubPageText> = {
     featuresTitle: '주요 기능',
     features: [
       { icon: '🔗', title: '원클릭 변환', description: 'GitHub 페이지에서 버튼 클릭 한 번으로 printmd에서 열기' },
-      { icon: '🎨', title: '15가지 테마', description: 'Default, Dark, Document, Blog, Minimal 등 15가지 프리셋 제공' },
+      { icon: '🎨', title: '16가지 테마', description: 'Default, Dark, Document, Blog, Minimal 등 16가지 프리셋 제공' },
       { icon: '✏️', title: '커스텀 스타일링', description: '폰트, 색상, 여백 등 세부 스타일 조절 가능' },
       { icon: '📄', title: 'PDF 저장', description: 'A4, Letter, A3 용지 크기 지원, 머리글/바닥글 설정' },
       { icon: '👀', title: '실시간 미리보기', description: '변경사항을 즉시 확인하며 편집' },
@@ -88,7 +88,7 @@ const TEXT: Record<Locale, GitHubPageText> = {
     featuresTitle: 'Features',
     features: [
       { icon: '🔗', title: 'One-click conversion', description: 'Open a README in printmd with a single button on GitHub' },
-      { icon: '🎨', title: '15 themes', description: '15 presets including Default, Dark, Document, Blog and Minimal' },
+      { icon: '🎨', title: '16 themes', description: '16 presets including Default, Dark, Document, Blog and Minimal' },
       { icon: '✏️', title: 'Custom styling', description: 'Fine-tune fonts, colors, spacing and more' },
       { icon: '📄', title: 'Save as PDF', description: 'A4, Letter and A3 paper, with headers and footers' },
       { icon: '👀', title: 'Live preview', description: 'See every change as you edit' },
@@ -117,7 +117,7 @@ const TEXT: Record<Locale, GitHubPageText> = {
     featuresTitle: '主要功能',
     features: [
       { icon: '🔗', title: '一键转换', description: '在 GitHub 页面上点一下按钮，就能在 printmd 中打开' },
-      { icon: '🎨', title: '15 种主题', description: '提供默认、深色、文档、博客、极简等 15 种预设' },
+      { icon: '🎨', title: '16 种主题', description: '提供默认、深色、文档、博客、极简等 16 种预设' },
       { icon: '✏️', title: '自定义样式', description: '细调字体、颜色、间距等样式' },
       { icon: '📄', title: '保存为 PDF', description: '支持 A4、Letter、A3 纸张，可设置页眉/页脚' },
       { icon: '👀', title: '实时预览', description: '边编辑边即时查看修改效果' },
@@ -146,7 +146,7 @@ const TEXT: Record<Locale, GitHubPageText> = {
     featuresTitle: '主な機能',
     features: [
       { icon: '🔗', title: 'ワンクリック変換', description: 'GitHub のページでボタンを押すだけで printmd で開けます' },
-      { icon: '🎨', title: '15 のテーマ', description: 'デフォルト、ダーク、ドキュメント、ブログ、ミニマルなど 15 のプリセット' },
+      { icon: '🎨', title: '16 のテーマ', description: 'デフォルト、ダーク、ドキュメント、ブログ、ミニマルなど 16 のプリセット' },
       { icon: '✏️', title: 'カスタムスタイル', description: 'フォント、色、余白などを細かく調整できます' },
       { icon: '📄', title: 'PDF 保存', description: 'A4、Letter、A3 の用紙に対応し、ヘッダー・フッターも設定可能' },
       { icon: '👀', title: 'リアルタイムプレビュー', description: '変更をすぐに確認しながら編集できます' },

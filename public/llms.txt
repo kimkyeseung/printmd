@@ -9,7 +9,7 @@ printmd is a free, browser-based tool that converts Markdown files to beautifull
 ## Key Features
 
 - Real-time Markdown editor with live preview
-- 15 theme presets (Default, Dark, Document, Blog, Minimal, Sepia, Ocean, Forest, Sunset, Newspaper, Academic, Notebook, Terminal, Elegant, Pastel)
+- 16 theme presets (Default, Dark, Document, Blog, Minimal, Sepia, Ocean, Forest, Sunset, Newspaper, Academic, Notebook, Terminal, Elegant, Pastel, Celadon)
 - Instant PDF export and print
 - Custom CSS styling
 - Drag & drop file import

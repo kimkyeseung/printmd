@@ -29,7 +29,7 @@ tags: [마크다운, PDF, 예시]
 ## 주요 기능
 
 - **실시간 미리보기** — 편집하면서 결과를 바로 확인
-- **15가지 프리셋** — 클릭 한 번으로 문서 분위기 전환
+- **16가지 프리셋** — 클릭 한 번으로 문서 분위기 전환
 - **요소별 스타일 편집** — 제목, 본문, 표, 코드블럭, 알림까지 글꼴·색상·여백을 세밀하게
 - **더블클릭으로 원문 찾기** — 미리보기를 더블클릭하면 편집기의 그 위치로 이동
 - **PDF 저장·인쇄** — 글자를 선택하고 검색할 수 있는 PDF
@@ -264,7 +264,7 @@ Free. No signup. Right in your browser. This document shows the Markdown printmd
 ## Key Features
 
 - **Live preview** — See the result as you type
-- **15 presets** — Change the whole look with one click
+- **16 presets** — Change the whole look with one click
 - **Per-element styling** — Fine-tune fonts, colors and spacing for headings, body text, tables, code blocks and alerts
 - **Jump to source** — Double-click the preview to go to that spot in the editor
 - **PDF and print** — PDFs whose text you can select and search
@@ -499,7 +499,7 @@ tags: [Markdown, PDF, 示例]
 ## 主要功能
 
 - **实时预览** — 边写边看结果
-- **15 种预设** — 一键切换文档风格
+- **16 种预设** — 一键切换文档风格
 - **按元素编辑样式** — 精细调整标题、正文、表格、代码块和提示框的字体、颜色与间距
 - **双击定位源码** — 在预览中双击，编辑器即跳到对应位置
 - **PDF 保存与打印** — 生成可选择、可搜索文字的 PDF
@@ -734,7 +734,7 @@ tags: [Markdown, PDF, サンプル]
 ## 主な機能
 
 - **リアルタイムプレビュー** — 書きながら結果をすぐ確認
-- **15 種類のプリセット** — ワンクリックで雰囲気を切り替え
+- **16 種類のプリセット** — ワンクリックで雰囲気を切り替え
 - **要素ごとのスタイル編集** — 見出し、本文、表、コードブロック、アラートのフォント・色・余白を細かく調整
 - **ダブルクリックで原文へ** — プレビューをダブルクリックするとエディタのその位置へ移動
 - **PDF 保存・印刷** — 文字を選択・検索できる PDF

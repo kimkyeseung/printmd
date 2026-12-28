@@ -12,6 +12,11 @@ const defaultGlobalStyles: GlobalStyles = {
   padding: { top: 40, right: 40, bottom: 40, left: 40 },
 };
 
+// Celadon mixes three typefaces, so its font stacks are named here.
+const CELADON_SANS = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
+const CELADON_SERIF = '"Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif';
+const CELADON_MONO = '"SF Mono", Menlo, Consolas, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", monospace';
+
 export const themePresets: Record<ThemePreset, GlobalStyles> = {
   default: defaultGlobalStyles,
   dark: {
@@ -167,6 +172,17 @@ export const themePresets: Record<ThemePreset, GlobalStyles> = {
     codeBackground: '#f3e8ff',
     maxWidth: 760,
     padding: { top: 44, right: 44, bottom: 44, left: 44 },
+  },
+  celadon: {
+    fontSize: 15,
+    fontFamily: CELADON_SANS,
+    textColor: '#26312e',
+    backgroundColor: '#ffffff',
+    lineHeight: 1.8,
+    linkColor: '#1f7a66',
+    codeBackground: '#17302b',
+    maxWidth: 820,
+    padding: { top: 72, right: 72, bottom: 96, left: 72 },
   },
 };
 
@@ -333,6 +349,38 @@ export const themeElementStyles: Partial<Record<ThemePreset, ElementStyles>> = {
     code: { borderRadius: 8 },
     inlineCode: { borderRadius: 8 },
   },
+  // Laid out like a printed report: a cover-like h1 block, a rule above each h2
+  // and tables with horizontal rules only. The multi-value borderStyles
+  // ('solid none none') draw single sides, which the style panel can't pick.
+  celadon: {
+    h1: { color: '#12332c', backgroundColor: '#b9d3c8', fontFamily: CELADON_SERIF, fontSize: 40, fontWeight: '600', lineHeight: 1.35, marginTop: 0, marginBottom: 40, paddingTop: 112, paddingRight: 40, paddingBottom: 36, paddingLeft: 40, borderBottomStyle: 'none' },
+    h2: { color: '#12332c', fontFamily: CELADON_SERIF, fontSize: 27, fontWeight: '600', lineHeight: 1.4, marginTop: 64, marginBottom: 20, paddingTop: 16, paddingBottom: 0, borderStyle: 'solid none none', borderWidth: 1, borderColor: '#12332c' },
+    h3: { color: '#1f7a66', fontSize: 17, fontWeight: '700', lineHeight: 1.5, marginTop: 36, marginBottom: 8 },
+    h4: { color: '#12332c', fontSize: 15, fontWeight: '700', marginTop: 28, marginBottom: 4 },
+    h5: { color: '#5d716b', fontSize: 13, fontWeight: '700', marginTop: 24, marginBottom: 4 },
+    h6: { color: '#5d716b', fontSize: 13, fontWeight: '500', marginTop: 24, marginBottom: 4 },
+    strong: { color: '#12332c', fontWeight: '700' },
+    bulletList: { paddingLeft: 20 },
+    orderedList: { paddingLeft: 22 },
+    blockquote: { color: '#12332c', backgroundColor: 'transparent', fontFamily: CELADON_SERIF, fontSize: 21, fontWeight: '500', lineHeight: 1.7, marginTop: 36, marginBottom: 36, paddingTop: 0, paddingRight: 48, paddingBottom: 0, paddingLeft: 48, borderStyle: 'none' },
+    alert: { fontSize: 14, lineHeight: 1.7, marginTop: 24, marginBottom: 24, paddingTop: 16, paddingRight: 20, paddingBottom: 16, paddingLeft: 20, borderStyle: 'none', borderRadius: 0 },
+    alertNote: { color: '#2f6690', backgroundColor: '#edf3f7' },
+    alertTip: { color: '#1f7a66', backgroundColor: '#eaf3ef' },
+    alertImportant: { color: '#6a4c86', backgroundColor: '#f3eff6' },
+    alertWarning: { color: '#94620c', backgroundColor: '#faf3e3' },
+    alertCaution: { color: '#a8402f', backgroundColor: '#f9eeeb' },
+    hr: { backgroundColor: '#b9d3c8', marginTop: 48, marginBottom: 48 },
+    image: { borderRadius: 0 },
+    code: { fontFamily: CELADON_MONO, color: '#dce9e3', fontSize: 13, lineHeight: 1.7, borderRadius: 0, marginTop: 24, marginBottom: 24, paddingTop: 22, paddingRight: 24, paddingBottom: 22, paddingLeft: 24 },
+    inlineCode: { fontFamily: CELADON_MONO, color: '#1a5f50', backgroundColor: '#eaf3ef', borderRadius: 2 },
+    frontmatter: { backgroundColor: 'transparent', borderStyle: 'none', borderRadius: 0, fontSize: 12, marginBottom: 28 },
+    frontmatterKey: { color: '#5d716b', fontFamily: CELADON_SANS, fontWeight: '500' },
+    frontmatterValue: { color: '#12332c' },
+    table: { borderStyle: 'solid none', borderWidth: 1, borderColor: '#12332c', fontSize: 14, marginTop: 24, marginBottom: 32 },
+    tableHeader: { backgroundColor: 'transparent', color: '#1f7a66', fontSize: 12, fontWeight: '700', borderStyle: 'none none solid', borderWidth: 1, borderColor: '#12332c' },
+    tableCell: { borderStyle: 'none none solid', borderWidth: 1, borderColor: '#d9e5df' },
+    tableEvenRow: { backgroundColor: 'transparent' },
+  },
 };
 
 export const defaultStyles = defaultGlobalStyles;
@@ -340,4 +388,5 @@ export const presetKeys: ThemePreset[] = [
   'default', 'dark', 'document', 'blog', 'minimal',
   'sepia', 'ocean', 'forest', 'sunset', 'newspaper',
   'academic', 'notebook', 'terminal', 'elegant', 'pastel',
+  'celadon',
 ];

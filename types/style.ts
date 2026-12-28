@@ -158,7 +158,8 @@ export type StyleStore = StyleState & StyleActions;
 export type ThemePreset =
   | 'default' | 'dark' | 'document' | 'blog' | 'minimal'
   | 'sepia' | 'ocean' | 'forest' | 'sunset' | 'newspaper'
-  | 'academic' | 'notebook' | 'terminal' | 'elegant' | 'pastel';
+  | 'academic' | 'notebook' | 'terminal' | 'elegant' | 'pastel'
+  | 'celadon';
 
 export interface StylePanelProps {
   isOpen: boolean;

@@ -18,7 +18,7 @@ This is the official extension for https://printmd.app. It's free and needs no s
 The button appears on Markdown files and READMEs on GitHub, GitLab and Bitbucket, on package pages on npm and PyPI, and on Notion pages. On GitHub it also works with issues, pull requests and gists.
 
 ✨ IN PRINTMD
-Choose from 15 ready-made styles or make your own, edit with a live preview, and get print-ready pages with proper page breaks. Code, tables, checklists, math and diagrams are supported.
+Choose from 16 ready-made styles or make your own, edit with a live preview, and get print-ready pages with proper page breaks. Code, tables, checklists, math and diagrams are supported.
 
 🔒 PRIVACY
 The extension reads only the document on the page where you click the button and passes it to a printmd tab. Your document is handled in your browser and isn't stored in an account. The extension doesn't track your browsing.

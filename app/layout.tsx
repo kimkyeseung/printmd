@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | printmd",
   },
   description:
-    "Free online Markdown to PDF converter. Edit, style, and convert Markdown to PDF instantly in your browser. Live preview, 15 themes, and no signup required.",
+    "Free online Markdown to PDF converter. Edit, style, and convert Markdown to PDF instantly in your browser. Live preview, 16 themes, and no signup required.",
   // Every page under [locale] supplies its own keywords, so this array only
   // ever applies to the root-level not-found / offline pages.
   keywords: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "printmd - Free Markdown to PDF Converter Online",
     description:
-      "Free online Markdown to PDF converter. Edit, style, and convert Markdown to PDF instantly in your browser. Live preview, 15 themes, and no signup required.",
+      "Free online Markdown to PDF converter. Edit, style, and convert Markdown to PDF instantly in your browser. Live preview, 16 themes, and no signup required.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["ko_KR", "zh_CN", "ja_JP"],
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "printmd - Free Markdown to PDF Converter Online",
     description:
-      "Free online Markdown to PDF converter. Edit, style, and convert Markdown to PDF instantly in your browser. Live preview, 15 themes, and no signup required.",
+      "Free online Markdown to PDF converter. Edit, style, and convert Markdown to PDF instantly in your browser. Live preview, 16 themes, and no signup required.",
   },
   robots: {
     index: true,

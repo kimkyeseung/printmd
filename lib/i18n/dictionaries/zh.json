@@ -1,6 +1,6 @@
 {
   "editor": {
-    "defaultContent": "# printmd\n\n**把 Markdown 变成精美 PDF 的最简单方式。**\n\n免费、无需注册，直接在浏览器中使用。\n\n---\n\n## 主要功能\n\n- **实时预览** — 边写边看效果\n- **15 种可自定义预设** — 一键切换样式\n- **自定义样式** — 细调字体、颜色、间距等\n- **就地编辑** — 在预览中双击任意段落即可编辑\n- **导出 PDF** — 把排好版的文档保存为 PDF\n\n## 快速上手\n\n1. 直接写 Markdown，或拖入文件\n2. 在右侧查看实时预览\n3. 选一个主题来排版文档\n4. **保存为 PDF** 或直接**打印**\n\n## 文字格式\n\nMarkdown 支持多种**文字格式**：\n\n- **粗体** — 强调重要内容\n- *斜体* — 轻微强调\n- ~~删除线~~ — 标记删除的内容\n- `行内代码` — 在文字中显示代码或命令\n- **粗体 + *斜体*** — 可以自由组合\n\n链接也很简单：[printmd 主页](https://printmd.app)\n\n## 待办清单\n\n- [x] 打开 Markdown 编辑器\n- [x] 选择主题\n- [ ] 应用自定义样式\n- [ ] 导出 PDF\n\n## 代码块\n\n```javascript\n// 在 printmd 中试试代码块\nfunction greet(name) {\n  return `你好，${name}！欢迎使用 printmd。`;\n}\n\nconsole.log(greet('世界'));\n```\n\n```python\n# 也支持 Python\ndef fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci(10)))\n```\n\n## 表格\n\n| 功能 | 说明 | 快捷键 |\n|------|------|--------|\n| 编辑器 | CodeMirror 6 Markdown 编辑器 | — |\n| 预览 | 实时渲染 + 就地编辑 | 双击 |\n| 主题 | 15 种预设 + 自定义样式 | — |\n| 保存 | 保存文档 | `Ctrl/⌘ + S` |\n| 导出 | 保存 PDF 与打印 | `Ctrl/⌘ + P` |\n\n## 嵌套列表\n\n- Markdown 语法\n  - 块级元素\n    - 标题（h1–h6）\n    - 段落\n    - 引用\n    - 代码块\n  - 行内元素\n    - 粗体、斜体\n    - 链接、图片\n    - 行内代码\n\n### 有序嵌套列表\n\n1. 撰写文档\n   1. 用 Markdown 写内容\n   2. 查看实时预览\n2. 应用样式\n   1. 选择主题预设\n   2. 按需调整自定义样式\n3. 导出\n   1. 保存为 PDF\n   2. 或直接打印\n\n### 标题层级\n\n下面是 h3 到 h6 标题的示例：\n\n#### h4 四级标题\n\n##### h5 五级标题\n\n###### h6 六级标题\n\n## 引用\n\n> 你只管写 Markdown，排版交给 printmd。\n\n> **提示：** 在预览中双击任意段落，\n> 就能直接编辑它的 Markdown 源码。\n> 按 `Ctrl/⌘ + Enter` 确认，按 `Escape` 取消。\n\n## 图片\n\n![Markdown 标志](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)\n\n---\n\n*粘贴 Markdown 或拖入文件即可开始。*",
+    "defaultContent": "# printmd\n\n**把 Markdown 变成精美 PDF 的最简单方式。**\n\n免费、无需注册，直接在浏览器中使用。\n\n---\n\n## 主要功能\n\n- **实时预览** — 边写边看效果\n- **16 种可自定义预设** — 一键切换样式\n- **自定义样式** — 细调字体、颜色、间距等\n- **就地编辑** — 在预览中双击任意段落即可编辑\n- **导出 PDF** — 把排好版的文档保存为 PDF\n\n## 快速上手\n\n1. 直接写 Markdown，或拖入文件\n2. 在右侧查看实时预览\n3. 选一个主题来排版文档\n4. **保存为 PDF** 或直接**打印**\n\n## 文字格式\n\nMarkdown 支持多种**文字格式**：\n\n- **粗体** — 强调重要内容\n- *斜体* — 轻微强调\n- ~~删除线~~ — 标记删除的内容\n- `行内代码` — 在文字中显示代码或命令\n- **粗体 + *斜体*** — 可以自由组合\n\n链接也很简单：[printmd 主页](https://printmd.app)\n\n## 待办清单\n\n- [x] 打开 Markdown 编辑器\n- [x] 选择主题\n- [ ] 应用自定义样式\n- [ ] 导出 PDF\n\n## 代码块\n\n```javascript\n// 在 printmd 中试试代码块\nfunction greet(name) {\n  return `你好，${name}！欢迎使用 printmd。`;\n}\n\nconsole.log(greet('世界'));\n```\n\n```python\n# 也支持 Python\ndef fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci(10)))\n```\n\n## 表格\n\n| 功能 | 说明 | 快捷键 |\n|------|------|--------|\n| 编辑器 | CodeMirror 6 Markdown 编辑器 | — |\n| 预览 | 实时渲染 + 就地编辑 | 双击 |\n| 主题 | 16 种预设 + 自定义样式 | — |\n| 保存 | 保存文档 | `Ctrl/⌘ + S` |\n| 导出 | 保存 PDF 与打印 | `Ctrl/⌘ + P` |\n\n## 嵌套列表\n\n- Markdown 语法\n  - 块级元素\n    - 标题（h1–h6）\n    - 段落\n    - 引用\n    - 代码块\n  - 行内元素\n    - 粗体、斜体\n    - 链接、图片\n    - 行内代码\n\n### 有序嵌套列表\n\n1. 撰写文档\n   1. 用 Markdown 写内容\n   2. 查看实时预览\n2. 应用样式\n   1. 选择主题预设\n   2. 按需调整自定义样式\n3. 导出\n   1. 保存为 PDF\n   2. 或直接打印\n\n### 标题层级\n\n下面是 h3 到 h6 标题的示例：\n\n#### h4 四级标题\n\n##### h5 五级标题\n\n###### h6 六级标题\n\n## 引用\n\n> 你只管写 Markdown，排版交给 printmd。\n\n> **提示：** 在预览中双击任意段落，\n> 就能直接编辑它的 Markdown 源码。\n> 按 `Ctrl/⌘ + Enter` 确认，按 `Escape` 取消。\n\n## 图片\n\n![Markdown 标志](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)\n\n---\n\n*粘贴 Markdown 或拖入文件即可开始。*",
     "codeBlock": {
       "language": "语言",
       "plainText": "纯文本",
@@ -19,7 +19,7 @@
     "featureList": [
       "Markdown 转 PDF",
       "实时预览",
-      "15 种预设主题",
+      "16 种预设主题",
       "自定义样式",
       "GitHub 集成",
       "Chrome 扩展",
@@ -56,7 +56,7 @@
       "privacy": "隐私优先",
       "privacyDesc": "文件不会离开你的浏览器",
       "themes": "多种主题",
-      "themesDesc": "15 种预设 + 自定义样式",
+      "themesDesc": "16 种预设 + 自定义样式",
       "responsive": "响应式设计",
       "responsiveDesc": "手机上也能用"
     },
@@ -77,7 +77,7 @@
       "step1": "打开 Markdown 文件",
       "step1Desc": "拖入 .md 文件，或直接输入",
       "step2": "选择主题",
-      "step2Desc": "从 GitHub、Notion 等 15 种预设中挑选",
+      "step2Desc": "从 GitHub、Notion 等 16 种预设中挑选",
       "step3": "保存为 PDF",
       "step3Desc": "按 Ctrl+P 保存为 PDF 或打印"
     },
@@ -107,7 +107,7 @@
       "q4": "转换 PDF 时支持哪些 Markdown 语法？",
       "a4": "printmd 支持标题、粗体/斜体/删除线、有序和无序列表、带语法高亮的代码块、表格、引用、图片、链接和分隔线。",
       "q5": "可以自定义 PDF 的输出样式吗？",
-      "a5": "可以。你可以从 15 种可自定义的预设中选择，也可以使用自定义 CSS 完全掌控 PDF 的输出效果。",
+      "a5": "可以。你可以从 16 种可自定义的预设中选择，也可以使用自定义 CSS 完全掌控 PDF 的输出效果。",
       "q6": "手机上能用吗？",
       "a6": "能。printmd 采用响应式设计，手机、平板和电脑都能使用。",
       "q7": "可以修改预设里的颜色吗？",
@@ -128,7 +128,7 @@
       "step1": "打开文件",
       "step1Desc": "拖入或选择文件",
       "step2": "选择主题",
-      "step2Desc": "从 15 种预设中挑选",
+      "step2Desc": "从 16 种预设中挑选",
       "step3": "打印",
       "step3Desc": "按 Ctrl+P 打印"
     },
@@ -189,7 +189,7 @@
       "title": "编辑器功能",
       "preview": "实时预览",
       "previewDesc": "边输入边查看渲染结果",
-      "themes": "15 种主题",
+      "themes": "16 种主题",
       "themesDesc": "GitHub、Notion、学术、极简、深色等",
       "syntax": "语法高亮",
       "syntaxDesc": "支持 20 多种常用编程语言",
@@ -279,7 +279,7 @@
       "ai": "方便交给 AI",
       "aiDesc": "ChatGPT、Claude 和 Gemini 不太擅长读取 HWP。转换成 Markdown 后，它们就能拿到干净的文本来总结和分析。",
       "print": "重新排版为 PDF",
-      "printDesc": "给转换后的文档套用 15 种主题之一，保存为干净的 PDF 或直接打印。"
+      "printDesc": "给转换后的文档套用 16 种主题之一，保存为干净的 PDF 或直接打印。"
     },
     "steps": {
       "title": "简单三步",
@@ -388,7 +388,7 @@
       "links": "链接",
       "math": "公式以 LaTeX 源码保留（暂不渲染）",
       "highlight": "20 多种常用语言的语法高亮",
-      "themes": "15 种文档主题"
+      "themes": "16 种文档主题"
     },
     "useCases": {
       "title": "适用场景",
@@ -503,14 +503,14 @@
   },
   "presets": {
     "title": "主题预设",
-    "subtitle": "15 种可自定义预设，为你的 Markdown PDF 排版",
-    "description": "浏览 printmd 用于 Markdown 转 PDF 的 15 种可自定义预设。通过实时示例预览默认、深色、文档、博客、极简等多种样式。每个预设的颜色、字体和间距都可以自定义。",
+    "subtitle": "16 种可自定义预设，为你的 Markdown PDF 排版",
+    "description": "浏览 printmd 用于 Markdown 转 PDF 的 16 种可自定义预设。通过实时示例预览默认、深色、文档、博客、极简等多种样式。每个预设的颜色、字体和间距都可以自定义。",
     "cta": "在你自己的 Markdown 上试试这些预设",
     "ctaButton": "打开 printmd"
   },
   "github": {
     "title": "GitHub README 转 PDF",
-    "description": "把 GitHub README.md 转换成精美的 PDF。借助 Chrome 扩展一键转换，提供 15 种可自定义预设和自定义样式。",
+    "description": "把 GitHub README.md 转换成精美的 PDF。借助 Chrome 扩展一键转换，提供 16 种可自定义预设和自定义样式。",
     "keywords": "GitHub README,GitHub markdown,README转PDF,GitHub PDF转换,README打印,GitHub文档PDF,github markdown转pdf"
   },
   "privacy": {
@@ -532,7 +532,7 @@
     "whatDesc": "printmd 是一款免费的浏览器工具，可以编辑 Markdown 并即时转换为排好版的 PDF。无论你是写文档的开发者、准备作业的学生，还是整理报告的职场人士，printmd 都能让这件事变得简单。",
     "featureEditor": "实时编辑器",
     "featureEditorDesc": "基于 CodeMirror 6 的编辑器，支持语法高亮和实时预览。",
-    "featureThemes": "15 种主题",
+    "featureThemes": "16 种主题",
     "featureThemesDesc": "GitHub、Notion、学术、极简、深色等多种样式任你挑选。",
     "featurePdf": "导出 PDF",
     "featurePdfDesc": "一键把 Markdown 转换成 PDF，输出针对打印做了优化。",
@@ -658,7 +658,8 @@
       "notebook": "笔记本",
       "terminal": "终端",
       "elegant": "典雅",
-      "pastel": "粉彩"
+      "pastel": "粉彩",
+      "celadon": "青瓷"
     },
     "themeDescriptions": {
       "default": "干净的白色背景，深色文字",
@@ -675,7 +676,8 @@
       "notebook": "笔记本风格，行距宽松",
       "terminal": "开发者终端，等宽字体",
       "elegant": "典雅衬线，金色点缀",
-      "pastel": "柔和粉彩，薰衣草色调"
+      "pastel": "柔和粉彩，薰衣草色调",
+      "celadon": "报告般的宋体标题，青瓷色封面"
     },
     "element": "元素",
     "showAll": "显示全部",

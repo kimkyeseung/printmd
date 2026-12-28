@@ -1,6 +1,6 @@
 {
   "editor": {
-    "defaultContent": "# printmd\n\n**The easiest way to turn Markdown into beautifully styled PDFs.**\n\nFree. No signup. Right in your browser.\n\n---\n\n## Key Features\n\n- **Live Preview** — See changes as you type\n- **15 Customizable Presets** — Switch styles with a single click\n- **Custom Styling** — Fine-tune fonts, colors, spacing, and more\n- **Inline Editing** — Double-click any block in the preview to edit\n- **PDF Export** — Save your polished document as a PDF\n\n## Getting Started\n\n1. Write Markdown directly or drag and drop a file\n2. Check the live preview on the right\n3. Pick a theme to style your document\n4. **Save as PDF** or **print** directly\n\n## Text Formatting\n\nMarkdown supports a variety of **text formatting** options:\n\n- **Bold** — Emphasize important text\n- *Italic* — Subtle emphasis\n- ~~Strikethrough~~ — Mark deleted content\n- `Inline code` — Display code or commands within text\n- **Bold + *italic*** — Combine them freely\n\nLinks are simple too: [printmd homepage](https://printmd.app)\n\n## Checklist\n\n- [x] Open the Markdown editor\n- [x] Choose a theme\n- [ ] Apply custom styles\n- [ ] Export to PDF\n\n## Code Blocks\n\n```javascript\n// Try a code block in printmd\nfunction greet(name) {\n  return `Hello, ${name}! Welcome to printmd.`;\n}\n\nconsole.log(greet('World'));\n```\n\n```python\n# Python is supported too\ndef fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci(10)))\n```\n\n## Table\n\n| Feature | Description | Shortcut |\n|---------|-------------|----------|\n| Editor | CodeMirror 6 markdown editor | — |\n| Preview | Live rendering + inline editing | Double-click |\n| Themes | 15 presets + custom styling | — |\n| Save | Save document | `Ctrl/⌘ + S` |\n| Export | PDF save and print | `Ctrl/⌘ + P` |\n\n## Nested Lists\n\n- Markdown syntax\n  - Block elements\n    - Headings (h1–h6)\n    - Paragraphs\n    - Blockquotes\n    - Code blocks\n  - Inline elements\n    - Bold, italic\n    - Links, images\n    - Inline code\n\n### Ordered Nested List\n\n1. Write your document\n   1. Author content in Markdown\n   2. Check the live preview\n2. Apply styles\n   1. Choose a theme preset\n   2. Adjust custom styles if needed\n3. Export\n   1. Save as PDF\n   2. Or print directly\n\n### Heading Levels\n\nBelow are examples of h3 through h6 headings:\n\n#### h4 Fourth-Level Heading\n\n##### h5 Fifth-Level Heading\n\n###### h6 Sixth-Level Heading\n\n## Blockquotes\n\n> Write Markdown. Let printmd handle the styling.\n\n> **Tip:** Double-click any block in the preview\n> to edit its Markdown source inline.\n> Press `Ctrl/⌘ + Enter` to confirm, `Escape` to cancel.\n\n## Image\n\n![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)\n\n---\n\n*Paste your Markdown or drag a file to get started.*",
+    "defaultContent": "# printmd\n\n**The easiest way to turn Markdown into beautifully styled PDFs.**\n\nFree. No signup. Right in your browser.\n\n---\n\n## Key Features\n\n- **Live Preview** — See changes as you type\n- **16 Customizable Presets** — Switch styles with a single click\n- **Custom Styling** — Fine-tune fonts, colors, spacing, and more\n- **Inline Editing** — Double-click any block in the preview to edit\n- **PDF Export** — Save your polished document as a PDF\n\n## Getting Started\n\n1. Write Markdown directly or drag and drop a file\n2. Check the live preview on the right\n3. Pick a theme to style your document\n4. **Save as PDF** or **print** directly\n\n## Text Formatting\n\nMarkdown supports a variety of **text formatting** options:\n\n- **Bold** — Emphasize important text\n- *Italic* — Subtle emphasis\n- ~~Strikethrough~~ — Mark deleted content\n- `Inline code` — Display code or commands within text\n- **Bold + *italic*** — Combine them freely\n\nLinks are simple too: [printmd homepage](https://printmd.app)\n\n## Checklist\n\n- [x] Open the Markdown editor\n- [x] Choose a theme\n- [ ] Apply custom styles\n- [ ] Export to PDF\n\n## Code Blocks\n\n```javascript\n// Try a code block in printmd\nfunction greet(name) {\n  return `Hello, ${name}! Welcome to printmd.`;\n}\n\nconsole.log(greet('World'));\n```\n\n```python\n# Python is supported too\ndef fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci(10)))\n```\n\n## Table\n\n| Feature | Description | Shortcut |\n|---------|-------------|----------|\n| Editor | CodeMirror 6 markdown editor | — |\n| Preview | Live rendering + inline editing | Double-click |\n| Themes | 16 presets + custom styling | — |\n| Save | Save document | `Ctrl/⌘ + S` |\n| Export | PDF save and print | `Ctrl/⌘ + P` |\n\n## Nested Lists\n\n- Markdown syntax\n  - Block elements\n    - Headings (h1–h6)\n    - Paragraphs\n    - Blockquotes\n    - Code blocks\n  - Inline elements\n    - Bold, italic\n    - Links, images\n    - Inline code\n\n### Ordered Nested List\n\n1. Write your document\n   1. Author content in Markdown\n   2. Check the live preview\n2. Apply styles\n   1. Choose a theme preset\n   2. Adjust custom styles if needed\n3. Export\n   1. Save as PDF\n   2. Or print directly\n\n### Heading Levels\n\nBelow are examples of h3 through h6 headings:\n\n#### h4 Fourth-Level Heading\n\n##### h5 Fifth-Level Heading\n\n###### h6 Sixth-Level Heading\n\n## Blockquotes\n\n> Write Markdown. Let printmd handle the styling.\n\n> **Tip:** Double-click any block in the preview\n> to edit its Markdown source inline.\n> Press `Ctrl/⌘ + Enter` to confirm, `Escape` to cancel.\n\n## Image\n\n![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)\n\n---\n\n*Paste your Markdown or drag a file to get started.*",
     "codeBlock": {
       "language": "Language",
       "plainText": "Plain text",
@@ -19,7 +19,7 @@
     "featureList": [
       "Markdown to PDF conversion",
       "Real-time preview",
-      "15 customizable presets",
+      "16 customizable presets",
       "Custom styling",
       "GitHub integration",
       "Chrome extension",
@@ -56,7 +56,7 @@
       "privacy": "Privacy First",
       "privacyDesc": "Files never leave your browser",
       "themes": "Multiple Themes",
-      "themesDesc": "15 presets + custom styling",
+      "themesDesc": "16 presets + custom styling",
       "responsive": "Responsive Design",
       "responsiveDesc": "Works on mobile too"
     },
@@ -77,7 +77,7 @@
       "step1": "Open Markdown File",
       "step1Desc": "Drag & drop your .md file or type directly",
       "step2": "Choose a Theme",
-      "step2Desc": "Pick from 15 presets like GitHub, Notion, and more",
+      "step2Desc": "Pick from 16 presets like GitHub, Notion, and more",
       "step3": "Save as PDF",
       "step3Desc": "Press Ctrl+P to save as PDF or print"
     },
@@ -107,7 +107,7 @@
       "q4": "What Markdown features are supported for PDF conversion?",
       "a4": "printmd supports headings, bold/italic/strikethrough, ordered and unordered lists, code blocks with syntax highlighting, tables, blockquotes, images, links, and horizontal rules.",
       "q5": "Can I customize the PDF output style?",
-      "a5": "Yes. Choose from 15 customizable presets or apply custom CSS for full control over the PDF output.",
+      "a5": "Yes. Choose from 16 customizable presets or apply custom CSS for full control over the PDF output.",
       "q6": "Does it work on mobile?",
       "a6": "Yes. printmd is fully responsive and works on phones, tablets, and desktops.",
       "q7": "Can I customize the colors in a preset?",
@@ -128,7 +128,7 @@
       "step1": "Open File",
       "step1Desc": "Drag & drop or select file",
       "step2": "Choose Theme",
-      "step2Desc": "Pick from 15 presets",
+      "step2Desc": "Pick from 16 presets",
       "step3": "Print",
       "step3Desc": "Press Ctrl+P to print"
     },
@@ -189,7 +189,7 @@
       "title": "Editor Features",
       "preview": "Live Preview",
       "previewDesc": "See rendered output as you type",
-      "themes": "15 Themes",
+      "themes": "16 Themes",
       "themesDesc": "GitHub, Notion, Academic, Minimal, Dark, and more",
       "syntax": "Syntax Highlighting",
       "syntaxDesc": "20+ popular programming languages supported",
@@ -279,7 +279,7 @@
       "ai": "Ready for AI",
       "aiDesc": "ChatGPT, Claude and Gemini struggle with HWP. Markdown gives them clean text to summarize and analyze.",
       "print": "Restyle as PDF",
-      "printDesc": "Apply one of 15 themes to the converted document and save it as a clean PDF or print it."
+      "printDesc": "Apply one of 16 themes to the converted document and save it as a clean PDF or print it."
     },
     "steps": {
       "title": "Three simple steps",
@@ -388,7 +388,7 @@
       "links": "Links",
       "math": "Math as LaTeX source (not rendered yet)",
       "highlight": "Syntax highlighting for 20+ popular languages",
-      "themes": "15 document themes"
+      "themes": "16 document themes"
     },
     "useCases": {
       "title": "When it helps",
@@ -503,14 +503,14 @@
   },
   "presets": {
     "title": "Theme Presets",
-    "subtitle": "15 customizable presets for styling your Markdown PDF",
-    "description": "Browse printmd's 15 customizable presets for Markdown to PDF. Preview Default, Dark, Document, Blog, Minimal, and many more styles with live examples. Customize colors, fonts, and spacing in every preset.",
+    "subtitle": "16 customizable presets for styling your Markdown PDF",
+    "description": "Browse printmd's 16 customizable presets for Markdown to PDF. Preview Default, Dark, Document, Blog, Minimal, and many more styles with live examples. Customize colors, fonts, and spacing in every preset.",
     "cta": "Try these presets on your own Markdown",
     "ctaButton": "Open printmd"
   },
   "github": {
     "title": "GitHub README to PDF",
-    "description": "Convert your GitHub README.md to a beautiful PDF. One-click conversion with Chrome extension, 15 customizable presets, and custom styling.",
+    "description": "Convert your GitHub README.md to a beautiful PDF. One-click conversion with Chrome extension, 16 customizable presets, and custom styling.",
     "keywords": "GitHub README,GitHub markdown,README PDF,GitHub PDF converter,README print,GitHub docs PDF,markdown to pdf github"
   },
   "privacy": {
@@ -532,7 +532,7 @@
     "whatDesc": "printmd is a free, browser-based tool that lets you edit Markdown and instantly convert it to styled PDFs. Whether you are a developer writing documentation, a student preparing assignments, or a professional formatting reports, printmd makes it simple.",
     "featureEditor": "Live Editor",
     "featureEditorDesc": "CodeMirror 6-based editor with syntax highlighting and real-time preview.",
-    "featureThemes": "15 Themes",
+    "featureThemes": "16 Themes",
     "featureThemesDesc": "GitHub, Notion, Academic, Minimal, Dark, and many more styles to choose from.",
     "featurePdf": "PDF Export",
     "featurePdfDesc": "Convert your Markdown to PDF with one click. Print-optimized output.",
@@ -658,7 +658,8 @@
       "notebook": "Notebook",
       "terminal": "Terminal",
       "elegant": "Elegant",
-      "pastel": "Pastel"
+      "pastel": "Pastel",
+      "celadon": "Celadon"
     },
     "themeDescriptions": {
       "default": "Clean white background, dark text",
@@ -675,7 +676,8 @@
       "notebook": "Notebook feel, wide line spacing",
       "terminal": "Developer terminal, monospace",
       "elegant": "Elegant serif, gold accents",
-      "pastel": "Soft pastel, lavender tones"
+      "pastel": "Soft pastel, lavender tones",
+      "celadon": "Printed report look, celadon cover title"
     },
     "element": "Element",
     "showAll": "Show all",
