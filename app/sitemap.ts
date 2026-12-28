@@ -26,9 +26,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/guide', lastModified: '2026-12-02', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/about', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
     // Keep in step with the newest entry in lib/changelog.ts.
-    { path: '/changelog', lastModified: '2026-12-24', priority: 0.7, changeFrequency: 'weekly' as const },
+    { path: '/changelog', lastModified: '2026-12-28', priority: 0.7, changeFrequency: 'weekly' as const },
     { path: '/github', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/presets', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/presets', lastModified: '2026-12-28', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/cheatsheet', lastModified: '2026-12-02', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/themes/colors', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/themes/table-styling', lastModified: '2026-09-30', priority: 0.7, changeFrequency: 'monthly' as const },

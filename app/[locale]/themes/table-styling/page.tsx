@@ -19,9 +19,9 @@ const t = {
   en: {
     title: 'Markdown Table Styles',
     subtitle:
-      'Compare how tables look across 15 preset themes. Pick a style, customize colors, borders, and striped rows in printmd.',
+      'Compare how tables look across 16 preset themes. Pick a style, customize colors, borders, and striped rows in printmd.',
     description:
-      'Explore markdown table styles and customization options. Preview table header, cell, and striped row colors across 15 themes in printmd.',
+      'Explore markdown table styles and customization options. Preview table header, cell, and striped row colors across 16 themes in printmd.',
     headerLabel: 'Header',
     sampleHeaders: ['Feature', 'Status', 'Note'],
     sampleRows: [
@@ -38,7 +38,7 @@ const t = {
       { name: 'Open printmd editor', text: 'Go to printmd.app and open the markdown editor.' },
       { name: 'Write a markdown table', text: 'Use standard markdown pipe syntax to create a table.' },
       { name: 'Open the style panel', text: 'Click the style panel to access theme and element settings.' },
-      { name: 'Pick a preset theme', text: 'Choose from 15 built-in themes to instantly change the table look.' },
+      { name: 'Pick a preset theme', text: 'Choose from 16 built-in themes to instantly change the table look.' },
       { name: 'Customize table styles', text: 'Adjust tableHeader background, tableCell borders, and tableEvenRow striping.' },
       { name: 'Preview and export', text: 'Preview the styled table in real time and export to PDF or print.' },
     ],
@@ -46,9 +46,9 @@ const t = {
   ko: {
     title: '마크다운 테이블 스타일',
     subtitle:
-      '15가지 프리셋 테마별로 테이블이 어떻게 보이는지 비교해 보세요. printmd에서 색상, 테두리, 줄무늬 행을 자유롭게 커스터마이징할 수 있습니다.',
+      '16가지 프리셋 테마별로 테이블이 어떻게 보이는지 비교해 보세요. printmd에서 색상, 테두리, 줄무늬 행을 자유롭게 커스터마이징할 수 있습니다.',
     description:
-      '마크다운 테이블 스타일과 커스터마이징 옵션을 살펴보세요. printmd의 15가지 테마에서 테이블 헤더, 셀, 줄무늬 행 색상을 미리 확인할 수 있습니다.',
+      '마크다운 테이블 스타일과 커스터마이징 옵션을 살펴보세요. printmd의 16가지 테마에서 테이블 헤더, 셀, 줄무늬 행 색상을 미리 확인할 수 있습니다.',
     headerLabel: '헤더',
     sampleHeaders: ['기능', '상태', '비고'],
     sampleRows: [
@@ -65,7 +65,7 @@ const t = {
       { name: 'printmd 에디터 열기', text: 'printmd.app에 접속하여 마크다운 에디터를 엽니다.' },
       { name: '마크다운 테이블 작성', text: '표준 마크다운 파이프 문법으로 테이블을 작성합니다.' },
       { name: '스타일 패널 열기', text: '스타일 패널을 클릭하여 테마 및 요소 설정에 접근합니다.' },
-      { name: '프리셋 테마 선택', text: '15가지 내장 테마 중 하나를 선택하여 테이블 모양을 즉시 변경합니다.' },
+      { name: '프리셋 테마 선택', text: '16가지 내장 테마 중 하나를 선택하여 테이블 모양을 즉시 변경합니다.' },
       { name: '테이블 스타일 커스터마이징', text: 'tableHeader 배경색, tableCell 테두리, tableEvenRow 줄무늬를 조절합니다.' },
       { name: '미리보기 및 내보내기', text: '스타일이 적용된 테이블을 실시간으로 미리보고 PDF로 내보내거나 인쇄합니다.' },
     ],
@@ -73,9 +73,9 @@ const t = {
   zh: {
     title: 'Markdown 表格样式',
     subtitle:
-      '对比 15 种预设主题下表格的样子。在 printmd 中挑选风格，自由调整颜色、边框和斑马纹行。',
+      '对比 16 种预设主题下表格的样子。在 printmd 中挑选风格，自由调整颜色、边框和斑马纹行。',
     description:
-      '探索 Markdown 表格的样式与自定义选项。在 printmd 的 15 种主题中预览表头、单元格和斑马纹行的颜色。',
+      '探索 Markdown 表格的样式与自定义选项。在 printmd 的 16 种主题中预览表头、单元格和斑马纹行的颜色。',
     headerLabel: '表头',
     sampleHeaders: ['功能', '状态', '备注'],
     sampleRows: [
@@ -92,7 +92,7 @@ const t = {
       { name: '打开 printmd 编辑器', text: '访问 printmd.app，打开 Markdown 编辑器。' },
       { name: '写一个 Markdown 表格', text: '用标准的 Markdown 竖线语法创建表格。' },
       { name: '打开样式面板', text: '点击样式面板，进入主题和元素设置。' },
-      { name: '选择预设主题', text: '从 15 种内置主题中选一个，表格外观立即改变。' },
+      { name: '选择预设主题', text: '从 16 种内置主题中选一个，表格外观立即改变。' },
       { name: '自定义表格样式', text: '调整 tableHeader 背景、tableCell 边框和 tableEvenRow 斑马纹。' },
       { name: '预览并导出', text: '实时预览排好样式的表格，再导出为 PDF 或打印。' },
     ],
@@ -100,9 +100,9 @@ const t = {
   ja: {
     title: 'Markdown の表スタイル',
     subtitle:
-      '15 のプリセットテーマで表がどう見えるかを比べてみましょう。printmd では色、罫線、縞模様の行を自由にカスタマイズできます。',
+      '16 のプリセットテーマで表がどう見えるかを比べてみましょう。printmd では色、罫線、縞模様の行を自由にカスタマイズできます。',
     description:
-      'Markdown の表スタイルとカスタマイズ方法を紹介します。printmd の 15 のテーマで、見出しセル、セル、縞模様の行の色をプレビューできます。',
+      'Markdown の表スタイルとカスタマイズ方法を紹介します。printmd の 16 のテーマで、見出しセル、セル、縞模様の行の色をプレビューできます。',
     headerLabel: '見出し',
     sampleHeaders: ['機能', '状態', '備考'],
     sampleRows: [
@@ -119,7 +119,7 @@ const t = {
       { name: 'printmd のエディタを開く', text: 'printmd.app にアクセスし、Markdown エディタを開きます。' },
       { name: 'Markdown で表を書く', text: '標準的な Markdown のパイプ記法で表を作ります。' },
       { name: 'スタイルパネルを開く', text: 'スタイルパネルを開き、テーマと要素の設定にアクセスします。' },
-      { name: 'プリセットテーマを選ぶ', text: '15 の組み込みテーマから 1 つ選ぶと、表の見た目がすぐに変わります。' },
+      { name: 'プリセットテーマを選ぶ', text: '16 の組み込みテーマから 1 つ選ぶと、表の見た目がすぐに変わります。' },
       { name: '表のスタイルをカスタマイズ', text: 'tableHeader の背景、tableCell の罫線、tableEvenRow の縞模様を調整します。' },
       { name: 'プレビューして書き出す', text: 'スタイルを当てた表をリアルタイムで確認し、PDF に書き出すか印刷します。' },
     ],

@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { locales, type Locale } from '@/lib/i18n/config';
 import { CJK_KEYWORDS } from '@/lib/seo/cjkKeywords';
 import { getDictionary } from '@/lib/i18n/dictionaries';
-import { themePresets, presetKeys } from '@/lib/themes/presets';
+import { themePresets, themeElementStyles, presetKeys } from '@/lib/themes/presets';
 import { THEME_NAMES, THEME_DESCRIPTIONS } from '@/types/theme';
+import type { ElementStyle } from '@/types/style';
 import { SiteFooter } from '@/components/layout';
 
 function isValidLocale(locale: string): locale is Locale {
@@ -43,11 +44,13 @@ function PresetCard({
   name,
   description,
   styles,
+  inlineCode,
   href,
 }: {
   name: string;
   description: string;
   styles: typeof themePresets.default;
+  inlineCode?: ElementStyle;
   href: string;
 }) {
   return (
@@ -80,7 +83,8 @@ function PresetCard({
           </ul>
           <code
             style={{
-              backgroundColor: styles.codeBackground,
+              backgroundColor: inlineCode?.backgroundColor ?? styles.codeBackground,
+              color: inlineCode?.color,
               padding: '2px 6px',
               borderRadius: 4,
               fontSize: '0.875em',
@@ -185,6 +189,7 @@ export default async function PresetsPage({
               name={THEME_NAMES[key]}
               description={THEME_DESCRIPTIONS[key]}
               styles={themePresets[key]}
+              inlineCode={themeElementStyles[key]?.inlineCode}
               href={`/${locale}/presets/${key}`}
             />
           ))}

@@ -1076,6 +1076,93 @@ async function capture1218(browser, locale) {
   await context.close();
 }
 
+const CELADON = {
+  ko: {
+    style: '스타일 설정',
+    tab: '프리셋',
+    preset: /^청자/,
+    lines: [
+      '# 동네 서점 운영 보고서',
+      '',
+      '세 매장을 열두 달 동안 살펴본 기록입니다. **방문객이 늘어난 매장**은 머무를 이유를 하나씩 늘렸습니다.',
+      '',
+      '> 저녁을 보내러 왔다가 책을 들고 나갔다.',
+      '',
+      '## 매장별 결과',
+      '',
+      '| 매장 | 평균 체류 | 재방문율 |',
+      '|---|---|---|',
+      '| 연남점 | 48분 | 41% |',
+      '| 망원점 | 37분 | 36% |',
+      '| 성수점 | 52분 | 44% |',
+      '',
+    ],
+  },
+  en: {
+    style: 'Style settings',
+    tab: 'Preset',
+    preset: /^Celadon/,
+    lines: [
+      '# Neighborhood bookshop report',
+      '',
+      'Notes from twelve months in three shops. **The shops that drew more visitors** kept adding reasons to stay.',
+      '',
+      '> They came to spend the evening and left with a book.',
+      '',
+      '## Results by shop',
+      '',
+      '| Shop | Average stay | Return rate |',
+      '|---|---|---|',
+      '| Riverside | 48 min | 41% |',
+      '| Old Town | 37 min | 36% |',
+      '| Station | 52 min | 44% |',
+      '',
+    ],
+  },
+};
+
+// 2026-12-28: the Celadon preset, picked in the style panel.
+async function capture1228(browser, locale) {
+  const context = await browser.newContext({
+    viewport: { width: 1200, height: 1100 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('printmd-extension-banner-dismissed', '1');
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'domcontentloaded' });
+  await page.locator('.cm-content').waitFor();
+  await page.waitForTimeout(1000);
+  await page.addStyleTag({
+    content: 'div:has(> [class*="728px"]),nextjs-portal,[data-sonner-toaster]{display:none!important}',
+  });
+
+  const C = CELADON[locale];
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.evaluate((t) => document.execCommand('insertText', false, t), C.lines.join('\n'));
+  await page.getByRole('button', { name: C.style, exact: true }).click();
+  const panel = page.getByRole('complementary', { name: C.style });
+  await panel.getByRole('tab', { name: C.tab, exact: true }).click();
+  const preset = panel.getByRole('button', { name: C.preset });
+  await preset.click();
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(500);
+  // The whole window, down to just below the table and the picked preset.
+  const table = await page.locator('.preview-content table').last().boundingBox();
+  const card = await preset.boundingBox();
+  const bottom = Math.max(table.y + table.height, card.y + card.height) + 24;
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-celadon-preset.png`),
+    clip: { x: 0, y: 0, width: 1200, height: bottom },
+  });
+
+  await context.close();
+}
+
 const SCENES = {
   '2026-11-20': capture20,
   '2026-11-23': capture23,
@@ -1085,6 +1172,7 @@ const SCENES = {
   '2026-12-06': capture1206,
   '2026-12-10': capture1210,
   '2026-12-24': capture1218,
+  '2026-12-28': capture1228,
 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);

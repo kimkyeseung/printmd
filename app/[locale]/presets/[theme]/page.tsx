@@ -38,6 +38,7 @@ const THEME_KEYWORDS_EN: Record<ThemePreset, string> = {
   terminal: 'terminal theme markdown,developer console pdf,monospace markdown,hacker style document',
   elegant: 'elegant markdown theme,luxury style pdf,gold accent markdown,premium document style',
   pastel: 'pastel theme markdown,soft color pdf,lavender markdown style,gentle document theme',
+  celadon: 'report style markdown,annual report pdf,editorial markdown theme,celadon green document',
 };
 
 const THEME_KEYWORDS_KO: Record<ThemePreset, string> = {
@@ -56,6 +57,7 @@ const THEME_KEYWORDS_KO: Record<ThemePreset, string> = {
   terminal: '터미널 테마 마크다운,개발자 콘솔 PDF,모노스페이스 마크다운,해커 스타일 문서',
   elegant: '엘레강트 마크다운 테마,고급 스타일 PDF,골드 포인트 마크다운,프리미엄 문서 스타일',
   pastel: '파스텔 테마 마크다운,부드러운 색상 PDF,라벤더 마크다운 스타일,부드러운 문서 테마',
+  celadon: '보고서 스타일 마크다운,리포트 PDF 디자인,명조 제목 마크다운,청자색 문서 테마',
 };
 
 const THEME_LONG_DESC_EN: Record<ThemePreset, string> = {
@@ -74,6 +76,7 @@ const THEME_LONG_DESC_EN: Record<ThemePreset, string> = {
   terminal: 'A developer-focused theme with monospace fonts and green-on-black terminal aesthetics. Code-first design.',
   elegant: 'A sophisticated theme with gold accents and serif typography. Premium feel for special documents and invitations.',
   pastel: 'A soft, gentle theme with pastel lavender and pink tones. Friendly and approachable for creative content.',
+  celadon: 'Laid out like a printed report: the title sits on a celadon cover block, each section opens under a thin rule, and tables use horizontal lines only. Suited to reports, proposals and essays.',
 };
 
 const THEME_LONG_DESC_KO: Record<ThemePreset, string> = {
@@ -92,6 +95,7 @@ const THEME_LONG_DESC_KO: Record<ThemePreset, string> = {
   terminal: '모노스페이스 폰트와 초록색 터미널 미학의 개발자 테마입니다. 코드 중심 디자인입니다.',
   elegant: '골드 포인트와 세리프 타이포그래피의 고급 테마입니다. 특별한 문서와 초대장에 어울리는 프리미엄 느낌입니다.',
   pastel: '파스텔 라벤더와 핑크 톤의 부드러운 테마입니다. 창의적인 콘텐츠에 친근하고 따뜻한 인상을 줍니다.',
+  celadon: '인쇄된 보고서처럼 구성한 테마입니다. 제목은 청자색 표지 면에 놓이고, 장마다 얇은 선으로 시작하며, 표에는 가로선만 씁니다. 보고서, 제안서, 에세이에 적합합니다.',
 };
 
 const THEME_KEYWORDS_ZH: Record<ThemePreset, string> = {
@@ -110,6 +114,7 @@ const THEME_KEYWORDS_ZH: Record<ThemePreset, string> = {
   terminal: '终端主题markdown,开发者控制台pdf,等宽字体markdown,极客风格文档',
   elegant: '典雅markdown主题,高级感pdf,金色点缀markdown,精致文档样式',
   pastel: '粉彩主题markdown,柔和配色pdf,薰衣草markdown样式,温柔文档主题',
+  celadon: '报告风格markdown,年度报告pdf,宋体标题markdown,青瓷色文档主题',
 };
 
 const THEME_KEYWORDS_JA: Record<ThemePreset, string> = {
@@ -128,6 +133,7 @@ const THEME_KEYWORDS_JA: Record<ThemePreset, string> = {
   terminal: 'ターミナル markdown テーマ,開発者コンソール pdf,等幅フォント markdown,ハッカー風文書',
   elegant: 'エレガント markdown テーマ,高級感 pdf,ゴールド markdown,プレミアム文書スタイル',
   pastel: 'パステル markdown テーマ,やわらかい色 pdf,ラベンダー markdown,やさしい文書テーマ',
+  celadon: 'レポート風 markdown,報告書 pdf デザイン,明朝見出し markdown,青磁色の文書テーマ',
 };
 
 const THEME_LONG_DESC_ZH: Record<ThemePreset, string> = {
@@ -146,6 +152,7 @@ const THEME_LONG_DESC_ZH: Record<ThemePreset, string> = {
   terminal: '等宽字体、黑底绿字终端风格的开发者主题，以代码为中心的设计。',
   elegant: '金色点缀和衬线排版的高级主题。适合特别的文档和邀请函。',
   pastel: '粉彩薰衣草和粉色调的柔和主题。为创意内容带来亲切温暖的印象。',
+  celadon: '像印刷报告一样排版的主题。标题置于青瓷色封面色块上，每一章以细线开头，表格只用横线。适合报告、提案和随笔。',
 };
 
 const THEME_LONG_DESC_JA: Record<ThemePreset, string> = {
@@ -164,6 +171,7 @@ const THEME_LONG_DESC_JA: Record<ThemePreset, string> = {
   terminal: '等幅フォントと黒地に緑のターミナル風デザインの、開発者向けテーマです。コード中心のデザインです。',
   elegant: 'ゴールドのアクセントと明朝系の文字組みによる上品なテーマです。特別な文書や招待状にふさわしい高級感があります。',
   pastel: 'パステルのラベンダーとピンクを使った、やわらかなテーマです。クリエイティブなコンテンツに親しみやすい印象を与えます。',
+  celadon: '印刷された報告書のように組んだテーマです。タイトルは青磁色の表紙ブロックに置かれ、各章は細い線で始まり、表は横線だけで構成されます。報告書、提案書、エッセイに向いています。',
 };
 
 const THEME_KEYWORDS: Record<Locale, Record<ThemePreset, string>> = {
@@ -388,6 +396,11 @@ function ThemePreview({ theme }: { theme: ThemePreset }) {
             fontWeight: 700,
             marginBottom: 12,
             color: h1Color,
+            fontFamily: elementStyles?.h1?.fontFamily,
+            ...(elementStyles?.h1?.backgroundColor && {
+              backgroundColor: elementStyles.h1.backgroundColor,
+              padding: '56px 24px 20px',
+            }),
             paddingBottom: h1BorderBottom !== 'none' ? 8 : 0,
             borderBottom: h1BorderBottom,
           }}
@@ -404,6 +417,7 @@ function ThemePreview({ theme }: { theme: ThemePreset }) {
             fontWeight: 600,
             marginBottom: 8,
             color: elementStyles?.h2?.color ?? styles.textColor,
+            fontFamily: elementStyles?.h2?.fontFamily,
           }}
         >
           Features
@@ -428,6 +442,7 @@ function ThemePreview({ theme }: { theme: ThemePreset }) {
         <pre
           style={{
             backgroundColor: styles.codeBackground,
+            color: elementStyles?.code?.color,
             padding: '12px 16px',
             borderRadius: elementStyles?.code?.borderRadius ?? 6,
             fontSize: '0.875em',

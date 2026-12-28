@@ -30,6 +30,7 @@ export const THEME_NAMES: Record<ThemePreset, string> = {
   terminal: 'Terminal',
   elegant: 'Elegant',
   pastel: 'Pastel',
+  celadon: 'Celadon',
 };
 
 /** @deprecated Use getThemeDescriptions(locale) instead */
@@ -49,4 +50,5 @@ export const THEME_DESCRIPTIONS: Record<ThemePreset, string> = {
   terminal: 'Developer terminal, monospace',
   elegant: 'Elegant serif, gold accents',
   pastel: 'Soft pastel, lavender tones',
+  celadon: 'Printed report look, celadon cover title',
 };

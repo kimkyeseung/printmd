@@ -36,7 +36,7 @@ GitHub: https://github.com/kimkyeseung/printmd
 - All processing is client-side — files never leave the browser
 
 ### Themes
-- 15 built-in theme presets:
+- 16 built-in theme presets:
   1. Default — clean, versatile white background
   2. Dark — light text on a dark background
   3. Document — formal serif document style
@@ -52,6 +52,7 @@ GitHub: https://github.com/kimkyeseung/printmd
   13. Terminal — monospace green-on-black developer style
   14. Elegant — gold accents and serif typography
   15. Pastel — soft lavender and pink tones
+  16. Celadon — printed report look with a celadon cover title
 - Custom CSS styling support for full control
 
 ### Markdown Syntax Support
@@ -111,7 +112,7 @@ All modern browsers: Chrome, Firefox, Safari, Edge.
 Headings, bold/italic/strikethrough, lists, links, images, code blocks with syntax highlighting (50+ languages), tables, blockquotes, horizontal rules, and task lists.
 
 ### Can I customize the PDF style?
-Yes. Choose from 15 built-in themes or write your own custom CSS for full control over the output.
+Yes. Choose from 16 built-in themes or write your own custom CSS for full control over the output.
 
 ### Where is my data stored?
 All data is stored in your browser's localStorage. Nothing is sent to any server.

@@ -100,12 +100,12 @@ The same Markdown can look like a report, a blog post or a handout depending on 
 
 ## Presets
 
-Pick one of 15 themes on the **Preset** tab to change the look of the whole document at once.
+Pick one of 16 themes on the **Preset** tab to change the look of the whole document at once.
 
 | Preset | Good for |
 |:-------|:---------|
 | Default · Minimal | Anything, and printing |
-| Document · Academic | Reports, papers, assignments |
+| Document · Academic · Celadon | Reports, papers, assignments |
 | Blog · Notebook | Articles, notes, meeting minutes |
 | Newspaper · Elegant | Newsletters, notices |
 | Dark · Terminal | Developer docs, code-heavy writing |
