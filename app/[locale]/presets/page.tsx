@@ -5,9 +5,11 @@ import { locales, type Locale } from '@/lib/i18n/config';
 import { CJK_KEYWORDS } from '@/lib/seo/cjkKeywords';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { themePresets, themeElementStyles, presetKeys } from '@/lib/themes/presets';
-import { THEME_NAMES, THEME_DESCRIPTIONS } from '@/types/theme';
+import { THEME_LONG_DESC } from '@/lib/themes/longDescriptions';
+import { THEME_NAMES } from '@/types/theme';
 import type { ElementStyle } from '@/types/style';
 import { SiteFooter } from '@/components/layout';
+import { PRESETS_CONTENT } from './content';
 
 function isValidLocale(locale: string): locale is Locale {
   return locales.includes(locale as Locale);
@@ -24,18 +26,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
-  const dict = await getDictionary(locale);
-  const t = dict.presets;
+  const content = PRESETS_CONTENT[locale];
 
   const keywords = locale === 'zh' ? CJK_KEYWORDS.presets.zh : locale === 'ja' ? CJK_KEYWORDS.presets.ja : locale === 'ko'
-    ? ['마크다운 테마', '마크다운 프리셋', 'PDF 스타일', '마크다운 PDF 테마', 'printmd 프리셋', '커스텀 PDF 스타일', '마크다운 커스터마이즈', 'markdown theme preset']
-    : ['markdown theme', 'markdown preset', 'PDF style', 'markdown PDF theme', 'printmd presets', 'custom PDF style', 'markdown customize', 'markdown to pdf themes', 'pdf styling presets'];
+    ? ['마크다운 스타일', '마크다운 테마', '마크다운 CSS', '마크다운 프리셋', 'PDF 스타일', '마크다운 PDF 테마', 'printmd 프리셋', '커스텀 PDF 스타일', '마크다운 커스터마이즈', 'markdown theme preset']
+    : ['markdown styles', 'markdown theme', 'markdown css', 'markdown preset', 'PDF style', 'markdown PDF theme', 'printmd presets', 'custom PDF style', 'markdown customize', 'markdown to pdf themes', 'pdf styling presets'];
 
   return buildPageMetadata({
     locale,
     path: '/presets',
-    title: t.title,
-    description: t.description,
+    title: content.metaTitle,
+    description: content.metaDescription,
     keywords,
   });
 }
@@ -45,12 +46,14 @@ function PresetCard({
   description,
   styles,
   inlineCode,
+  sample,
   href,
 }: {
   name: string;
   description: string;
   styles: typeof themePresets.default;
   inlineCode?: ElementStyle;
+  sample: (typeof PRESETS_CONTENT)[Locale]['sample'];
   href: string;
 }) {
   return (
@@ -70,16 +73,13 @@ function PresetCard({
         }}
       >
         <div style={{ maxWidth: 400 }}>
-          <h3 style={{ fontSize: '1.25em', fontWeight: 700, marginBottom: 8 }}>
-            Heading 1
-          </h3>
+          <p style={{ fontSize: '1.25em', fontWeight: 700, marginBottom: 8 }}>{sample.heading}</p>
           <p style={{ marginBottom: 8 }}>
-            Lorem ipsum dolor sit amet, <strong>bold text</strong> and{' '}
-            <em>italic</em>.
+            {sample.body} <strong>{sample.bold}</strong>
           </p>
           <ul style={{ paddingLeft: 20, marginBottom: 8 }}>
-            <li>List item one</li>
-            <li>List item two</li>
+            <li>{sample.items[0]}</li>
+            <li>{sample.items[1]}</li>
           </ul>
           <code
             style={{
@@ -90,23 +90,23 @@ function PresetCard({
               fontSize: '0.875em',
             }}
           >
-            code snippet
+            {sample.code}
           </code>
           <p style={{ marginTop: 8 }}>
             <span style={{ color: styles.linkColor, textDecoration: 'underline' }}>
-              Link example
+              {sample.link}
             </span>
           </p>
         </div>
       </div>
       {/* Info */}
       <div className="border-t border-gray-200 bg-white px-6 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between gap-4">
           <div>
             <h3 className="font-semibold text-gray-900">{name}</h3>
-            <p className="text-sm text-gray-500">{description}</p>
+            <p className="mt-1 text-sm text-gray-500">{description}</p>
           </div>
-          <div className="flex gap-1.5">
+          <div className="flex shrink-0 gap-1.5 pt-0.5">
             {[styles.backgroundColor, styles.textColor, styles.linkColor].map(
               (color, i) => (
                 <span
@@ -132,13 +132,14 @@ export default async function PresetsPage({
   const locale = isValidLocale(localeParam) ? localeParam : 'en';
   const dict = await getDictionary(locale);
   const t = dict.presets;
+  const content = PRESETS_CONTENT[locale];
 
   const jsonLd = [
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: t.title,
-      description: t.description,
+      name: content.heading,
+      description: content.metaDescription,
       url: `https://printmd.app/${locale}/presets`,
       mainEntity: {
         '@type': 'ItemList',
@@ -146,7 +147,7 @@ export default async function PresetsPage({
           '@type': 'ListItem',
           position: i + 1,
           name: THEME_NAMES[key],
-          description: THEME_DESCRIPTIONS[key],
+          description: THEME_LONG_DESC[locale][key],
           url: `https://printmd.app/${locale}/presets/${key}`,
         })),
       },
@@ -158,6 +159,15 @@ export default async function PresetsPage({
         { '@type': 'ListItem', position: 1, name: 'printmd', item: `https://printmd.app/${locale}` },
         { '@type': 'ListItem', position: 2, name: t.title, item: `https://printmd.app/${locale}/presets` },
       ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: content.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
     },
   ];
 
@@ -176,24 +186,73 @@ export default async function PresetsPage({
           >
             ← printmd
           </Link>
-          <h1 className="mt-4 text-4xl font-bold text-gray-900">{t.title}</h1>
-          <p className="mt-2 text-gray-600">{t.subtitle}</p>
+          <h1 className="mt-4 text-4xl font-bold text-gray-900">{content.heading}</h1>
+          <p className="mt-2 text-gray-600">{content.subtitle}</p>
         </div>
       </header>
 
       <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <h2 className="mb-6 text-2xl font-bold text-gray-900">{content.galleryHeading}</h2>
         <div className="grid gap-8 sm:grid-cols-2">
           {presetKeys.map((key) => (
             <PresetCard
               key={key}
               name={THEME_NAMES[key]}
-              description={THEME_DESCRIPTIONS[key]}
+              description={THEME_LONG_DESC[locale][key]}
               styles={themePresets[key]}
               inlineCode={themeElementStyles[key]?.inlineCode}
+              sample={content.sample}
               href={`/${locale}/presets/${key}`}
             />
           ))}
         </div>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold text-gray-900">{content.howToHeading}</h2>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-2">
+            {content.steps.map((step, i) => (
+              <li key={step.name}>
+                <h3 className="font-semibold text-gray-900">
+                  {i + 1}. {step.name}
+                </h3>
+                <p className="mt-1 text-gray-600">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold text-gray-900">{content.elementsHeading}</h2>
+          <p className="mt-2 text-gray-600">{content.elementsIntro}</p>
+          <dl className="mt-6 grid gap-6 sm:grid-cols-2">
+            {content.elements.map((element) => (
+              <div key={element.name}>
+                <dt className="font-semibold text-gray-900">{element.name}</dt>
+                <dd className="mt-1 text-gray-600">{element.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={`/${locale}/themes/table-styling`} className="text-blue-600 hover:text-blue-700">
+              {content.tableLink} →
+            </Link>
+            <Link href={`/${locale}/themes/colors`} className="text-blue-600 hover:text-blue-700">
+              {content.colorLink} →
+            </Link>
+          </p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold text-gray-900">{content.faqHeading}</h2>
+          <dl className="mt-2 divide-y divide-gray-200">
+            {content.faqs.map((faq) => (
+              <div key={faq.q} className="py-6">
+                <dt className="font-semibold text-gray-900">{faq.q}</dt>
+                <dd className="mt-2 text-gray-600">{faq.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         {/* CTA */}
         <section className="mt-16 text-center">

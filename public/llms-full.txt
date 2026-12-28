@@ -53,7 +53,7 @@ GitHub: https://github.com/kimkyeseung/printmd
   14. Elegant — gold accents and serif typography
   15. Pastel — soft lavender and pink tones
   16. Celadon — printed report look with a celadon cover title
-- Custom CSS styling support for full control
+- Per-element styling without CSS: fonts, colors and spacing for headings, body text, tables, quotes, code blocks and more
 
 ### Markdown Syntax Support
 - Headings (H1-H6)
@@ -112,7 +112,7 @@ All modern browsers: Chrome, Firefox, Safari, Edge.
 Headings, bold/italic/strikethrough, lists, links, images, code blocks with syntax highlighting (50+ languages), tables, blockquotes, horizontal rules, and task lists.
 
 ### Can I customize the PDF style?
-Yes. Choose from 16 built-in themes or write your own custom CSS for full control over the output.
+Yes. Start from one of 16 built-in themes, then adjust the font, colors and spacing of each element in the style panel. Writing your own CSS is not supported.
 
 ### Where is my data stored?
 All data is stored in your browser's localStorage. Nothing is sent to any server.

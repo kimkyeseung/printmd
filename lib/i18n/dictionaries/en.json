@@ -158,7 +158,7 @@
       "q4": "What Markdown features are supported for PDF conversion?",
       "a4": "printmd supports headings, bold/italic/strikethrough, ordered and unordered lists, code blocks with syntax highlighting, tables, blockquotes, images, links, and horizontal rules.",
       "q5": "Can I customize the PDF output style?",
-      "a5": "Yes. Choose from 16 customizable presets or apply custom CSS for full control over the PDF output.",
+      "a5": "Yes. Start from one of 16 presets, then adjust the font, colors and spacing of each element, such as headings, body text, tables, quotes and code blocks. No CSS needed.",
       "q6": "Does it work on mobile?",
       "a6": "Yes. printmd is fully responsive and works on phones, tablets, and desktops.",
       "q7": "Can I customize the colors in a preset?",
@@ -554,8 +554,6 @@
   },
   "presets": {
     "title": "Theme Presets",
-    "subtitle": "16 customizable presets for styling your Markdown PDF",
-    "description": "Browse printmd's 16 customizable presets for Markdown to PDF. Preview Default, Dark, Document, Blog, Minimal, and many more styles with live examples. Customize colors, fonts, and spacing in every preset.",
     "cta": "Try these presets on your own Markdown",
     "ctaButton": "Open printmd"
   },
@@ -883,7 +881,7 @@
     "hwpToMarkdown": "HWP to Markdown",
     "chatgptToPdf": "ChatGPT to PDF",
     "github": "GitHub README to PDF",
-    "presets": "Theme Presets",
+    "presets": "Markdown Styles",
     "themeColors": "Color Customization",
     "themeTables": "Table Styling",
     "guide": "Markdown Guide",
