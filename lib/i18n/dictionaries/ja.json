@@ -10,6 +10,36 @@
       "longLines": "長い行",
       "shrinkToFit": "幅に合わせて縮小",
       "wrapLines": "折り返す"
+    },
+    "tableToolbar": {
+      "preset": "表のスタイル",
+      "custom": "カスタム",
+      "headerColor": "見出しの色",
+      "stripes": "縞模様",
+      "density": "セルの余白",
+      "more": "詳細",
+      "moreHint": "スタイルパネルで表を調整",
+      "appliesToAll": "文書内のすべての表に適用されます。",
+      "presets": {
+        "theme": "テーマ標準",
+        "grid": "格子",
+        "lines": "横線",
+        "report": "レポート",
+        "striped": "縞模様",
+        "solidHeader": "濃い見出し",
+        "airy": "ゆったり"
+      },
+      "headerFills": {
+        "none": "なし",
+        "tint": "薄め",
+        "accent": "アクセント",
+        "ink": "文字色"
+      },
+      "densities": {
+        "compact": "狭い",
+        "normal": "標準",
+        "roomy": "広い"
+      }
     }
   },
   "meta": {

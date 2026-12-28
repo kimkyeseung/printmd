@@ -10,6 +10,36 @@
       "longLines": "긴 줄 처리",
       "shrinkToFit": "폭에 맞게 축소",
       "wrapLines": "줄바꿈"
+    },
+    "tableToolbar": {
+      "preset": "표 스타일",
+      "custom": "직접 설정",
+      "headerColor": "머리글 색",
+      "stripes": "줄무늬",
+      "density": "칸 간격",
+      "more": "자세히",
+      "moreHint": "스타일 패널에서 표 꾸미기",
+      "appliesToAll": "문서의 모든 표에 적용됩니다.",
+      "presets": {
+        "theme": "테마 기본",
+        "grid": "격자",
+        "lines": "가로선",
+        "report": "보고서",
+        "striped": "줄무늬",
+        "solidHeader": "진한 머리글",
+        "airy": "여백형"
+      },
+      "headerFills": {
+        "none": "없음",
+        "tint": "옅게",
+        "accent": "강조색",
+        "ink": "글자색"
+      },
+      "densities": {
+        "compact": "좁게",
+        "normal": "보통",
+        "roomy": "넓게"
+      }
     }
   },
   "meta": {

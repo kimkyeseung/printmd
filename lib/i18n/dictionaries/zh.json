@@ -10,6 +10,36 @@
       "longLines": "长行处理",
       "shrinkToFit": "缩小以适应宽度",
       "wrapLines": "自动换行"
+    },
+    "tableToolbar": {
+      "preset": "表格样式",
+      "custom": "自定义",
+      "headerColor": "表头颜色",
+      "stripes": "斑马纹",
+      "density": "单元格间距",
+      "more": "更多",
+      "moreHint": "在样式面板中设置表格",
+      "appliesToAll": "应用于文档中的所有表格。",
+      "presets": {
+        "theme": "主题默认",
+        "grid": "网格",
+        "lines": "横线",
+        "report": "报告",
+        "striped": "斑马纹",
+        "solidHeader": "深色表头",
+        "airy": "留白"
+      },
+      "headerFills": {
+        "none": "无",
+        "tint": "浅色",
+        "accent": "强调色",
+        "ink": "文字颜色"
+      },
+      "densities": {
+        "compact": "紧凑",
+        "normal": "标准",
+        "roomy": "宽松"
+      }
     }
   },
   "meta": {

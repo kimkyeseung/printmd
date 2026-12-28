@@ -66,6 +66,10 @@ The **Outline** button above the preview shows the document's headings and where
 
 Hover over a code block in the preview to bring up its toolbar. Change the language and code theme, copy the code, and choose per block whether long lines wrap or shrink to fit.
 
+## Table toolbar
+
+Hover over a table in the preview to bring up its toolbar. Pick a table style such as Grid, Lines or Report, and change the header color, striped rows and cell spacing on the spot. It applies to every table in the document.
+
 ## Linking to other documents
 
 Saved documents link to each other by name. Click such a link in the preview and that document opens in a tab.

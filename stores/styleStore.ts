@@ -124,6 +124,9 @@ export const useStyleStore = create<StyleStore>()(
             },
           })),
 
+        replaceElementStyles: (styles: ElementStyles) =>
+          set((state) => ({ elementStyles: { ...state.elementStyles, ...styles } })),
+
         resetElementStyle: (element: EditableElement) =>
           set((state) => {
             const { [element]: _, ...rest } = state.elementStyles;
