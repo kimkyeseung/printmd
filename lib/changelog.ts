@@ -46,6 +46,48 @@ export function changelogImageSrc(entry: ChangelogEntry, image: ChangelogImage, 
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-28',
+    title: {
+      ko: '새 프리셋 "청자": 인쇄된 보고서 같은 문서',
+      en: 'New Celadon preset: documents that look like a printed report',
+      zh: '新预设“青瓷”：像印刷报告一样的文档',
+      ja: '新しいプリセット「青磁」：印刷した報告書のような文書',
+    },
+    summary: {
+      ko: '기본 프리셋에 "청자"가 더해져 모두 16가지가 되었습니다. 문서 제목은 청자색 표지 면에 명조로 놓이고, 장마다 얇은 선으로 시작하며, 표에는 가로선만 씁니다. 보고서나 제안서처럼 다른 사람에게 건넬 문서에 어울립니다.',
+      en: 'Celadon joins the built-in presets, which now number 16. The document title sits in serif type on a celadon-green cover panel, each section starts with a thin line, and tables use horizontal lines only. It suits documents you hand to others, such as reports and proposals.',
+      zh: '内置预设新增“青瓷”，现在共有 16 种。文档标题以宋体排在青瓷色的封面色块上，每一章以细线开头，表格只用横线。适合报告、提案等要交给别人看的文档。',
+      ja: '標準のプリセットに「青磁」が加わり、全部で16種類になりました。文書のタイトルは青磁色の表紙の面に明朝で置かれ、章ごとに細い線で始まり、表には横線だけを使います。報告書や提案書など、人に渡す文書に向いています。',
+    },
+    images: [
+      {
+        name: 'celadon-preset',
+        size: { ko: [2400, 1836], en: [2400, 1898] },
+        alt: {
+          ko: '스타일 설정의 "프리셋" 탭에서 "청자"를 고른 화면: 미리보기에 "동네 서점 운영 보고서" 제목이 청자색 면 위에 명조로 크게 놓이고, 그 아래에 본문과 명조 인용문, 얇은 선으로 시작하는 "매장별 결과" 장, 가로선만 있는 표가 보임',
+          en: 'Celadon picked on the Preset tab of Style Settings: in the preview, the title "Neighborhood bookshop report" is set large in serif type on a celadon-green panel, followed by body text, a serif quote, a "Results by shop" section that starts with a thin line, and a table with horizontal lines only',
+          zh: '在样式设置的“预设”标签页中选择“青瓷”的画面：预览中，标题“Neighborhood bookshop report”以大号衬线字体排在青瓷色色块上，下方依次是正文、衬线字体的引文、以细线开头的“Results by shop”一章，以及只有横线的表格',
+          ja: 'スタイル設定の「プリセット」タブで「青磁」を選んだ画面：プレビューでは、タイトル「Neighborhood bookshop report」が青磁色の面の上にセリフ体で大きく置かれ、その下に本文、セリフ体の引用、細い線で始まる「Results by shop」の章、横線だけの表が並んでいる',
+        },
+        caption: {
+          ko: '"스타일 설정"의 "프리셋" 탭에서 "청자"를 고르면 문서 전체에 적용됩니다.',
+          en: 'Pick Celadon on the Preset tab of Style Settings to apply it to the whole document.',
+          zh: '在“样式设置”的“预设”标签页中选择“青瓷”，即可应用到整个文档。',
+          ja: '「スタイル設定」の「プリセット」タブで「青磁」を選ぶと、文書全体に適用されます。',
+        },
+      },
+    ],
+    changes: [
+      c(
+        'new',
+        '청자 프리셋: 인쇄된 보고서처럼 보이는 프리셋입니다. 제목은 청자색 표지 면에 명조로 놓이고, 장마다 얇은 선으로 시작하며, 표에는 가로선만 씁니다. 보고서나 제안서에 어울립니다.',
+        'Celadon preset: a preset that looks like a printed report. The title sits in serif type on a celadon-green cover panel, each section starts with a thin line, and tables use horizontal lines only. It suits reports and proposals.',
+        '青瓷预设：看起来像印刷报告的预设。标题以宋体排在青瓷色的封面色块上，每一章以细线开头，表格只用横线。适合报告和提案。',
+        '青磁プリセット：印刷した報告書のように見えるプリセットです。タイトルは青磁色の表紙の面に明朝で置かれ、章ごとに細い線で始まり、表には横線だけを使います。報告書や提案書に向いています。',
+      ),
+    ],
+  },
+  {
     date: '2026-12-24',
     title: {
       ko: '문서 비교 "미리보기" 보기, 안내 문서 폴더 "printmd 시작하기", 문서끼리 링크',
