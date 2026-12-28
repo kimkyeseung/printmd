@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useMemo, useDeferredValue, useRef, useEffect, useLayoutEffect, useCallback, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { parseMarkdown } from '@/lib/markdown/parser';
 import { sanitizeHtml } from '@/lib/markdown/sanitizer';
 import { ELEMENT_SELECTORS, ELEMENT_BOX_SELECTORS } from '@/lib/themes';
@@ -11,12 +12,19 @@ import { useStyleStore, useUIStore, useTabsStore, useDocumentsStore, openDocumen
 import type { GlobalStyles, EditableElement } from '@/types/style';
 import { SPACING_DEFAULTS } from '@/lib/styles/spacingDefaults';
 import { useHoveredBlock } from '@/hooks/useHoveredBlock';
+import type { Density } from '@/lib/themes/presetHelpers';
 import {
   applyTableDensity, applyTableStyle, headerFillStyle, stripeStyle,
-  type HeaderFill, type TableDensity, type TableStyleId,
+  type HeaderFill, type TableStyleId,
 } from '@/lib/themes/tableStyles';
+import {
+  applyQuoteDensity, applyQuoteStyle, quoteColorStyle, quoteFillStyle,
+  type QuoteColor, type QuoteStyleId,
+} from '@/lib/themes/quoteStyles';
+import { BLOCK_TOOLBAR_HEIGHT } from './BlockToolbarParts';
 import { CodeBlockToolbar } from './CodeBlockToolbar';
-import { TableToolbar, TABLE_TOOLBAR_HEIGHT } from './TableToolbar';
+import { QuoteToolbar } from './QuoteToolbar';
+import { TableToolbar } from './TableToolbar';
 import { PreviewOutline } from './PreviewOutline';
 import { previewArticleStyle, previewCssVariables } from './previewStyle';
 import { format, useAppStrings } from '@/lib/i18n/appStrings';
@@ -30,7 +38,7 @@ import { InspectOverlay, measureInspectGeometry, type InspectGeometry } from './
 import { useClientDictionary } from '@/hooks/useClientLocale';
 import { useLocalImageHtml } from '@/hooks/useLocalImages';
 import { useMermaidHtml } from '@/hooks/useMermaid';
-import { canRevealInEditor, hasPendingReveal, onRevealRequest, revealInEditor, takeReveal, type SourceSpot } from '@/lib/editor/editorBridge';
+import { canRevealInEditor, hasPendingReveal, onRevealRequest, requestReveal, revealInEditor, takeReveal, type SourceSpot } from '@/lib/editor/editorBridge';
 import { countOccurrences, findCodeSpot, findSourceSpot } from '@/lib/editor/sourceSpot';
 
 /** How long a block found from the find panel stays highlighted (styles/editor.css). */
@@ -76,17 +84,17 @@ function placeCodeToolbar(block: DOMRect, container: HTMLElement) {
   };
 }
 
-/** Space above a table toolbar kept in view, clear of the width ruler. */
-const TABLE_TOOLBAR_STICKY_TOP = 24;
+/** Space above such a toolbar kept in view, clear of the width ruler. */
+const TOOLBAR_STICKY_TOP = 24;
 
 /**
- * Above the table, where it doesn't cover the header row; once that is
- * scrolled away, at the top of the preview for as long as the table lasts.
+ * Above the block, where it doesn't cover its first line; once that is
+ * scrolled away, at the top of the preview for as long as the block lasts.
  */
-function placeTableToolbar(block: DOMRect, container: HTMLElement) {
+function placeAboveBlock(block: DOMRect, container: HTMLElement) {
   const c = container.getBoundingClientRect();
-  const above = block.top - TABLE_TOOLBAR_HEIGHT;
-  const stuck = Math.min(c.top + TABLE_TOOLBAR_STICKY_TOP, block.bottom - TABLE_TOOLBAR_HEIGHT);
+  const above = block.top - BLOCK_TOOLBAR_HEIGHT;
+  const stuck = Math.min(c.top + TOOLBAR_STICKY_TOP, block.bottom - BLOCK_TOOLBAR_HEIGHT);
   return {
     top: Math.max(above, stuck) - c.top + container.scrollTop,
     right: Math.min(block.right, c.left + container.clientWidth) - c.left + container.scrollLeft,
@@ -681,21 +689,53 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
     // The document info card is a table too, with styles of its own.
     selector: 'table:not(.frontmatter)',
     toolbarSelector: '.table-toolbar',
-    place: placeTableToolbar,
+    place: placeAboveBlock,
   });
 
   const handleTablePresetChange = (id: TableStyleId) =>
     replaceElementStyles(applyTableStyle(id, elementStyles, currentTheme, styles));
-  const handleTableDensityChange = (density: TableDensity) =>
+  const handleTableDensityChange = (density: Density) =>
     replaceElementStyles(applyTableDensity(density, elementStyles));
   const handleTableHeaderFillChange = (fill: HeaderFill) =>
     updateElementStyle('tableHeader', headerFillStyle(fill, styles));
   const handleTableStripesChange = (on: boolean) =>
     updateElementStyle('tableEvenRow', stripeStyle(on, styles));
-  const handleTableOpenPanel = () => {
+
+  // --- Quote hover toolbar ------------------------------------------------
+  const {
+    hovered: hoveredQuote,
+    onPointerMove: handleQuotePointerMove,
+    scheduleHide: scheduleHideQuoteToolbar,
+    reanchor: reanchorQuoteToolbar,
+    setPinned: setQuoteToolbarPinned,
+  } = useHoveredBlock({
+    articleRef,
+    containerRef,
+    selector: 'blockquote',
+    except: 'pre, table',
+    toolbarSelector: '.quote-toolbar',
+    place: placeAboveBlock,
+  });
+
+  const quoteStyle = elementStyles.blockquote;
+  const handleQuotePresetChange = (id: QuoteStyleId) =>
+    replaceElementStyles({ blockquote: applyQuoteStyle(id, elementStyles, currentTheme, styles) });
+  const handleQuoteDensityChange = (density: Density) =>
+    replaceElementStyles({ blockquote: applyQuoteDensity(density, quoteStyle) });
+  const handleQuoteColorChange = (color: QuoteColor) =>
+    updateElementStyle('blockquote', quoteColorStyle(color, quoteStyle, styles));
+  const handleQuoteFillChange = (on: boolean) =>
+    updateElementStyle('blockquote', quoteFillStyle(on, quoteStyle, styles));
+
+  const openStylePanelOn = (element: EditableElement, line: number) => {
     const ui = useUIStore.getState();
-    ui.selectStyleElement('table');
-    ui.openStylePanel();
+    ui.selectStyleElement(element);
+    if (ui.isStylePanelOpen) return;
+    // The panel comes with a layout of its own, where a new preview starts at
+    // the top: bring it back to the block. Flushed first, so that preview, not
+    // this one or an editor on its way out, takes the request.
+    flushSync(() => ui.openStylePanel());
+    requestReveal(markdown, { line, column: 0, length: 0 });
   };
 
   useEffect(() => {
@@ -740,7 +780,8 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
   useEffect(() => {
     reanchorCodeToolbar();
     reanchorTableToolbar();
-  }, [html, styles, elementStyles, reanchorCodeToolbar, reanchorTableToolbar]);
+    reanchorQuoteToolbar();
+  }, [html, styles, elementStyles, reanchorCodeToolbar, reanchorTableToolbar, reanchorQuoteToolbar]);
 
   const cssVariables = useMemo(() => previewCssVariables(styles), [styles]);
 
@@ -752,16 +793,19 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
       onPointerMove={readOnly ? undefined : (e) => {
         handleCodePointerMove(e);
         handleTablePointerMove(e);
+        handleQuotePointerMove(e);
         handleInspectPointerMove(e);
       }}
       onPointerLeave={() => {
         scheduleHideCodeToolbar();
         scheduleHideTableToolbar();
+        scheduleHideQuoteToolbar();
         clearInspect();
       }}
-      onScroll={inspectGeometry || hoveredTable ? () => {
+      onScroll={inspectGeometry || hoveredTable || hoveredQuote ? () => {
         measureInspected();
         reanchorTableToolbar();
+        reanchorQuoteToolbar();
       } : undefined}
       style={{
         position: 'relative',
@@ -797,6 +841,7 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
           onWrapChange={handleCodeWrapChange}
           onThemeChange={handleCodeThemeChange}
           onCopy={handleCodeCopy}
+          onOpenPanel={() => openStylePanelOn('code', hoveredCode.line)}
           onFocusChange={handleCodeToolbarFocus}
         />
       )}
@@ -811,8 +856,23 @@ export const Preview = memo(function Preview({ markdown, styles, readOnly = fals
           onHeaderFillChange={handleTableHeaderFillChange}
           onStripesChange={handleTableStripesChange}
           onDensityChange={handleTableDensityChange}
-          onOpenPanel={handleTableOpenPanel}
+          onOpenPanel={() => openStylePanelOn('table', hoveredTable.line)}
           onPinnedChange={setTableToolbarPinned}
+        />
+      )}
+      {hoveredQuote && !editing && draggedWidth === null && (
+        <QuoteToolbar
+          top={hoveredQuote.top}
+          right={hoveredQuote.right}
+          theme={currentTheme}
+          styles={styles}
+          elementStyles={elementStyles}
+          onPresetChange={handleQuotePresetChange}
+          onColorChange={handleQuoteColorChange}
+          onFillChange={handleQuoteFillChange}
+          onDensityChange={handleQuoteDensityChange}
+          onOpenPanel={() => openStylePanelOn('blockquote', hoveredQuote.line)}
+          onPinnedChange={setQuoteToolbarPinned}
         />
       )}
       {inspectGeometry && !editing && draggedWidth === null && (

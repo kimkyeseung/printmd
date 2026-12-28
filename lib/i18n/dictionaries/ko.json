@@ -11,14 +11,20 @@
       "shrinkToFit": "폭에 맞게 축소",
       "wrapLines": "줄바꿈"
     },
+    "editStyle": "스타일 편집",
+    "blockToolbar": {
+      "custom": "직접 설정",
+      "densities": {
+        "compact": "좁게",
+        "normal": "보통",
+        "roomy": "넓게"
+      }
+    },
     "tableToolbar": {
       "preset": "표 스타일",
-      "custom": "직접 설정",
       "headerColor": "머리글 색",
       "stripes": "줄무늬",
       "density": "칸 간격",
-      "more": "자세히",
-      "moreHint": "스타일 패널에서 표 꾸미기",
       "appliesToAll": "문서의 모든 표에 적용됩니다.",
       "presets": {
         "theme": "테마 기본",
@@ -34,11 +40,26 @@
         "tint": "옅게",
         "accent": "강조색",
         "ink": "글자색"
+      }
+    },
+    "quoteToolbar": {
+      "preset": "인용문 스타일",
+      "color": "색",
+      "fill": "배경",
+      "density": "안쪽 간격",
+      "appliesToAll": "문서의 모든 인용문에 적용됩니다.",
+      "presets": {
+        "theme": "테마 기본",
+        "bar": "왼쪽 선",
+        "box": "상자",
+        "lines": "위아래 선",
+        "tinted": "색 배경",
+        "serif": "큰 명조",
+        "indent": "들여쓰기"
       },
-      "densities": {
-        "compact": "좁게",
-        "normal": "보통",
-        "roomy": "넓게"
+      "colors": {
+        "ink": "글자색",
+        "accent": "강조색"
       }
     }
   },

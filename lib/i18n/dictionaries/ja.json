@@ -11,14 +11,20 @@
       "shrinkToFit": "幅に合わせて縮小",
       "wrapLines": "折り返す"
     },
+    "editStyle": "スタイルを編集",
+    "blockToolbar": {
+      "custom": "カスタム",
+      "densities": {
+        "compact": "狭い",
+        "normal": "標準",
+        "roomy": "広い"
+      }
+    },
     "tableToolbar": {
       "preset": "表のスタイル",
-      "custom": "カスタム",
       "headerColor": "見出しの色",
       "stripes": "縞模様",
       "density": "セルの余白",
-      "more": "詳細",
-      "moreHint": "スタイルパネルで表を調整",
       "appliesToAll": "文書内のすべての表に適用されます。",
       "presets": {
         "theme": "テーマ標準",
@@ -34,11 +40,26 @@
         "tint": "薄め",
         "accent": "アクセント",
         "ink": "文字色"
+      }
+    },
+    "quoteToolbar": {
+      "preset": "引用のスタイル",
+      "color": "色",
+      "fill": "背景",
+      "density": "内側の余白",
+      "appliesToAll": "文書内のすべての引用に適用されます。",
+      "presets": {
+        "theme": "テーマ標準",
+        "bar": "左の線",
+        "box": "囲み",
+        "lines": "上下の線",
+        "tinted": "色付き背景",
+        "serif": "大きな明朝",
+        "indent": "字下げ"
       },
-      "densities": {
-        "compact": "狭い",
-        "normal": "標準",
-        "roomy": "広い"
+      "colors": {
+        "ink": "文字色",
+        "accent": "アクセント"
       }
     }
   },

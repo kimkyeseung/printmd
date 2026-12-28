@@ -70,6 +70,12 @@ Hover over a code block in the preview to bring up its toolbar. Change the langu
 
 Hover over a table in the preview to bring up its toolbar. Pick a table style such as Grid, Lines or Report, and change the header color, striped rows and cell spacing on the spot. It applies to every table in the document.
 
+## Quote toolbar
+
+Hover over a quote in the preview to bring up its toolbar. Pick a style such as Side bar, Box, Lines or Large serif, and change the color, background and inner spacing on the spot. It applies to every quote in the document.
+
+The **Edit style** button on the code block, table and quote toolbars opens the style panel on that element for finer adjustments.
+
 ## Linking to other documents
 
 Saved documents link to each other by name. Click such a link in the preview and that document opens in a tab.

@@ -11,14 +11,20 @@
       "shrinkToFit": "缩小以适应宽度",
       "wrapLines": "自动换行"
     },
+    "editStyle": "编辑样式",
+    "blockToolbar": {
+      "custom": "自定义",
+      "densities": {
+        "compact": "紧凑",
+        "normal": "标准",
+        "roomy": "宽松"
+      }
+    },
     "tableToolbar": {
       "preset": "表格样式",
-      "custom": "自定义",
       "headerColor": "表头颜色",
       "stripes": "斑马纹",
       "density": "单元格间距",
-      "more": "更多",
-      "moreHint": "在样式面板中设置表格",
       "appliesToAll": "应用于文档中的所有表格。",
       "presets": {
         "theme": "主题默认",
@@ -34,11 +40,26 @@
         "tint": "浅色",
         "accent": "强调色",
         "ink": "文字颜色"
+      }
+    },
+    "quoteToolbar": {
+      "preset": "引用样式",
+      "color": "颜色",
+      "fill": "背景",
+      "density": "内边距",
+      "appliesToAll": "应用于文档中的所有引用。",
+      "presets": {
+        "theme": "主题默认",
+        "bar": "左侧线",
+        "box": "方框",
+        "lines": "上下线",
+        "tinted": "彩色背景",
+        "serif": "大号宋体",
+        "indent": "缩进"
       },
-      "densities": {
-        "compact": "紧凑",
-        "normal": "标准",
-        "roomy": "宽松"
+      "colors": {
+        "ink": "文字颜色",
+        "accent": "强调色"
       }
     }
   },

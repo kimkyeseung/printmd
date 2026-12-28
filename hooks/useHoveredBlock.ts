@@ -15,6 +15,8 @@ interface HoveredBlockOptions {
   containerRef: RefObject<HTMLElement | null>;
   /** Blocks that get a toolbar; each carries `data-line`. */
   selector: string;
+  /** Blocks inside one that have a toolbar of their own, which goes first. */
+  except?: string;
   /** Matches the toolbar itself, which may reach outside its block. */
   toolbarSelector: string;
   /** Where the toolbar's top-right corner goes. Must be a stable function. */
@@ -31,7 +33,7 @@ interface HoveredBlockOptions {
  * the pointer is inside the block's box or on the toolbar has no such
  * ordering to get wrong.
  */
-export function useHoveredBlock({ articleRef, containerRef, selector, toolbarSelector, place }: HoveredBlockOptions) {
+export function useHoveredBlock({ articleRef, containerRef, selector, except, toolbarSelector, place }: HoveredBlockOptions) {
   const [hovered, setHovered] = useState<HoveredBlock | null>(null);
   const pinned = useRef(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,6 +69,11 @@ export function useHoveredBlock({ articleRef, containerRef, selector, toolbarSel
       return;
     }
 
+    if (except && target.closest?.(except)) {
+      scheduleHide();
+      return;
+    }
+
     const inside = (el: Element | null) => {
       if (!el) return false;
       const r = el.getBoundingClientRect();
@@ -93,7 +100,7 @@ export function useHoveredBlock({ articleRef, containerRef, selector, toolbarSel
     setHovered((prev) =>
       prev && prev.line === next.line && prev.top === next.top && prev.right === next.right ? prev : next,
     );
-  }, [articleRef, containerRef, selector, toolbarSelector, place, hovered, findBlock, cancelHide, scheduleHide]);
+  }, [articleRef, containerRef, selector, except, toolbarSelector, place, hovered, findBlock, cancelHide, scheduleHide]);
 
   /** Follow the block on the same source line after a re-render, or let go if it's gone. */
   const reanchor = useCallback(() => {

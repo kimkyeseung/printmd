@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CODE_LANGUAGES, normalizeCodeLanguage } from '@/lib/markdown/codeLanguages';
 import { CODE_THEMES, type CodeThemeId } from '@/lib/markdown/codeThemes';
 import { useClientDictionary } from '@/hooks/useClientLocale';
+import { EditStyleButton, ToolbarDivider } from './BlockToolbarParts';
 
 interface CodeBlockToolbarProps {
   /** Top-right corner of the code block, in the preview container's coordinates. */
@@ -21,6 +22,8 @@ interface CodeBlockToolbarProps {
   onWrapChange: (wrap: boolean) => void;
   onThemeChange: (theme: CodeThemeId) => void;
   onCopy: () => Promise<void>;
+  /** Opens the style panel on code blocks. */
+  onOpenPanel: () => void;
   /** Keeps the toolbar up while one of its dropdowns is open. */
   onFocusChange: (focused: boolean) => void;
 }
@@ -30,7 +33,7 @@ const selectClass =
 
 /**
  * Notion-style controls that float over a hovered code block in the preview:
- * language, how long lines fit, code theme and copy. It lives outside the rendered article, so it
+ * language, how long lines fit, code theme, the style panel and copy. It lives outside the rendered article, so it
  * never reaches print or PDF output.
  */
 export function CodeBlockToolbar({
@@ -43,6 +46,7 @@ export function CodeBlockToolbar({
   onWrapChange,
   onThemeChange,
   onCopy,
+  onOpenPanel,
   onFocusChange,
 }: CodeBlockToolbarProps) {
   const t = useClientDictionary();
@@ -117,13 +121,14 @@ export function CodeBlockToolbar({
         </select>
       )}
 
+      {/* A phone has no room for it; the style panel has it too. */}
       <select
         value={codeTheme}
         onChange={(e) => {
           onThemeChange(e.target.value as CodeThemeId);
           e.target.blur();
         }}
-        className={selectClass}
+        className={`${selectClass} max-md:hidden`}
         aria-label={text.theme}
         title={text.theme}
       >
@@ -141,7 +146,9 @@ export function CodeBlockToolbar({
         </optgroup>
       </select>
 
-      <span className="mx-0.5 h-4 w-px bg-[var(--ui-border)]" aria-hidden="true" />
+      <ToolbarDivider />
+
+      <EditStyleButton onClick={onOpenPanel} />
 
       <button
         type="button"

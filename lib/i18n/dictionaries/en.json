@@ -11,14 +11,20 @@
       "shrinkToFit": "Shrink to fit",
       "wrapLines": "Wrap lines"
     },
+    "editStyle": "Edit style",
+    "blockToolbar": {
+      "custom": "Custom",
+      "densities": {
+        "compact": "Compact",
+        "normal": "Normal",
+        "roomy": "Roomy"
+      }
+    },
     "tableToolbar": {
       "preset": "Table style",
-      "custom": "Custom",
       "headerColor": "Header color",
       "stripes": "Striped rows",
       "density": "Cell spacing",
-      "more": "More",
-      "moreHint": "Style tables in the style panel",
       "appliesToAll": "Applies to every table in the document.",
       "presets": {
         "theme": "Theme default",
@@ -34,11 +40,26 @@
         "tint": "Light tint",
         "accent": "Accent",
         "ink": "Text color"
+      }
+    },
+    "quoteToolbar": {
+      "preset": "Quote style",
+      "color": "Color",
+      "fill": "Background",
+      "density": "Inner spacing",
+      "appliesToAll": "Applies to every quote in the document.",
+      "presets": {
+        "theme": "Theme default",
+        "bar": "Side bar",
+        "box": "Box",
+        "lines": "Lines",
+        "tinted": "Tinted",
+        "serif": "Large serif",
+        "indent": "Indent"
       },
-      "densities": {
-        "compact": "Compact",
-        "normal": "Normal",
-        "roomy": "Roomy"
+      "colors": {
+        "ink": "Text color",
+        "accent": "Accent"
       }
     }
   },
