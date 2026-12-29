@@ -4,6 +4,7 @@ import { useState, useRef, useCallback } from 'react';
 import type { ThemePreset, CustomTheme, ElementStyles, GlobalStyles } from '@/types/style';
 import { themePresets } from '@/stores/styleStore';
 import { themeElementStyles, presetKeys } from '@/lib/themes/presets';
+import { hasModifiedElements } from '@/lib/themes/presetHelpers';
 import { showToast } from '@/components/ui/Toast';
 import { useStyleStore } from '@/stores/styleStore';
 import { buildShareUrl } from '@/lib/share/presetUrl';
@@ -67,10 +68,7 @@ export function ThemeSelector({
   const listStyles = useStyleStore((s) => s.listStyles);
   const headingStyles = useStyleStore((s) => s.headingStyles);
 
-  const hasModifiedStyles = (() => {
-    const presetEs = themeElementStyles[currentTheme] || {};
-    return JSON.stringify(elementStyles) !== JSON.stringify(presetEs);
-  })();
+  const hasModifiedStyles = hasModifiedElements(elementStyles, currentTheme);
 
   const handleShare = async () => {
     try {

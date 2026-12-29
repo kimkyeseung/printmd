@@ -298,7 +298,7 @@ h3 {
 
 ### Using printmd
 
-printmd is well-suited for resume conversion because it focuses on clean typography and proper page layout. Load your Markdown resume, apply your CSS theme, and export to PDF. The result is a professional document that looks as good as anything created in a design tool.
+printmd is well-suited for resume conversion because it focuses on clean typography and proper page layout. Load your Markdown resume, pick a theme, adjust fonts, colors and spacing in the style panel, and export to PDF. printmd doesn't take a stylesheet, so use the CSS above with the command-line tools below. The result is a professional document that looks as good as anything created in a design tool.
 
 Key advantages for resumes:
 
@@ -403,4 +403,4 @@ Inflated claims will be discovered during interviews or reference checks. Presen
 
 A Markdown resume gives you the best of both worlds: clean, structured content that you control completely, with professional PDF output when you need it. Write your content once, maintain it in Git, and generate tailored versions for different opportunities.
 
-The workflow is simple: write in Markdown, style with CSS, convert to PDF with printmd or Pandoc, and submit with confidence. Your resume's content is what gets you the interview. Markdown just makes it easier to keep that content clean, current, and beautifully presented.
+The workflow is simple: write in Markdown, style it with a printmd theme or your own CSS in a command-line tool, convert to PDF, and submit with confidence. Your resume's content is what gets you the interview. Markdown just makes it easier to keep that content clean, current, and beautifully presented.

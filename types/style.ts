@@ -145,6 +145,8 @@ export interface StyleActions {
   applyStyleSnapshot: (snapshot: StyleSnapshot) => void;
   resetToDefault: () => void;
   updateElementStyle: (element: EditableElement, style: Partial<ElementStyle>) => void;
+  /** Replace the given elements' styles whole, in one undo step. */
+  replaceElementStyles: (styles: ElementStyles) => void;
   resetElementStyle: (element: EditableElement) => void;
   addCustomFont: (font: CustomFont) => void;
   removeCustomFont: (name: string) => void;

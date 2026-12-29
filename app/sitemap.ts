@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
    */
   const pages = [
     { path: '', lastModified: '2026-12-06', priority: 1, changeFrequency: 'weekly' as const },
-    { path: '/markdown-to-pdf', lastModified: '2026-09-30', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/markdown-to-pdf', lastModified: '2026-12-28', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/markdown-print', lastModified: '2026-10-10', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/markdown-editor', lastModified: '2026-12-06', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/hwp-viewer', lastModified: '2026-10-10', priority: 0.9, changeFrequency: 'monthly' as const },

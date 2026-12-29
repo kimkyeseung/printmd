@@ -10,6 +10,57 @@
       "longLines": "長い行",
       "shrinkToFit": "幅に合わせて縮小",
       "wrapLines": "折り返す"
+    },
+    "editStyle": "スタイルを編集",
+    "blockToolbar": {
+      "custom": "カスタム",
+      "densities": {
+        "compact": "狭い",
+        "normal": "標準",
+        "roomy": "広い"
+      }
+    },
+    "tableToolbar": {
+      "preset": "表のスタイル",
+      "headerColor": "見出しの色",
+      "stripes": "縞模様",
+      "density": "セルの余白",
+      "appliesToAll": "文書内のすべての表に適用されます。",
+      "presets": {
+        "theme": "テーマ標準",
+        "grid": "格子",
+        "lines": "横線",
+        "report": "レポート",
+        "striped": "縞模様",
+        "solidHeader": "濃い見出し",
+        "airy": "ゆったり"
+      },
+      "headerFills": {
+        "none": "なし",
+        "tint": "薄め",
+        "accent": "アクセント",
+        "ink": "文字色"
+      }
+    },
+    "quoteToolbar": {
+      "preset": "引用のスタイル",
+      "color": "色",
+      "fill": "背景",
+      "density": "内側の余白",
+      "appliesToAll": "文書内のすべての引用に適用されます。",
+      "presets": {
+        "theme": "テーマ標準",
+        "bar": "左の線",
+        "box": "囲み",
+        "lines": "上下の線",
+        "tinted": "色付き背景",
+        "serif": "大きな明朝",
+        "indent": "字下げ"
+      },
+      "colors": {
+        "ink": "文字色",
+        "accent": "アクセント"
+      }
     }
   },
   "meta": {
@@ -107,7 +158,7 @@
       "q4": "PDF 変換ではどの Markdown 構文に対応していますか？",
       "a4": "見出し、太字／斜体／取り消し線、番号付き・箇条書きリスト、シンタックスハイライト付きのコードブロック、表、引用、画像、リンク、区切り線に対応しています。",
       "q5": "PDF の出力スタイルはカスタマイズできますか？",
-      "a5": "はい。カスタマイズ可能な 16 のプリセットから選ぶことも、カスタム CSS で PDF の出力を細かく制御することもできます。",
+      "a5": "はい。16 のプリセットから選んだあと、見出し、本文、表、引用、コードブロックなどの要素ごとにフォント、色、余白を調整できます。CSS の知識は必要ありません。",
       "q6": "スマートフォンでも使えますか？",
       "a6": "はい。printmd はレスポンシブ対応で、スマートフォン、タブレット、パソコンで使えます。",
       "q7": "プリセットの色は変えられますか？",
@@ -503,8 +554,6 @@
   },
   "presets": {
     "title": "テーマプリセット",
-    "subtitle": "Markdown PDF を彩る、カスタマイズ可能な 16 のプリセット",
-    "description": "Markdown を PDF に変換するための、printmd のカスタマイズ可能な 16 のプリセットを紹介します。デフォルト、ダーク、ドキュメント、ブログ、ミニマルなど、さまざまなスタイルを実例でプレビューできます。どのプリセットも色、フォント、余白を調整できます。",
     "cta": "自分の Markdown でこのプリセットを試す",
     "ctaButton": "printmd を開く"
   },
@@ -832,7 +881,7 @@
     "hwpToMarkdown": "HWP を Markdown に変換",
     "chatgptToPdf": "ChatGPT を PDF に保存",
     "github": "GitHub README を PDF に",
-    "presets": "テーマプリセット",
+    "presets": "Markdown スタイル",
     "themeColors": "カラーのカスタマイズ",
     "themeTables": "表のスタイル",
     "guide": "Markdown ガイド",

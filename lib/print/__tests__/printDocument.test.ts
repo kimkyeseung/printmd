@@ -129,6 +129,11 @@ describe('toMonochrome', () => {
     expect(result.blockquote?.paddingLeft).toBe(24);
   });
 
+  it('keeps a fill that was turned off, so base stripes stay off', () => {
+    const result = toMonochrome({ tableEvenRow: { backgroundColor: 'transparent' } });
+    expect(result.tableEvenRow?.backgroundColor).toBe('transparent');
+  });
+
   it('does not mutate the input', () => {
     toMonochrome(elementStyles);
     expect(elementStyles.h1?.color).toBe('#111111');

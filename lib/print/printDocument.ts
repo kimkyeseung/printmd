@@ -249,7 +249,11 @@ export function toMonochrome(styles: ElementStyles): ElementStyles {
     if (!style) continue;
 
     const stripped: ElementStyle = { ...style };
-    for (const property of COLOR_PROPERTIES) delete stripped[property];
+    for (const property of COLOR_PROPERTIES) {
+      // 'transparent' is no colour but a base fill turned off; without it a
+      // plain table would print with the base header fill and stripes.
+      if (stripped[property] !== 'transparent') delete stripped[property];
+    }
     result[element] = stripped;
   }
 

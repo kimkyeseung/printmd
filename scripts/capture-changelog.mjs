@@ -1163,6 +1163,50 @@ async function capture1228(browser, locale) {
   await context.close();
 }
 
+const TABLE_TOOLBAR = {
+  ko: { menu: '표 스타일', preset: '진한 머리글' },
+  en: { menu: 'Table style', preset: 'Solid header' },
+};
+
+// 2026-12-28: the table toolbar with its style menu open.
+async function capture1228Table(browser, locale) {
+  const context = await browser.newContext({
+    viewport: { width: 1200, height: 1000 },
+    deviceScaleFactor: 2,
+    colorScheme: 'light',
+    locale: locale === 'ko' ? 'ko-KR' : 'en-US',
+  });
+  await context.addInitScript(() => {
+    localStorage.setItem('printmd-extension-banner-dismissed', '1');
+  });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/${locale}`, { waitUntil: 'domcontentloaded' });
+  await page.locator('.cm-content').waitFor();
+  await page.waitForTimeout(1000);
+  await page.addStyleTag({
+    content: 'div:has(> [class*="728px"]),nextjs-portal,[data-sonner-toaster]{display:none!important}',
+  });
+
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.evaluate((t) => document.execCommand('insertText', false, t), CELADON[locale].lines.join('\n'));
+  const table = page.locator('.preview-content table').last();
+  await table.locator('td', { hasText: '41%' }).hover();
+  const toolbar = page.locator('.table-toolbar');
+  await toolbar.getByRole('button', { name: TABLE_TOOLBAR[locale].menu, exact: true }).click();
+  await toolbar.getByRole('button', { name: TABLE_TOOLBAR[locale].preset, exact: true }).click();
+  await page.waitForTimeout(500);
+  // The preview pane, from its heading to just below the table.
+  const pane = await page.locator('.preview-container').boundingBox();
+  const box = await table.boundingBox();
+  await page.screenshot({
+    path: path.join(OUT, `${locale}-table-toolbar.png`),
+    clip: { x: pane.x, y: pane.y, width: pane.width, height: box.y + box.height + 28 - pane.y },
+  });
+
+  await context.close();
+}
+
 const SCENES = {
   '2026-11-20': capture20,
   '2026-11-23': capture23,
@@ -1172,7 +1216,10 @@ const SCENES = {
   '2026-12-06': capture1206,
   '2026-12-10': capture1210,
   '2026-12-24': capture1218,
-  '2026-12-28': capture1228,
+  '2026-12-28': async (browser, locale) => {
+    await capture1228(browser, locale);
+    await capture1228Table(browser, locale);
+  },
 };
 const capture = SCENES[DATE];
 if (!capture) throw new Error(`No scenes for ${DATE}. Add them to SCENES.`);

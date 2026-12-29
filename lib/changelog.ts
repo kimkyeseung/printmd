@@ -48,16 +48,16 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-28',
     title: {
-      ko: '새 프리셋 "청자": 인쇄된 보고서 같은 문서',
-      en: 'New Celadon preset: documents that look like a printed report',
-      zh: '新预设“青瓷”：像印刷报告一样的文档',
-      ja: '新しいプリセット「青磁」：印刷した報告書のような文書',
+      ko: '새 프리셋 "청자", 미리보기에서 바로 고르는 표·인용문 스타일',
+      en: 'New Celadon preset, and table and quote styles you pick right in the preview',
+      zh: '新预设“青瓷”，在预览中直接选择表格和引用样式',
+      ja: '新しいプリセット「青磁」、プレビューで選べる表と引用のスタイル',
     },
     summary: {
-      ko: '기본 프리셋에 "청자"가 더해져 모두 16가지가 되었습니다. 문서 제목은 청자색 표지 면에 명조로 놓이고, 장마다 얇은 선으로 시작하며, 표에는 가로선만 씁니다. 보고서나 제안서처럼 다른 사람에게 건넬 문서에 어울립니다.',
-      en: 'Celadon joins the built-in presets, which now number 16. The document title sits in serif type on a celadon-green cover panel, each section starts with a thin line, and tables use horizontal lines only. It suits documents you hand to others, such as reports and proposals.',
-      zh: '内置预设新增“青瓷”，现在共有 16 种。文档标题以宋体排在青瓷色的封面色块上，每一章以细线开头，表格只用横线。适合报告、提案等要交给别人看的文档。',
-      ja: '標準のプリセットに「青磁」が加わり、全部で16種類になりました。文書のタイトルは青磁色の表紙の面に明朝で置かれ、章ごとに細い線で始まり、表には横線だけを使います。報告書や提案書など、人に渡す文書に向いています。',
+      ko: '기본 프리셋에 "청자"가 더해져 모두 16가지가 되었습니다. 문서 제목은 청자색 표지 면에 명조로 놓이고, 장마다 얇은 선으로 시작하며, 표에는 가로선만 씁니다. 보고서나 제안서처럼 다른 사람에게 건넬 문서에 어울립니다. 또 미리보기의 표나 인용문에 마우스를 올리면 툴바가 나타나, 스타일 패널을 열지 않고도 문서에 맞는 모양을 고를 수 있습니다.',
+      en: 'Celadon joins the built-in presets, which now number 16. The document title sits in serif type on a celadon-green cover panel, each section starts with a thin line, and tables use horizontal lines only. It suits documents you hand to others, such as reports and proposals. Hover over a table or quote in the preview and a toolbar now appears, so you can find a style that suits the document without opening the style panel.',
+      zh: '内置预设新增“青瓷”，现在共有 16 种。文档标题以宋体排在青瓷色的封面色块上，每一章以细线开头，表格只用横线。适合报告、提案等要交给别人看的文档。此外，把鼠标移到预览中的表格或引用上会出现工具栏，不用打开样式面板就能选择适合文档的样式。',
+      ja: '標準のプリセットに「青磁」が加わり、全部で16種類になりました。文書のタイトルは青磁色の表紙の面に明朝で置かれ、章ごとに細い線で始まり、表には横線だけを使います。報告書や提案書など、人に渡す文書に向いています。また、プレビューの表や引用にマウスを重ねるとツールバーが表示され、スタイルパネルを開かずに文書に合うスタイルを選べます。',
     },
     images: [
       {
@@ -76,6 +76,22 @@ export const CHANGELOG: ChangelogEntry[] = [
           ja: '「スタイル設定」の「プリセット」タブで「青磁」を選ぶと、文書全体に適用されます。',
         },
       },
+      {
+        name: 'table-toolbar',
+        size: { ko: [1156, 1042], en: [1156, 1042] },
+        alt: {
+          ko: '미리보기의 표 위에 툴바가 떠 있고 표 스타일 메뉴가 열린 화면: 테마 기본, 격자, 가로선, 보고서, 줄무늬, 진한 머리글, 여백형이 작은 표 그림으로 보이고, "진한 머리글"이 선택되어 아래 표의 머리글이 파란 배경에 흰 글자로 표시됨',
+          en: 'The toolbar over a table in the preview with its style menu open: Theme default, Grid, Lines, Report, Striped, Solid header and Airy shown as small table pictures, with Solid header picked and the table below showing white header text on blue',
+          zh: '预览中表格上方出现工具栏并打开样式菜单的画面：主题默认、网格、横线、报告、斑马纹、深色表头、留白以小表格图展示，已选择“深色表头”，下方表格的表头为蓝底白字',
+          ja: 'プレビューの表の上にツールバーが表示され、スタイルのメニューが開いた画面：テーマ標準、格子、横線、レポート、縞模様、濃い見出し、ゆったりが小さな表の絵で並び、「濃い見出し」が選ばれて、下の表の見出しが青地に白い文字になっている',
+        },
+        caption: {
+          ko: '표에 마우스를 올리고 스타일을 고르면 문서의 모든 표에 적용됩니다. (진한 머리글)',
+          en: 'Hover over a table and pick a style to apply it to every table in the document. (Solid header)',
+          zh: '把鼠标移到表格上并选择样式，即可应用到文档中的所有表格。（深色表头）',
+          ja: '表にマウスを重ねてスタイルを選ぶと、文書内のすべての表に適用されます。（濃い見出し）',
+        },
+      },
     ],
     changes: [
       c(
@@ -84,6 +100,48 @@ export const CHANGELOG: ChangelogEntry[] = [
         'Celadon preset: a preset that looks like a printed report. The title sits in serif type on a celadon-green cover panel, each section starts with a thin line, and tables use horizontal lines only. It suits reports and proposals.',
         '青瓷预设：看起来像印刷报告的预设。标题以宋体排在青瓷色的封面色块上，每一章以细线开头，表格只用横线。适合报告和提案。',
         '青磁プリセット：印刷した報告書のように見えるプリセットです。タイトルは青磁色の表紙の面に明朝で置かれ、章ごとに細い線で始まり、表には横線だけを使います。報告書や提案書に向いています。',
+      ),
+      c(
+        'new',
+        '표 툴바: 미리보기의 표에 마우스를 올리면 툴바가 나타납니다. 격자, 가로선, 보고서, 줄무늬, 진한 머리글, 여백형 가운데 표 스타일을 고르고 머리글 색, 줄무늬, 칸 간격을 바로 바꿀 수 있습니다. 문서의 모든 표에 적용되고 인쇄와 PDF에도 그대로 나옵니다.',
+        'Table toolbar: hover over a table in the preview to bring up its toolbar. Pick a table style (Grid, Lines, Report, Striped, Solid header or Airy) and change the header color, striped rows and cell spacing on the spot. It applies to every table in the document, in print and PDF too.',
+        '表格工具栏：把鼠标移到预览中的表格上，就会出现工具栏。可以从网格、横线、报告、斑马纹、深色表头、留白中选择表格样式，并直接调整表头颜色、斑马纹和单元格间距。更改会应用于文档中的所有表格，打印和 PDF 也一样。',
+        '表のツールバー：プレビューの表にマウスを重ねるとツールバーが表示されます。格子、横線、レポート、縞模様、濃い見出し、ゆったりから表のスタイルを選び、見出しの色、縞模様、セルの余白をその場で変えられます。文書内のすべての表に適用され、印刷と PDF にも反映されます。',
+      ),
+      c(
+        'new',
+        '인용문 툴바: 미리보기의 인용문에 마우스를 올리면 툴바가 나타납니다. 왼쪽 선, 상자, 위아래 선, 색 배경, 큰 명조, 들여쓰기 가운데 스타일을 고르고 색, 배경, 안쪽 간격을 바로 바꿀 수 있습니다. 문서의 모든 인용문에 적용됩니다.',
+        'Quote toolbar: hover over a quote in the preview to bring up its toolbar. Pick a style (Side bar, Box, Lines, Tinted, Large serif or Indent) and change the color, background and inner spacing on the spot. It applies to every quote in the document.',
+        '引用工具栏：把鼠标移到预览中的引用上，就会出现工具栏。可以从左侧线、方框、上下线、彩色背景、大号宋体、缩进中选择样式，并直接调整颜色、背景和内边距。更改会应用于文档中的所有引用。',
+        '引用のツールバー：プレビューの引用にマウスを重ねるとツールバーが表示されます。左の線、囲み、上下の線、色付き背景、大きな明朝、字下げからスタイルを選び、色、背景、内側の余白をその場で変えられます。文書内のすべての引用に適用されます。',
+      ),
+      c(
+        'improved',
+        '코드블럭 툴바에 "스타일 편집" 버튼이 생겼습니다. 누르면 스타일 패널이 코드블럭 항목으로 열려 글꼴, 색, 여백까지 이어서 바꿀 수 있습니다.',
+        'The code block toolbar has an "Edit style" button. It opens the style panel on code blocks, so you can go on to change the font, colors and spacing.',
+        '代码块工具栏新增“编辑样式”按钮。点击后样式面板会打开到代码块，可以继续调整字体、颜色和间距。',
+        'コードブロックのツールバーに「スタイルを編集」ボタンができました。押すとコードブロックを選んだ状態でスタイルパネルが開き、フォント、色、余白まで続けて変えられます。',
+      ),
+      c(
+        'fixed',
+        '"배경색 포함"을 끄고 인쇄하면, 꺼 둔 표 줄무늬와 머리글 배경이 다시 나타나던 문제를 고쳤습니다.',
+        'Fixed striped rows and header backgrounds that were turned off in tables coming back when printing with "Include background colors" off.',
+        '修复了关闭“包含背景颜色”打印时，已关闭的表格斑马纹和表头背景重新出现的问题。',
+        '「背景色を含める」をオフにして印刷すると、オフにした表の縞模様や見出しの背景がまた表示される問題を修正しました。',
+      ),
+      c(
+        'fixed',
+        '휴대폰에서 코드블럭 툴바의 왼쪽이 화면 밖으로 잘리던 문제를 고쳤습니다. 휴대폰에서는 코드 테마를 스타일 패널에서 고릅니다.',
+        'Fixed the left side of the code block toolbar being cut off on phones. On a phone, pick the code theme in the style panel.',
+        '修复了在手机上代码块工具栏左侧超出屏幕的问题。在手机上请到样式面板中选择代码主题。',
+        'スマートフォンでコードブロックのツールバーの左側が画面からはみ出す問題を修正しました。スマートフォンでは、コードテーマはスタイルパネルで選びます。',
+      ),
+      c(
+        'fixed',
+        '스타일을 바꾸지 않았는데도 스타일 패널의 기본 테마에 "수정됨"이 표시되던 문제를 고쳤습니다.',
+        'Fixed the Default theme showing "Modified" in the style panel when no style had been changed.',
+        '修复了没有更改样式时，样式面板中的默认主题仍显示“已修改”的问题。',
+        'スタイルを変えていないのに、スタイルパネルのデフォルトテーマに「変更あり」と表示される問題を修正しました。',
       ),
     ],
   },

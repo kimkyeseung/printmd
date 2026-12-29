@@ -10,6 +10,57 @@
       "longLines": "长行处理",
       "shrinkToFit": "缩小以适应宽度",
       "wrapLines": "自动换行"
+    },
+    "editStyle": "编辑样式",
+    "blockToolbar": {
+      "custom": "自定义",
+      "densities": {
+        "compact": "紧凑",
+        "normal": "标准",
+        "roomy": "宽松"
+      }
+    },
+    "tableToolbar": {
+      "preset": "表格样式",
+      "headerColor": "表头颜色",
+      "stripes": "斑马纹",
+      "density": "单元格间距",
+      "appliesToAll": "应用于文档中的所有表格。",
+      "presets": {
+        "theme": "主题默认",
+        "grid": "网格",
+        "lines": "横线",
+        "report": "报告",
+        "striped": "斑马纹",
+        "solidHeader": "深色表头",
+        "airy": "留白"
+      },
+      "headerFills": {
+        "none": "无",
+        "tint": "浅色",
+        "accent": "强调色",
+        "ink": "文字颜色"
+      }
+    },
+    "quoteToolbar": {
+      "preset": "引用样式",
+      "color": "颜色",
+      "fill": "背景",
+      "density": "内边距",
+      "appliesToAll": "应用于文档中的所有引用。",
+      "presets": {
+        "theme": "主题默认",
+        "bar": "左侧线",
+        "box": "方框",
+        "lines": "上下线",
+        "tinted": "彩色背景",
+        "serif": "大号宋体",
+        "indent": "缩进"
+      },
+      "colors": {
+        "ink": "文字颜色",
+        "accent": "强调色"
+      }
     }
   },
   "meta": {
@@ -107,7 +158,7 @@
       "q4": "转换 PDF 时支持哪些 Markdown 语法？",
       "a4": "printmd 支持标题、粗体/斜体/删除线、有序和无序列表、带语法高亮的代码块、表格、引用、图片、链接和分隔线。",
       "q5": "可以自定义 PDF 的输出样式吗？",
-      "a5": "可以。你可以从 16 种可自定义的预设中选择，也可以使用自定义 CSS 完全掌控 PDF 的输出效果。",
+      "a5": "可以。先从 16 种预设中选一个，再分别调整标题、正文、表格、引用、代码块等元素的字体、颜色和间距，不需要懂 CSS。",
       "q6": "手机上能用吗？",
       "a6": "能。printmd 采用响应式设计，手机、平板和电脑都能使用。",
       "q7": "可以修改预设里的颜色吗？",
@@ -503,8 +554,6 @@
   },
   "presets": {
     "title": "主题预设",
-    "subtitle": "16 种可自定义预设，为你的 Markdown PDF 排版",
-    "description": "浏览 printmd 用于 Markdown 转 PDF 的 16 种可自定义预设。通过实时示例预览默认、深色、文档、博客、极简等多种样式。每个预设的颜色、字体和间距都可以自定义。",
     "cta": "在你自己的 Markdown 上试试这些预设",
     "ctaButton": "打开 printmd"
   },
@@ -832,7 +881,7 @@
     "hwpToMarkdown": "HWP 转 Markdown",
     "chatgptToPdf": "ChatGPT 转 PDF",
     "github": "GitHub README 转 PDF",
-    "presets": "主题预设",
+    "presets": "Markdown 样式",
     "themeColors": "颜色自定义",
     "themeTables": "表格样式",
     "guide": "Markdown 指南",
