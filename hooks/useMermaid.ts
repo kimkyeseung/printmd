@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { isChunkLoadError } from '@/lib/chunkReload';
 
 /**
  * ```mermaid blocks, drawn as diagrams.
@@ -38,8 +39,17 @@ export function resolveMermaidInHtml(html: string, diagrams: (source: string) =>
   return html.replace(SOURCE_RE, (block, escaped: string) => diagrams(unescapeHtml(escaped)) ?? block);
 }
 
+/**
+ * Draws one source into `rendered`. When Mermaid's code can't be downloaded
+ * (offline, and not used before), the source is left undrawn to try again.
+ */
 async function draw(source: string): Promise<void> {
-  const { default: mermaid } = await import('mermaid');
+  let mermaid: (typeof import('mermaid'))['default'];
+  try {
+    mermaid = (await import('mermaid')).default;
+  } catch {
+    return;
+  }
   mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'default' });
   const id = `printmd-mermaid-${++counter}`;
   try {
@@ -48,6 +58,8 @@ async function draw(source: string): Promise<void> {
   } catch (error) {
     // Mermaid leaves its error graphic in the body when rendering fails.
     document.getElementById(`d${id}`)?.remove();
+    // Each diagram type is a download of its own.
+    if (isChunkLoadError(error)) return;
     const message = error instanceof Error ? error.message : String(error);
     rendered.set(
       source,
@@ -76,11 +88,16 @@ export function useMermaidHtml(html: string): string {
     const missing = sources.filter((s) => !rendered.has(s));
     if (missing.length === 0) return;
     let cancelled = false;
-    void drawAll(missing).then(() => {
-      if (!cancelled) setVersion((n) => n + 1);
-    });
+    const run = () =>
+      void drawAll(missing).then(() => {
+        if (!cancelled) setVersion((n) => n + 1);
+      });
+    run();
+    // Draws what couldn't be downloaded; sources already drawn are skipped.
+    window.addEventListener('online', run);
     return () => {
       cancelled = true;
+      window.removeEventListener('online', run);
     };
   }, [sources]);
 

@@ -204,6 +204,7 @@ function SiteLinks({ collapsed }: { collapsed: boolean }) {
         <span className="my-1 h-px w-5 shrink-0 bg-[var(--ui-border)]" aria-hidden="true" />
         <Link
           href={changelogHref}
+          prefetch={false}
           title={`${t.changelog} · ${latestUpdate}`}
           aria-label={t.changelog}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-[var(--ui-text-muted)] hover:bg-[var(--ui-bg-hover)] hover:text-[var(--foreground)]"
@@ -253,6 +254,7 @@ function SiteLinks({ collapsed }: { collapsed: boolean }) {
       </FoldableLinks>
       <Link
         href={changelogHref}
+        prefetch={false}
         className="mt-3 flex items-center gap-2 rounded-md border border-[var(--ui-border)] px-2 py-1.5 text-[var(--ui-text-muted)] transition-colors hover:border-[var(--printmd-link-color,#2563eb)] hover:text-[var(--foreground)]"
       >
         <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

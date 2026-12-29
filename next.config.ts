@@ -1,9 +1,23 @@
 import withSerwistInit from "@serwist/next";
 import type { NextConfig } from "next";
+import { collectOfflineFiles, isOfflineAsset, type CompilationLike } from "./lib/pwa/precache";
 
 const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
+  // 기본값은 public/ 전체라 첫 방문자가 업데이트 내역 스크린샷까지 모두 내려받는다.
+  // 스크린샷은 업데이트 내역 페이지를 열 때만 받도록 프리캐시에서 뺀다.
+  globPublicPatterns: ["*", "!(changelog)/**/*"],
+  // 편집기에 필요한 파일만 미리 받는다. 나머지는 처음 쓸 때 저장한다(app/sw.ts).
+  manifestTransforms: [
+    async (entries, compilation) => {
+      const offlineFiles = collectOfflineFiles(compilation as CompilationLike);
+      return {
+        manifest: entries.filter((entry) => isOfflineAsset(entry.url, offlineFiles)),
+        warnings: [],
+      };
+    },
+  ],
   disable: process.env.NODE_ENV !== "production",
 });
 
